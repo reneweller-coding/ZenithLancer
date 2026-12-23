@@ -1551,6 +1551,7 @@ enemy oc_rig
   model oc_rig
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 140
   radius 30
@@ -1568,6 +1569,7 @@ enemy oc_buoy
   model oc_buoy
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 40
   radius 24
@@ -1585,6 +1587,7 @@ enemy oc_barge
   model oc_barge
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 110
   radius 30
@@ -1636,6 +1639,7 @@ enemy oc_farm
   model oc_farm
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 70
   radius 24
@@ -1653,6 +1657,7 @@ enemy oc_tanker
   model oc_tanker
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 150
   radius 30
@@ -1670,6 +1675,7 @@ enemy oc_platform
   model oc_platform
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 120
   radius 30
@@ -1687,6 +1693,7 @@ enemy oc_trawler
   model oc_trawler
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 100
   radius 30
@@ -1704,6 +1711,7 @@ enemy oc_floatcrane
   model oc_floatcrane
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_wreck
   hp 120
   radius 30
@@ -1840,6 +1848,7 @@ enemy oc_boat
   model oc_boat
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_scorch
   hp 18
   radius 12
@@ -1856,6 +1865,7 @@ enemy oc_float
   model oc_float
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_scorch
   hp 12
   radius 12
@@ -1888,6 +1898,7 @@ enemy oc_skiff
   model oc_skiff
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_scorch
   hp 18
   radius 12
@@ -1904,6 +1915,7 @@ enemy oc_smallbuoy
   model oc_smallbuoy
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_scorch
   hp 12
   radius 12
@@ -1920,6 +1932,7 @@ enemy oc_lifeboat
   model oc_lifeboat
   kind ground
   scenery 1
+  afloat 1
   ruin ruin_scorch
   hp 16
   radius 12

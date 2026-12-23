@@ -7,22 +7,52 @@ plan Lagekarte | Situation Map
 shop Quills Elster | Quill's Magpie
 e1_a Glutgürtel | Ember Belt
 e1_b Gießerei Ascalon | Ascalon Foundry
+e1_c Staubpiste | Dust Road
+e1_d Schmuggelware | Contraband
+e1_e Schmelzgut | Molten Ore
+e1_f Alarmstart | Scramble
 e1_boss Gießerei-Wächter | The Foundry Warden
+e1_boss2 Zahnrad und Feuer | Cog and Fire
 e2_a Gezeitenfall | Tidefall
 e2_b Sturmflut | Storm Surge
+e2_c Lagunenflug | Lagoon Flight
+e2_d Unterströmung | Undertow
+e2_e Sturmtakelung | Storm Rigging
+e2_f Echolot | Sounding
 e2_boss Leviathan | Leviathan
+e2_boss2 Was unten wartet | What Waits Below
 e3_a Der Splitter | The Shatter
 e3_b Aschenschleier | The Ash Veil
+e3_c Scherbenfeld | Field of Shards
+e3_d Rotverschiebung | Redshift
+e3_e Relaiskette | Relay Chain
+e3_f Trümmertanz | Debris Dance
 e3_boss Steinbruchgeist | The Quarry Mind
+e3_boss2 Bohrkopf | Drill Head
 e4_a Grünkrone | Greencrown
 e4_b Im Stock | Inside the Hive
+e4_c Unter dem Laubdach | Under the Canopy
+e4_d Larvengang | Larval Way
+e4_e Lichter von Verdane | Lights Below
+e4_f Dornenkrone | Crown of Thorns
 e4_boss Dornenmutter | The Thornmother
+e4_boss2 Königinnenzelle | Queen's Cell
 e5_a Mittagsglut | Noonfire
 e5_b Ringschmied | Ringsmith
+e5_c Protuberanz | Prominence
+e5_d Kristallordnung | Crystal Order
+e5_e Letzte Schicht | Last Shift
+e5_f Sonnenwalzer | Sun Waltz
 e5_boss Wächter der Krone | Warden of the Crown
+e5_boss2 Toccata der Klinge | Toccata of the Blade
 e6_a Wolkenbänder | Cloud Bands
 e6_b Im Auge des Sturms | In the Eye of the Storm
+e6_c Goldene Bänder | Golden Bands
+e6_d Im Auge | In the Eye
+e6_e Ringschatten | Ring Shadow
+e6_f Tiefenklang | Deep Tone
 e6_boss Arche und Sturm | Ark and Storm
+e6_boss2 Zorn der Wolken | Wrath of Clouds
 e6_final Das Echo | The Echo
 boss Alarm | Alarm
 secret Verborgene Kammer | Hidden Chamber

@@ -4,6 +4,7 @@
  * @author Rene Weller
  */
 #include "Files.h"
+#include "Part.h"
 
 #include <raylib.h>
 
@@ -61,10 +62,18 @@ std::string userDir()
     std::string root = xdg && *xdg ? xdg : ( home && *home ? std::string( home ) + "/.local/share" : beside );
 #endif
     std::error_code e;
-    dir = root + "/ZenithLancer/";
+    dir = root + "/" + part::Program + "/";
     fs::create_directories( fs::path( dir ), e );
     if ( e ) return dir = beside;
     return dir;
+}
+
+std::string siblingDir( const std::string &program )
+{
+    std::string own = userDir();
+    while ( !own.empty() && ( own.back() == '/' || own.back() == '\\' ) ) own.pop_back();
+    size_t at = own.find_last_of( "/\\" );
+    return ( at == std::string::npos ? std::string( "../" ) : own.substr( 0, at + 1 ) ) + program + "/";
 }
 
 std::string photoDir()

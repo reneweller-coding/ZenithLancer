@@ -12,11 +12,14 @@
  */
 #pragma once
 
+#include "Foes.h"
+#include "Part.h"
 #include "Util.h"
 
 #include <map>
 #include <string>
 #include <unordered_map>
+#include <utility>
 #include <vector>
 
 namespace zenith
@@ -82,12 +85,17 @@ struct Block
 bool readBlocks( const std::string &path, const std::vector<std::string> &types, std::vector<Block> &out,
                  std::vector<std::string> &errors );
 
+/** @return whether a name fits a pattern with at most one "*" ("hv_*", "*_rock", "e4_*_node") */
+bool fitsPattern( const std::string &name, const std::string &pattern );
+
 /** @brief How a model is built: its parts (docs/DATA.md, "Models"). The Forge turns it into meshes. */
 struct ModelDef
 {
     std::string       m_name;
     float             m_scale = 1.0f;   ///< all of it larger or smaller
     std::vector<Line> m_parts;          ///< "part <kind> key=value ..."
+    std::string       m_skin;           ///< built (""), grown, crystal or rock: how the shader draws its surface
+    std::vector<Line> m_mounts;         ///< hulls: where its guns sit ("front x= z=", rear, side, gen, shield, special)
     std::string       m_where;          ///< file:line
 };
 
@@ -185,10 +193,49 @@ struct EnemyDef
     bool                 m_invulnerable = false;     ///< cannot be destroyed (obstacles)
     float                m_life = 40.0f;             ///< seconds it may stay on the field (bosses: always)
     bool                 m_scenery = false;          ///< a structure of the ground: no kill count, shots pass on through
+    bool                 m_afloat = false;           ///< a structure that swims: only on water, the others only on land
     bool                 m_swarm = false;            ///< a swarm flier (the episode's "swarm" line): not in the kill ratio
     float                m_worth = 1.0f;             ///< the share of its score paid as credits in the campaign
     std::string          m_ruin;                     ///< what it leaves when destroyed (an enemy entry, "" nothing)
+    std::string          m_site;                     ///< a landmark's place: pad, round, ring or bare ("": no landmark)
+    std::vector<Line>    m_acts;                     ///< what a landmark does (Sights.cpp): steam, beacon, beam, launch ...
+    float                m_tether = 0.0f;            ///< tether pairs: damage a second of the beam to its wave partner
+    std::string          m_flock;                    ///< the followers it leads (an enemy entry) ...
+    int                  m_flockN = 0;               ///< ... this many
+    float                m_flockR = 50.0f;           ///< ... on a ring this wide
+    std::string          m_split;                    ///< what it breaks into when destroyed ...
+    int                  m_splitN = 0;               ///< ... this many
+    float                m_guard = 0.0f;             ///< degrees of shield about its facing (shots from there spark off)
+    float                m_mend = 0.0f;              ///< hit points a second it mends the enemies near it ...
+    float                m_mendRange = 0.0f;         ///< ... within this distance
+    float                m_phaseOn = 0.0f;           ///< phasers: seconds solid ...
+    float                m_phaseOff = 0.0f;          ///< ... then seconds faded out of reach (0: no phasing)
+    float                m_pull = 0.0f;              ///< magnets: how fast it drags the pilots' ships (field units a second) ...
+    float                m_pullRange = 0.0f;         ///< ... within this distance
+    FoeTraits            m_foe;                      ///< what else sets it apart (Foes.h)
     std::string          m_where;
+};
+
+/** @brief A capital ship that cruises between the ground and the field (Fleet.cpp draws it; nothing hits it). */
+struct CapitalDef
+{
+    std::string          m_name;                     ///< ... and its model's
+    std::string          m_side;                     ///< whose it is (the themes' "fleet" lines name the sides)
+    std::vector<std::string> m_roles;                ///< war, escort, cargo, tow (pulls a load), load; one or several
+    float                m_speed = 22.0f;            ///< world units a second over the ground
+    float                m_weight = 1.0f;            ///< how often it is taken among its like
+    Color                m_guns = { 255, 200, 140, 255 };    ///< its shots
+    Color                m_cable = { 150, 150, 150, 255 };   ///< a tow's line to its load
+    std::vector<Vector3> m_turrets;                  ///< the muzzles in the model
+    std::string          m_where;
+
+    /** @return whether it is sent to do this */
+    bool does( const std::string &role ) const
+    {
+        for ( const std::string &r : m_roles )
+            if ( r == role ) return true;
+        return false;
+    }
 };
 
 /** @brief One line of shots of a gun or sidekick; its numbers may be ranges over its levels. */
@@ -305,7 +352,7 @@ struct SpecialDef
 struct LevelEvent
 {
     float       m_t = 0.0f;         ///< seconds after the start (the timeline stands while a boss lives)
-    std::string m_type;             ///< wave, ground, boss, pickup, text, scroll, music, warn, end, clear
+    std::string m_type;             ///< wave, ground, boss, pickup, text, scroll, music, warn, end, clear, theme, shift
     Line        m_p;                ///< its values
     int         m_minDiff = 0;      ///< only from this difficulty on
     int         m_maxDiff = 99;     ///< only up to this one
@@ -334,20 +381,29 @@ struct LevelDef
     float                    m_mapY = 0.5f;
     std::vector<LevelEvent>  m_events;          ///< sorted by time
     uint32_t                 m_seed = 1;        ///< the ground's look
+    std::vector<Line>        m_fleets;          ///< the capital ships below it (instead of the theme's "fleet" lines)
+    std::string              m_landmark;        ///< its great sight ("": one of the theme's, "none": none)
+    std::string              m_mood;            ///< how light and weather change ("": the theme's by the seed, "none")
     std::string              m_where;
+
+    /**
+     * @param[in] t  seconds of the timeline
+     * @return the theme of the ground flown over then ("theme", "journey")
+     */
+    const std::string &groundAt( float t ) const;
 };
 
 /** @brief What a pilot flies with. */
 struct Loadout
 {
-    std::string m_ship = "lancer";
-    std::string m_front = "pulse";
+    std::string m_ship = part::StartShip;
+    std::string m_front = part::StartFront;
     int         m_frontLv = 1;
     std::string m_rear;
     int         m_rearLv = 1;
     std::string m_sideL, m_sideR;
-    std::string m_gen = "cell";
-    std::string m_shield = "veil";
+    std::string m_gen = part::StartGen;
+    std::string m_shield = part::StartShield;
     std::string m_special;
 };
 
@@ -379,6 +435,7 @@ struct StoryDef
     std::string              m_title;
     std::string              m_from;    ///< who speaks or wrote it
     std::string              m_portrait;
+    std::string              m_film;    ///< a film shown before the text (assets/film/<name>.ivf), "" none
     std::vector<std::string> m_text;
 };
 
@@ -427,6 +484,10 @@ struct Catalog
     std::vector<DifficultyDef>          m_difficulties;
     std::vector<ArcadeShip>             m_arcadeShips;
     std::vector<Block>                  m_themes;        ///< the grounds' looks (Terrain reads them)
+    std::map<std::string, CapitalDef>   m_capitals;      ///< the ships between the ground and the field
+    std::map<std::string, Block>        m_moods;         ///< the changes of light and weather (Mood.cpp reads them)
+    std::vector<std::pair<std::string, std::string>> m_skins;   ///< data/looks: models by name ("hv_*") and their skin
+    std::map<std::string, std::string>  m_themeKin;      ///< theme -> the first theme its "like" lines lead to
     std::vector<std::string>            m_order;         ///< the goods in the order of their files
     std::string                         m_hash;          ///< a checksum of the files read (16 hex digits; replays carry it)
     std::vector<std::string>            m_errors;
@@ -440,6 +501,9 @@ struct Catalog
      * @return false if there were errors (m_errors)
      */
     bool load( const std::string &dir, const std::vector<std::string> &mods = {} );
+
+    /** @brief Fills the themes that are "like" another one with that one's lines. */
+    void inheritThemes();
 
     /** @brief Checks what refers to what (models, enemies, missions, stories); adds to m_errors and m_warnings. */
     void check();
@@ -468,6 +532,10 @@ struct Catalog
     const DifficultyDef &difficulty( int i ) const;
     /** @return a ground's look */
     const Block *theme( const std::string &n ) const;
+    /** @return a change of light and weather */
+    const Block *mood( const std::string &n ) const;
+    /** @return the theme this one was made from ("like"), through all of them: the world it belongs to */
+    const std::string &themeKin( const std::string &n ) const;
 };
 
 /** @return the price of raising a gun from level lv to lv + 1 */
@@ -475,6 +543,14 @@ int upgradePrice( const WeaponDef &w, int lv );
 
 /** @return what a gun at level lv has cost in all (itself and its upgrades) */
 int weaponValue( const WeaponDef &w, int lv );
+
+/**
+ * @brief What a gun was worth under the prices up to version 1.2 (saves from then get the difference back).
+ * @param[in] w   the gun
+ * @param[in] lv  its power level
+ * @return credits
+ */
+int oldWeaponValue( const WeaponDef &w, int lv );
 
 /**
  * @brief A gun's damage a second at a level if every shot hits (the workshop's and the balance's estimate).

@@ -6,6 +6,8 @@
  */
 #pragma once
 
+#include "Exact.h"
+
 #include <raylib.h>
 
 #include <cmath>
@@ -76,9 +78,9 @@ inline Vector2 norm( Vector2 a )
     return l > 1e-6f ? Vector2{ a.x / l, a.y / l } : Vector2{ 0.0f, 1.0f };
 }
 /** @return the direction of an angle on the field: 0 degrees points down the screen, 90 to the left (clockwise) */
-inline Vector2 dirOf( float deg ) { return { -std::sin( deg * Deg ), std::cos( deg * Deg ) }; }
+inline Vector2 dirOf( float deg ) { return { -exact::sin( deg * Deg ), exact::cos( deg * Deg ) }; }
 /** @return the angle of a direction (the inverse of dirOf) */
-inline float angleOf( Vector2 d ) { return std::atan2( -d.x, d.y ) / Deg; }
+inline float angleOf( Vector2 d ) { return exact::atan2( -d.x, d.y ) / Deg; }
 /** @return v held between lo and hi */
 inline float clampf( float v, float lo, float hi ) { return v < lo ? lo : ( v > hi ? hi : v ); }
 /** @return a mix of a and b */

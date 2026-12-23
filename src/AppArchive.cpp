@@ -9,6 +9,7 @@
 
 #include "Files.h"
 #include "Lang.h"
+#include "Series.h"
 #include "Survival.h"
 #include "Ui.h"
 
@@ -30,7 +31,7 @@ namespace fs = std::filesystem;
 
 const std::vector<PaintDef> &paints()
 {
-    static const std::vector<PaintDef> list = {
+    static const std::vector<PaintDef> all = {
         { "", WHITE, 0.0f, "", "Werkslack" },
         { "cobalt", { 70, 120, 255, 255 }, 0.92f, "", "Kobalt" },
         { "signal", { 255, 70, 60, 255 }, 0.92f, "", "Signalrot" },
@@ -49,8 +50,24 @@ const std::vector<PaintDef> &paints()
         { "zenith", { 255, 240, 205, 255 }, 0.92f, "campaign_zenith", "Zenitgold" },
         { "bronze", { 205, 127, 50, 255 }, 0.92f, "gold_10", "Bronzeglanz" },
         { "medal", { 255, 196, 40, 255 }, 0.92f, "gold_all", "Medaillengold" },
+        { "part1", { 120, 200, 255, 255 }, 0.92f, "part:1", "Solenneblau" },
+        { "part2", { 255, 122, 74, 255 }, 0.92f, "part:2", "Nadirglut" },
     };
+    // A part does not reward itself: its own paint is for the others.
+    static const std::vector<PaintDef> list = [] {
+        std::vector<PaintDef> out;
+        for ( const PaintDef &p : all )
+            if ( std::string( p.m_need ) != "part:" + std::to_string( part::Number ) ) out.push_back( p );
+        return out;
+    }();
     return list;
+}
+
+bool App::paintOpen( const PaintDef &p ) const
+{
+    std::string need = p.m_need;
+    if ( need.rfind( "part:", 0 ) == 0 ) return m_prof.m_parts.count( atoi( need.c_str() + 5 ) ) > 0;
+    return need.empty() || m_feats.unlocked( need );
 }
 
 void App::applyPaints()
@@ -60,7 +77,7 @@ void App::applyPaints()
     {
         const PaintDef *p = &paints()[0];
         for ( const PaintDef &d : paints() )
-            if ( m_set.m_paint[i] == d.m_name && ( !*d.m_need || m_feats.unlocked( d.m_need ) ) ) p = &d;
+            if ( m_set.m_paint[i] == d.m_name && paintOpen( d ) ) p = &d;
         m_view.m_paint[i] = m_preview.m_paint[i] = p->m_color;
         m_view.m_paintAmount[i] = m_preview.m_paintAmount[i] = p->m_amount;
     }
@@ -114,7 +131,8 @@ std::string weaponsOf( const EnemyDef &d )
     static const std::pair<const char *, const char *> words[] = {
         { "aimed", "gezielte Schüsse" }, { "fan", "Fächer" },     { "ring", "Ringe" },       { "spiral", "Spiralen" },
         { "down", "Sperrfeuer" },        { "laser", "Laser" },    { "missile", "Raketen" },  { "mine", "Minen" },
-        { "spawn", "Begleiter" },        { "wall", "Wände" },     { "rain", "Geschossregen" }
+        { "spawn", "Begleiter" },        { "wall", "Wände" },     { "rain", "Geschossregen" },
+        { "mortar", "Mörser" },          { "bomb", "Brandbomben" }, { "snipe", "Zielstrahl" }
     };
     std::string out;
     for ( const auto &[key, word] : words )
@@ -125,6 +143,54 @@ std::string weaponsOf( const EnemyDef &d )
                 break;
             }
     return out.empty() ? std::string( T( "keine" ) ) : out;
+}
+
+/** @return what sets an enemy apart, in words: the two things that matter most (docs/DATA.md, "What an enemy can do") */
+std::string traitsOf( const EnemyDef &d )
+{
+    const FoeTraits &f = d.m_foe;
+    const std::pair<bool, const char *> words[] = {
+        { f.m_bay.size() > 0, "Seine Luke öffnet sich: hineinschießen!" },
+        { f.m_wormN > 0 && !f.m_wormCut, "Nur das letzte Glied ist verwundbar." },
+        { f.m_wormN > 0 && f.m_wormCut, "Wo man ihn trifft, zerfällt er in zwei." },
+        { f.m_lay.size() > 0, "Hinterlässt eine Kette auf seinem Weg." },
+        { f.m_fuse > 0, "Eins steckt das nächste an." },
+        { f.m_moor.size() > 0, "Hängt an einem Seil: die Winde treffen." },
+        { f.m_gatherN > 0, "Fügt sich zu einem Schiff: hart treffen, dann zerfällt es." },
+        { f.m_searchArc > 0, "Ruft Verstärkung, wenn sein Licht dich findet." },
+        { f.m_mimic.size() > 0, "Tarnt sich, bis du nahe kommst oder triffst." },
+        { f.m_mirror > 0, "Wirft Schüsse von vorn zurück." },
+        { d.m_guard > 0, "Sein Schild hält alles von vorn ab." },
+        { f.m_dome > 0, "Unter seine Kuppel dringt nichts von außen." },
+        { f.m_lens > 0, "Lenkt Schüsse um sich herum: nahe heran!" },
+        { f.m_jam > 0, "In seiner Nähe verstummen Bordsysteme." },
+        { f.m_rally > 0, "Versorgt andere mit Munition: sie feuern schneller." },
+        { d.m_mend > 0, "Flickt beschädigte Gegner zusammen." },
+        { f.m_echo > 0, "Schickt jeden Schuss zurück, den es hört." },
+        { f.m_trail > 0, "Zieht eine brennende Spur." },
+        { f.m_diveUp > 0, "Taucht ab und kommt unter dir herauf." },
+        { d.m_phaseOff > 0, "Verblasst und ist dann unerreichbar." },
+        { f.m_latch > 0, "Klammert sich fest: abschütteln!" },
+        { f.m_steal > 0, "Stiehlt Beute; abgeschossen gibt es sie zurück." },
+        { f.m_panic > 0, "Flieht im Konvoi, sobald ein Schuss fällt." },
+        { f.m_pass, "Schützt sein Schiff, danach das nächste." },
+        { d.m_path.m_key == "plunge", "Markiert einen Ort und stürzt darauf." },
+        { d.m_path.m_key == "flow", "Weicht Schüssen aus wie Wasser." },
+        { d.m_tether > 0, "Ein brennendes Band verbindet sie." },
+        { d.m_flockN > 0, "Führt eine Schar an." },
+        { d.m_splitN > 0, "Zerbricht in Stücke." },
+        { d.m_pull > 0, "Zieht dein Schiff zu sich." },
+        { f.m_blast > 0, "Seine Explosion trifft alles in der Nähe." },
+    };
+    std::string out;
+    int         n = 0;
+    for ( const auto &[has, word] : words )
+        if ( has && n < 2 )
+        {
+            out += ( out.empty() ? "" : " " ) + std::string( T( word ) );
+            ++n;
+        }
+    return out;
 }
 
 }   // namespace
@@ -215,10 +281,12 @@ void App::archive( float dt )
                 }
                 const ModelMesh &mm = Renderer::s_forge.get( m_cat, d.m_model );
                 float            reach = std::max( mm.m_radius * d.m_scale, d.m_radius * d.m_scale );
+                Vector2          mid = m_shopWorld.m_enemies.empty() ? Vector2{ FieldW * 0.5f, FieldH * 0.5f } : m_shopWorld.m_enemies.front().m_pos;
                 for ( const Enemy &e : m_shopWorld.m_enemies )
-                    reach = std::max( reach, std::sqrt( dist2( e.m_pos, { FieldW * 0.5f, FieldH * 0.5f } ) ) + e.m_def->m_radius * e.m_def->m_scale );
+                    if ( d.m_foe.m_moor.empty() || e.m_def->m_name != d.m_foe.m_moor )   // a winch at the end of a cable stays outside
+                        reach = std::max( reach, std::sqrt( dist2( e.m_pos, mid ) ) + e.m_def->m_radius * e.m_def->m_scale );
                 m_preview.setTheme( m_cat, "gallery", 1 );
-                m_preview.setView( { FieldW * 0.5f, FieldH * 0.5f }, std::max( 50.0f, reach * 1.25f ) );
+                m_preview.setView( mid, std::max( 50.0f, reach * 1.25f ) );
                 m_preview.reset();
             }
             // The enemy itself is the first on the field, its parts follow it.
@@ -250,6 +318,7 @@ void App::archive( float dt )
             fact( T( "Panzerung" ), d.m_invulnerable ? std::string( T( "unzerstörbar" ) ) : fmt( (long long)std::lround( d.m_hp ) ) );
             fact( T( "Punkte" ), fmt( d.m_score ) );
             fact( T( "Waffen" ), weaponsOf( d ) );
+            if ( std::string own = traitsOf( d ); !own.empty() ) fact( T( "Eigenart" ), own );
             if ( !d.m_parts.empty() ) fact( T( "Bauteile" ), std::to_string( d.m_parts.size() ) + ( d.m_shielded ? "  ·  " + std::string( T( "schützen den Rumpf" ) ) : "" ) );
         }
         hints( "Links/Rechts: Seite    Esc / B: zurück" );
@@ -306,7 +375,7 @@ void App::archive( float dt )
         std::vector<bool>        lit;
         for ( const PaintDef &p : paints() )
         {
-            bool open = !*p.m_need || m_feats.unlocked( p.m_need );
+            bool open = paintOpen( p );
             std::string mark = m_set.m_paint[0] == p.m_name ? "  [1]" : "";
             if ( m_set.m_paint[1] == p.m_name ) mark += "  [2]";
             names.push_back( std::string( T( p.m_title ) ) + mark );
@@ -314,7 +383,7 @@ void App::archive( float dt )
         }
         int c = list( names, lit, 28 );
         const PaintDef &p = paints()[(size_t)m_sel];
-        bool            open = !*p.m_need || m_feats.unlocked( p.m_need );
+        bool            open = paintOpen( p );
         if ( c >= 0 && open )
         {
             m_set.m_paint[m_paintPilot] = paints()[(size_t)c].m_name;
@@ -344,7 +413,11 @@ void App::archive( float dt )
         m_preview.present( { box.x + ( box.width - m_preview.width() * s ) * 0.5f, box.y, m_preview.width() * s, m_preview.height() * s } );
         float ty = y + r.height * 0.64f;
         ui::text( tf( "Für Pilot %d", m_paintPilot + 1 ), x + 40 * k, ty, 26, m_paintPilot == 0 ? ui::Accent : ui::Gold );
-        if ( !open )
+        // A paint another part of the series brings says so, open or not.
+        if ( const SeriesPart *from = std::string( p.m_need ).rfind( "part:", 0 ) == 0 ? seriesPart( atoi( p.m_need + 5 ) ) : nullptr )
+            for ( const std::string &l : ui::wrap( tf( open ? "Mitgebracht aus %s" : "Beende auf diesem Rechner die Kampagne von %s", from->m_title ), pw * 0.42f, 24 ) )
+                ui::text( l, x + 40 * k, ty += 38 * k, 24, open ? ui::Good : ui::Warn );
+        else if ( !open )
             for ( const AchievementDef &a : m_achieve.m_achievements )
                 if ( a.m_name == p.m_need )
                     ui::text( std::string( T( "Erfolg" ) ) + ": " + L( a.m_title, a.m_titleEn ), x + 40 * k, ty + 40 * k, 24, ui::Warn );
@@ -646,7 +719,7 @@ void App::saveGhost( long long best )
 
 void App::ghostStep()
 {
-    // Every second step a point of this flight; the best flight's point of the same moment on the field.
+    // Every second step a point of this flight.
     if ( !m_ghostActive || m_replaying ) return;
     const Player &p = m_world.m_players[0];
     if ( ( m_ghostStep & 1 ) == 0 )
@@ -658,9 +731,25 @@ void App::ghostStep()
         m_ghostRec.push_back( g );
     }
     ++m_ghostStep;
-    size_t i = (size_t)( m_ghostStep / 2 );
-    m_view.m_ghostOn = i < m_ghost.size() && m_ghost[i].m_x >= 0;
-    if ( m_view.m_ghostOn ) m_view.m_ghost = { (float)m_ghost[i].m_x, (float)m_ghost[i].m_y };
+}
+
+void App::placeGhost( float part )
+{
+    // Point i was kept after step 2i + 1; the picture shows the moment (m_ghostStep - 1 + part). Between two points it
+    // flies straight; it does not fly to where it came back after being shot down.
+    m_view.m_ghostOn = false;
+    if ( !m_ghostActive || m_replaying || m_ghost.empty() ) return;
+    float  u = std::max( 0.0f, ( (float)( m_ghostStep - 2 ) + clampf( part, 0.0f, 1.0f ) ) * 0.5f );
+    size_t i = (size_t)u;
+    if ( i >= m_ghost.size() || m_ghost[i].m_x < 0 ) return;
+    Vector2 at = { (float)m_ghost[i].m_x, (float)m_ghost[i].m_y };
+    if ( i + 1 < m_ghost.size() && m_ghost[i + 1].m_x >= 0 )
+    {
+        Vector2 to = { (float)m_ghost[i + 1].m_x, (float)m_ghost[i + 1].m_y };
+        if ( dist2( at, to ) < 80.0f * 80.0f ) at = add( at, mul( sub( to, at ), u - (float)i ) );
+    }
+    m_view.m_ghost = at;
+    m_view.m_ghostOn = true;
 }
 
 }   // namespace zenith

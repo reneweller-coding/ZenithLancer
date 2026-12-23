@@ -1,0 +1,178 @@
+# How light and weather change during a mission (docs/DATA.md, "Moods"). A theme's "mood" line names those that fit it;
+# the mission's seed takes one of them, or none in a third of the missions. "curve" gives how much of the mood is there
+# (0..1) by how far the mission has come (0..1); colours are mixed into the theme's own by the share after them, "times"
+# values multiply the theme's.
+
+# The sun goes down: long shadows, red light, then blue air; the windows light up.
+mood dusk
+  curve 0.1:0 0.72:1
+  sun 0.86 -0.46 0.12
+  suncolor #ff6a30 0.7 0.5
+  ambient #6a5a9c #1c1630 0.6 0.72
+  sky #1a1024 0.6
+  fog #4a2c44 0.5 1.2
+  clouds 0.12 #ff9a70 0.5
+  mist 0.1 #a06a70 0.5
+  windows 0.7
+  groundlight 0.86
+  stars 1.0
+
+# It begins before sunrise and ends in the day.
+mood dawn
+  curve 0.06:1 0.62:0
+  sun -0.86 -0.46 0.1
+  suncolor #ff8a60 0.65 0.42
+  ambient #4a5c94 #141a30 0.65 0.62
+  sky #0e1428 0.6
+  fog #3c4a6c 0.5 1.4
+  mist 0.22 #8a92b0 0.5
+  clouds 0.1 #ffb090 0.45
+  windows 0.7
+  groundlight 0.84
+
+# Night falls: a pale moon instead of the sun.
+mood night
+  curve 0.08:0 0.6:1
+  sun 0.35 -0.8 0.4
+  suncolor #7c94d8 0.85 0.5
+  ambient #36487c #0c1022 0.7 0.7
+  sky #04060e 0.8
+  fog #101a34 0.6 1.1
+  windows 0.9
+  groundlight 0.82
+
+# A storm draws up and breaks: clouds, rain, lightning, no more colours.
+mood storm
+  curve 0.14:0 0.56:1 0.9:1 1:0.85
+  suncolor #90a0b4 0.85 0.52
+  ambient #56647a #161c26 0.7 0.84
+  sky #0a0e14 0.7
+  fog #28323e 0.7 1.8
+  clouds 0.72 #76828f 0.75
+  mist 0.18 #76828f 0.6
+  lightning 0.75
+  waves 2.2
+  windows 0.3
+  groundlight 0.88
+  fore rain 0.75 #a8bcd8 600
+  fore cloud 0.4 #6a7684 470
+
+# The same, but it passes: the last third lies in the sun again.
+mood squall
+  curve 0.16:0 0.4:1 0.58:1 0.8:0
+  suncolor #90a0b4 0.85 0.45
+  ambient #56647a #161c26 0.7 0.76
+  sky #0a0e14 0.7
+  fog #28323e 0.7 1.7
+  clouds 0.66 #76828f 0.75
+  lightning 0.6
+  waves 2.0
+  groundlight 0.88
+  fore rain 0.7 #a8bcd8 600
+  fore cloud 0.35 #6a7684 470
+
+# Haze closes in: the ground pales, the far things go first.
+mood haze
+  curve 0.12:0 0.55:1 0.85:1 1:0.6
+  suncolor #d8d0c0 0.4 0.78
+  ambient #a8b0b4 #303438 0.35 0.95
+  fog - 0 2.7
+  mist 0.34 #b0b8bc 0.4
+  clouds 0.2 #c0c6ca 0.4
+  groundlight 0.94
+  fore mist 0.6 #a8b0b4 300
+
+# Sand in the wind: brown air, streaks of it over everything.
+mood sandstorm
+  curve 0.14:0 0.5:1 0.8:1 1:0.4
+  suncolor #ffa850 0.6 0.58
+  ambient #a07c4c #3a2814 0.6 0.84
+  sky #2a1c0c 0.6
+  fog #6c4a26 0.8 4.2
+  mist 0.3 #b88a50 0.7
+  clouds 0.3 #80603a 0.8
+  groundlight 0.92
+  fore dust 1.0 #d0a468 620
+  fore mist 0.6 #a87c48 320
+
+# Ash comes down from the vents, grey and slow, and dims the day.
+mood ashfall
+  curve 0.12:0 0.6:1
+  suncolor #c08a70 0.5 0.52
+  ambient #6a5c58 #1c1614 0.6 0.78
+  fog #2c2422 0.6 2.2
+  clouds 0.4 #4a403c 0.7
+  mist 0.2 #54484a 0.6
+  groundlight 0.9
+  fore snow 0.8 #8a7e78 600
+  fore smoke 0.45 #2e2826 430
+
+# Snow thickens until the ground is only a guess.
+mood blizzard
+  curve 0.14:0 0.55:1 0.85:1 1:0.7
+  suncolor #c8d8ec 0.6 0.6
+  ambient #90a4c0 #283040 0.5 0.86
+  fog #7c90a8 0.6 3.0
+  clouds 0.4 #c8d4e2 0.6
+  mist 0.32 #c0ccdc 0.6
+  groundlight 0.94
+  fore snow 1.0 #eef4ff 580
+  fore mist 0.6 #b4c4d8 320
+
+# Northern lights in a deepening night.
+mood aurora
+  curve 0.08:0 0.5:1
+  sun 0.3 -0.85 0.35
+  suncolor #90b0e0 0.8 0.42
+  ambient #3a7c74 #0c1a22 0.6 0.66
+  sky #04100e 0.7
+  fog #0e2c30 0.5 1.1
+  windows 0.6
+  aurora 1.0 #50ffa0 #5a60e0
+
+# A moon crosses the sun: for a while it is night in the middle of the day.
+mood eclipse
+  curve 0.26:0 0.46:1 0.6:1 0.82:0
+  suncolor #7c88c8 0.8 0.3
+  ambient #2c3668 #0a0c1c 0.7 0.6
+  sky #04040c 0.8
+  fog #0c1024 0.6 1.0
+  nebula 0.65
+  planet #181a2c 0.8
+  stars 1.7
+  windows 0.8
+  groundlight 0.84
+
+# Out in space: a cloud of the nebula closes round the field and lets it go again.
+mood veil
+  curve 0.14:0 0.46:1 0.66:1 0.92:0.1
+  suncolor #c0a8ff 0.45 0.7
+  ambient #6a5aa8 #1a1430 0.5 0.95
+  sky #0e0a1c 0.7
+  nebula 1.1 #46308a 0.5
+  stars 0.5
+  fore mist 0.55 #4a3c80 340
+  fore dust 0.5 #a090d0 600
+
+# A flare of the sun: the light turns to brass, glowing dust drives past.
+mood flare
+  curve 0.2:0 0.55:1 0.8:1 1:0.5
+  suncolor #ffa040 0.75 1.05
+  ambient #9a5a3c #2a120a 0.65 0.95
+  sky #140804 0.7
+  nebula 0.62 #8a3a10 0.85
+  stars 0.6
+  planet #c07040 0.4
+  fore dust 0.8 #ffb060 640
+  bloom 1.1
+
+# The forest breathes: spores rise, the air turns green.
+mood spores
+  curve 0.12:0 0.58:1
+  suncolor #c8ff9a 0.5 0.7
+  ambient #4a8a5c #10200e 0.6 0.82
+  fog #1c4a2c 0.6 1.9
+  mist 0.26 #7ac088 0.7
+  groundlight 0.92
+  fore dust 0.9 #b8ff90 520
+  fore mist 0.45 #4a7a54 320

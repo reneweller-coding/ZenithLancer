@@ -21,9 +21,9 @@ effects are made by the program itself, from plain-text data anybody can change.
 
 ## Download
 
-**[ZenithLancer-1.1.0-windows-x64.zip](https://github.com/reneweller-coding/ZenithLancer/releases/download/v1.1.0/ZenithLancer-1.1.0-windows-x64.zip)**
+**[ZenithLancer-2.0.0-windows-x64.zip](https://github.com/reneweller-coding/ZenithLancer/releases/download/v2.0.0/ZenithLancer-2.0.0-windows-x64.zip)**
 for Windows 10 and 11: unpack it anywhere and start `ZenithLancer.exe`, nothing to install. The
-**[Linux archive](https://github.com/reneweller-coding/ZenithLancer/releases/download/v1.1.0/ZenithLancer-1.1.0-linux-x86_64.tar.gz)**
+**[Linux archive](https://github.com/reneweller-coding/ZenithLancer/releases/download/v2.0.0/ZenithLancer-2.0.0-linux-x86_64.tar.gz)**
 runs on any x86-64 distribution with glibc 2.35 or newer, SteamOS included. Both carry the player's readme
 (`README.txt`), the credits and the licence. The same packages are on
 **[itch.io](https://reneweller-coding.itch.io/zenith-lancer)**, where the itch app installs and updates them.
@@ -46,16 +46,20 @@ Windows' SmartScreen may warn once ("More info", "Run anyway").
 | Quill's workshop | The mission plan, where the path forks |
 | ![A boss fight](docs/shots/boss.png) | ![The storm belts of Thalassa](docs/shots/thalassa.png) |
 | A boss, part by part | The storm belts of Thalassa |
+| ![The empty quarters](docs/shots/land.png) | ![Carriers over the Odile shaft](docs/shots/fleet.png) |
+| One ground gives way to the next | Great ships below the fight |
 | ![The asteroid belt of the Shatter](docs/shots/shatter.png) | ![The jungle moon Sylvara](docs/shots/sylvara.png) |
 | The asteroid belt of the Shatter | The jungle moon Sylvara |
 | ![The corona of Solenne](docs/shots/corona.png) | ![Two pilots](docs/shots/coop.png) |
 | In the corona of Solenne | The campaign for two |
+| ![The map of an expedition](docs/shots/route.png) | ![Three cards](docs/shots/cards.png) |
+| An expedition's map | After every flight one of three cards |
 | ![A radio call](docs/shots/radio.png) | ![The log book](docs/shots/logbook.png) |
 | A radio call and its speaker | The log book and its crystals |
 
 ### In motion
 
-| ![The Curator's last phase](docs/shots/motion_curator.gif) | ![A storm over Vael](docs/shots/motion_vael.gif) | ![Two pilots](docs/shots/motion_coop.gif) |
+| ![The Curator](docs/shots/motion_curator.gif) | ![Crystal rain over Vael](docs/shots/motion_vael.gif) | ![Two pilots](docs/shots/motion_coop.gif) |
 |:---:|:---:|:---:|
 | The Curator | Over the gas giant Vael | Arcade for two |
 
@@ -71,7 +75,7 @@ her from world to world.
 - **The campaign:** five episodes (the foundries of Pyra, the ocean world Thalassa, the asteroid belt of the Shatter,
   the jungle moon Sylvara, the sun Solenne) and an epilogue over the gas giant Vael, 72 missions with forks in the path and secret missions, bosses in
   several parts, three save slots. A later episode opens once the one before is finished.
-- **A ground to wreck:** 26–30 kinds on every world, silos and smokestacks, rigs and boats, domes, tower blocks,
+- **A ground to wreck:** 26–30 kinds on every ground, silos and smokestacks, rigs and boats, domes, tower blocks,
   wind rotors, crystal spires, drums and crates, guns that shoot back and launch pads from which fliers rise; swarms of
   fliers between the waves.
 - **The workshop:** between the missions Quill sells hulls, front and rear guns with eleven power levels, two
@@ -84,6 +88,22 @@ her from world to world.
 - **Boss rush:** the fourteen great bosses in a row, with full gear.
 - **Seven difficulties,** from Cadet to Suicide, and the hidden Zenith beyond.
 - **German and English:** the game starts in your system's language (Options > Language).
+
+### New in 2.0.0
+
+- **About two hundred grounds:** every mission crosses two or three of them, and one gives way to the next in flight.
+  Dusk, storms, snow and northern lights pass over them.
+- **Every world builds its own way:** 891 buildings in streets, yards and harbours, no two of the same build, 25 landmarks,
+  and below the fight great ships go their way: the Directorate's carriers and frigates, Solenne's freighters.
+- **Forty new enemies, each with a trick of its own:** cart trains hurt only at the tail, thieves that carry your pickups off, mirror crabs, beetles under
+  domes you fly into, storm eyes whose search light calls for help.
+- **Ships with substance:** plates, seams and wear on every hull, your guns on your ship, damage that shows; explosions
+  and shots with shapes of their own.
+- **Expedition,** a new mode: a run across a map of fourteen stations, a card after every flight, one ship, different
+  every time; an expedition of the day for everyone.
+- **Thirty new pieces of music:** six for the missions of each episode, one for the bosses on the way.
+- **A free field:** radio calls and instruments live beside it. **Smooth motion** on screens above 60 Hz.
+- **The parts know each other:** a campaign finished in another part brings a paint and a little start money.
 
 ### New in 1.0.0
 
@@ -170,6 +190,7 @@ The program carries its own tools; the first four open no window.
 
     ZenithLancer --validate                     # every data file and reference
     ZenithLancer --simall [--difficulty N] [--episode E] [--mortal] [--loadout "..."]   # autopilot balance runs
+    ZenithLancer --expedition SEED [--runs N] [--difficulty N] [--mortal]   # whole expeditions by the autopilot
     ZenithLancer --weapons                      # every gun's damage and energy a second
     ZenithLancer --langcheck all                # the texts that lack their English
     ZenithLancer --shot work/x.png --level e1_01 --at 60 [--theme lava] [--loadout "..."]
@@ -225,6 +246,22 @@ Arcade-Modus für einen oder zwei Spieler, die Bossjagd, sieben Schwierigkeitsgr
 **Windows, Linux und das Steam Deck**, frei und quelloffen unter der AGPL-3.0. Schiffe, Gegner, Landschaften und
 Geräuscheffekte erzeugt das Programm selbst, aus Textdateien, die jeder ändern kann.
 
+### Neu in 2.0.0
+
+- **Rund zweihundert Böden:** jeder Einsatz führt über zwei oder drei davon, und im Flug geht einer in den nächsten
+  über. Dämmerung, Stürme, Schnee und Polarlichter ziehen darüber hin.
+- **Jede Welt baut auf ihre Art:** 891 Bauwerke in Straßen, Höfen und Häfen, keine zwei gleich gebaut, 25 Wahrzeichen,
+  und unter dem Kampf ziehen große Schiffe ihre Bahn: Träger und Fregatten des Direktorats, Solennes Frachter.
+- **Vierzig neue Gegner, jeder mit seiner eigenen List:** Karrenzüge, die nur hinten verwundbar sind, Diebe, die Beute davontragen,
+  Spiegelkrebse, Käfer unter Glocken, in die man hineinfliegt, Wetteraugen, deren Suchlicht Hilfe ruft.
+- **Schiffe mit Substanz:** Platten, Fugen und Gebrauchsspuren, die eigenen Kanonen am Rumpf, sichtbarer Schaden;
+  Explosionen und Geschosse mit eigenen Formen.
+- **Expedition,** ein neuer Modus: ein Lauf über eine Karte mit vierzehn Stationen, nach jedem Flug eine Karte, ein
+  einziges Schiff, jedes Mal anders; dazu eine Expedition des Tages für alle.
+- **Dreißig neue Musikstücke:** sechs für die Einsätze jeder Episode, eins für die Bosse unterwegs.
+- **Ein freies Feld:** Funk und Anzeigen stehen daneben. **Flüssige Bewegung** auf Bildschirmen über 60 Hz.
+- **Die Teile kennen sich:** eine beendete Kampagne in einem anderen Teil bringt eine Lackierung und etwas Startgeld.
+
 ### Neu in 1.0.0
 
 - **Die Kampagne zu zweit:** zwei Piloten fliegen die Kampagne gemeinsam, jeder mit eigener Ausrüstung und Kasse; ein
@@ -248,10 +285,10 @@ Geräuscheffekte erzeugt das Programm selbst, aus Textdateien, die jeder ändern
 
 ### Herunterladen und starten
 
-- **Windows 10 und 11:** [ZenithLancer-1.1.0-windows-x64.zip](https://github.com/reneweller-coding/ZenithLancer/releases/download/v1.1.0/ZenithLancer-1.1.0-windows-x64.zip)
+- **Windows 10 und 11:** [ZenithLancer-2.0.0-windows-x64.zip](https://github.com/reneweller-coding/ZenithLancer/releases/download/v2.0.0/ZenithLancer-2.0.0-windows-x64.zip)
   irgendwohin entpacken und `ZenithLancer.exe` starten, ohne Installation. Das Programm ist nicht signiert:
   SmartScreen warnt unter Umständen einmal ("Weitere Informationen", "Trotzdem ausführen").
-- **Linux** (x86-64, glibc 2.35 oder neuer): [ZenithLancer-1.1.0-linux-x86_64.tar.gz](https://github.com/reneweller-coding/ZenithLancer/releases/download/v1.1.0/ZenithLancer-1.1.0-linux-x86_64.tar.gz)
+- **Linux** (x86-64, glibc 2.35 oder neuer): [ZenithLancer-2.0.0-linux-x86_64.tar.gz](https://github.com/reneweller-coding/ZenithLancer/releases/download/v2.0.0/ZenithLancer-2.0.0-linux-x86_64.tar.gz)
   entpacken und `./ZenithLancer` starten.
 - **Steam Deck:** das Linux-Archiv im Desktop-Modus entpacken, in Steam "Ein Nicht-Steam-Spiel hinzufügen" und
   `ZenithLancer` auswählen. Das Spiel erkennt das Deck, startet im Vollbild (1280 x 800) und spielt sich mit den

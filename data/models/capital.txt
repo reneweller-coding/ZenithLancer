@@ -1,0 +1,352 @@
+# The capital ships between the ground and the field (docs/DATA.md, "Capital ships"). Written by tools/gen_sights.py (part one's repository).
+
+# Fleet carrier of the Directorate: an angled flight deck over a broad hull, the island to starboard
+model cap_carrier
+  part hull y=0 len=410 wid=84 hgt=34 shape=hex round=4 color=#b4bcc8
+  part hull y=-6 z=10 len=360 wid=110 hgt=20 shape=box round=3 color=#7c8696
+  part plate y=18 thick=6 pts="-46,-196;26,-204;50,-160;50,40;64,74;64,182;-46,190;-66,120;-66,-40" color=#454e66
+  part box x=-14 y=21.5 z=-10 w=3 h=1 d=350 emit=0.3 color=#c89a3c
+  part box x=12 y=21.5 z=-30 w=2 h=1 d=300 color=#8f97a6
+  part box x=-14 y=21.6 z=-170 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=-130 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=-90 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=-50 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=-10 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=30 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=70 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=110 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-14 y=21.6 z=150 w=16 h=0.8 d=3 color=#c6ccd6
+  part box x=-34 y=21.4 z=30 w=3 h=0.8 d=250 rot=9 color=#8f97a6
+  part box x=34 y=21.1 z=-120 w=24 h=1 d=30 color=#2c3446
+  part box x=34 y=21.1 z=-20 w=24 h=1 d=30 color=#2c3446
+  part box x=34 y=21.1 z=110 w=24 h=1 d=30 color=#2c3446
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=26 z=-160 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=38 z=-133 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=26 z=-106 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=38 z=-79 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=26 z=-52 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=38 z=-25 rot=-30 color=#aab2c0
+  part plate y=23 thick=2.4 pts="0,-9;7,6;0,3;-7,6" x=26 z=2 rot=-30 color=#aab2c0
+  part box x=52 y=31 z=64 w=20 h=22 d=86 taper=0.12 color=#b4bcc8
+  part box x=52 y=48 z=54 w=16 h=12 d=40 taper=0.2 color=#c4cad4
+  part box x=52 y=49.5 z=32 w=12 h=3 d=4 emit=0.7 color=#ffd890
+  part disc x=52 y=67 z=72 r=3 h=26 seg=6 color=#7c8696
+  part disc x=52 y=61 z=72 r=11 h=2 seg=12 color=#aab2c0
+  part disc x=-62 y=13.57 z=-30 r=10.35 h=3.15 seg=12 color=#3a4250
+  part box x=-62 y=17.4 z=-30 w=13.5 h=5.4 d=14.4 taper=0.2 color=#b4bcc8
+  part gun x=-64.47 y=17.4 z=-44.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part gun x=-59.52 y=17.4 z=-44.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part disc x=-62 y=13.57 z=100 r=10.35 h=3.15 seg=12 color=#3a4250
+  part box x=-62 y=17.4 z=100 w=13.5 h=5.4 d=14.4 taper=0.2 color=#b4bcc8
+  part gun x=-64.47 y=17.4 z=85.6 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part gun x=-59.52 y=17.4 z=85.6 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part disc x=62 y=13.57 z=-120 r=10.35 h=3.15 seg=12 color=#3a4250
+  part box x=62 y=17.4 z=-120 w=13.5 h=5.4 d=14.4 taper=0.2 color=#b4bcc8
+  part gun x=59.52 y=17.4 z=-134.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part gun x=64.47 y=17.4 z=-134.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part disc x=62 y=13.57 z=150 r=10.35 h=3.15 seg=12 color=#3a4250
+  part box x=62 y=17.4 z=150 w=13.5 h=5.4 d=14.4 taper=0.2 color=#b4bcc8
+  part gun x=59.52 y=17.4 z=135.6 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part gun x=64.47 y=17.4 z=135.6 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part engine x=-42 y=0 z=206 r=11 len=28 glow=#ffc070 mirror=0 color=#3a4250
+  part engine x=-15 y=0 z=206 r=11 len=28 glow=#ffc070 mirror=0 color=#3a4250
+  part engine x=15 y=0 z=206 r=11 len=28 glow=#ffc070 mirror=0 color=#3a4250
+  part engine x=42 y=0 z=206 r=11 len=28 glow=#ffc070 mirror=0 color=#3a4250
+  part greeble y=14 z=196 w=90 d=24 n=20 size=6 seed=1930 color=#7c8696
+  part light x=-46 y=22 z=-192 r=2.5 color=#ff5040
+  part light x=48 y=22 z=-168 r=2.5 color=#60ff90
+  part light x=52 y=88 z=72 r=2.5 color=#ff5040
+  part light x=-46 y=22 z=188 r=2.5 mirror=1 color=#ffc040
+  part light x=-66 y=22 z=40 r=2.2 color=#ffc040
+
+# Cruiser of the Directorate: a hammer bow, three great turrets on its line, short wings
+model cap_cruiser
+  part hull y=0 len=324 wid=82 hgt=32 shape=hammer round=3 color=#b4bcc8
+  part hull y=10 z=40 len=220 wid=44 hgt=26 shape=box round=4 color=#2c3a5e
+  part box y=18.5 z=-118 w=74 h=5 d=34 color=#2c3a5e
+  part box y=16.5 z=-140 w=60 h=3 d=6 emit=0.3 color=#c89a3c
+  part wing x=24 y=2 z=88 span=56 root=104 tip=44 sweep=34 thick=7 stripe=#c89a3c color=#2c3a5e
+  part disc y=20.62 z=-96 r=17.25 h=5.25 seg=12 color=#3a4250
+  part box y=27 z=-96 w=22.5 h=9 d=24 taper=0.2 color=#b4bcc8
+  part gun x=-8.25 y=27 z=-120 r=2.1 len=33 mirror=0 color=#3a4250
+  part gun y=27 z=-120 r=2.1 len=33 mirror=0 color=#3a4250
+  part gun x=8.25 y=27 z=-120 r=2.1 len=33 mirror=0 color=#3a4250
+  part disc y=24.45 z=-44 r=16.1 h=4.9 seg=12 color=#3a4250
+  part box y=30.4 z=-44 w=21 h=8.4 d=22.4 taper=0.2 color=#b4bcc8
+  part gun x=-7.7 y=30.4 z=-66.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part gun y=30.4 z=-66.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part gun x=7.7 y=30.4 z=-66.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part disc y=26.45 z=94 r=16.1 h=4.9 seg=12 color=#3a4250
+  part box y=32.4 z=94 w=21 h=8.4 d=22.4 taper=0.2 color=#b4bcc8
+  part gun x=-7.7 y=32.4 z=116.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part gun y=32.4 z=116.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part gun x=7.7 y=32.4 z=116.4 r=1.96 len=30.8 mirror=0 color=#3a4250
+  part box y=32 z=26 w=34 h=20 d=56 taper=0.25 color=#c4cad4
+  part box y=48 z=16 w=22 h=12 d=24 taper=0.2 color=#b4bcc8
+  part box y=47.5 z=5 w=16 h=3 d=3 emit=0.7 color=#ffd890
+  part disc y=67 z=30 r=2 h=26 seg=6 color=#7c8696
+  part box y=67 z=30 w=20 h=2 d=4 color=#7c8696
+  part box x=27 y=13.5 z=-10 w=5 h=3 d=170 emit=0.22 mirror=1 color=#c89a3c
+  part greeble y=22 z=130 w=40 d=50 n=26 size=5 seed=8721 color=#7c8696
+  part greeble y=15 z=-20 w=50 d=120 n=24 size=4 seed=3721 color=#7c8696
+  part engine y=2 z=166 r=14 len=28 glow=#ffc070 color=#3a4250
+  part engine x=28 y=0 z=160 r=10 len=24 glow=#ffb050 color=#3a4250
+  part light x=38 y=10 z=-140 r=2.5 mirror=1 color=#ffc040
+  part light x=78 y=6 z=108 r=2.4 color=#ff5040
+  part light x=-78 y=6 z=108 r=2.4 color=#60ff90
+  part light y=82 z=30 r=2.2 color=#ff5040
+
+# Frigate of the Directorate: a slender hull between two outrigger pods
+model cap_frigate
+  part hull y=0 len=236 wid=38 hgt=24 shape=needle round=3 seg=10 color=#b4bcc8
+  part hull x=40 y=-2 z=34 len=116 wid=18 hgt=16 shape=cigar mirror=1 color=#2c3a5e
+  part wing x=10 y=0 z=30 span=34 root=54 tip=40 sweep=8 thick=5 color=#7c8696
+  part wing x=10 y=0 z=74 span=34 root=30 tip=20 sweep=10 thick=4 color=#7c8696
+  part box y=14 z=10 w=16 h=8 d=90 taper=0.2 color=#2c3a5e
+  part box y=21.5 w=12 h=9 d=26 taper=0.3 color=#c4cad4
+  part box y=23 z=-11 w=8 h=2 d=2 emit=0.7 color=#ffd890
+  part disc y=10.57 z=-52 r=10.35 h=3.15 seg=12 color=#3a4250
+  part box y=14.4 z=-52 w=13.5 h=5.4 d=14.4 taper=0.2 color=#b4bcc8
+  part gun x=-2.48 y=14.4 z=-66.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part gun x=2.48 y=14.4 z=-66.4 r=1.26 len=19.8 mirror=0 color=#3a4250
+  part disc y=17.4 z=62 r=9.2 h=2.8 seg=12 color=#3a4250
+  part box y=20.8 z=62 w=12 h=4.8 d=12.8 taper=0.2 color=#b4bcc8
+  part gun x=-2.2 y=20.8 z=74.8 r=1.12 len=17.6 mirror=0 color=#3a4250
+  part gun x=2.2 y=20.8 z=74.8 r=1.12 len=17.6 mirror=0 color=#3a4250
+  part box y=11 z=-84 w=10 h=2 d=5 emit=0.3 color=#c89a3c
+  part greeble y=10 z=90 w=16 d=40 n=14 size=3.4 seed=1052 color=#7c8696
+  part engine y=0 z=118 r=9 len=20 glow=#ffc070 color=#3a4250
+  part engine x=40 y=-2 z=96 r=6 len=14 glow=#ffb050 color=#3a4250
+  part light x=49 y=0 z=-20 r=2 color=#ff5040
+  part light x=-49 y=0 z=-20 r=2 color=#60ff90
+  part light y=28 z=12 r=2 color=#ffc040
+
+# Container freighter: a spine full of boxes between the bridge and the drives
+model cap_freighter
+  part box y=-1 z=4 w=14 h=14 d=330 color=#5a544c
+  part hull y=0 z=-172 len=70 wid=56 hgt=34 shape=hex round=4 color=#8c8474
+  part box y=20 z=-168 w=34 h=12 d=30 taper=0.25 color=#a09682
+  part box y=21.5 z=-184 w=24 h=3 d=3 emit=0.7 color=#ffe0a0
+  part box x=-22 y=4 z=-118 w=27 h=24 d=25 color=#5a3a34
+  part box x=-47 y=0.5 z=-118 w=20 h=17 d=25 color=#5a3a34
+  part box x=22 y=7 z=-118 w=27 h=24 d=25 color=#6c7078
+  part box x=47 y=0.5 z=-118 w=20 h=17 d=25 color=#48684c
+  part box x=-22 y=4 z=-91 w=27 h=24 d=25 color=#5a3a34
+  part box x=-47 y=0.5 z=-91 w=20 h=17 d=25 color=#35606a
+  part box x=22 y=4 z=-91 w=27 h=24 d=25 color=#5a3a34
+  part box x=-22 y=4 z=-64 w=27 h=24 d=25 color=#48684c
+  part box x=22 y=7 z=-64 w=27 h=24 d=25 color=#6c7078
+  part box x=47 y=0.5 z=-64 w=20 h=17 d=25 color=#35606a
+  part box x=-22 y=7 z=-37 w=27 h=24 d=25 color=#35606a
+  part box x=-47 y=0.5 z=-37 w=20 h=17 d=25 color=#94783c
+  part box x=22 y=4 z=-10 w=27 h=24 d=25 color=#35606a
+  part box x=47 y=0.5 z=-10 w=20 h=17 d=25 color=#7a4630
+  part box x=-22 y=4 z=17 w=27 h=24 d=25 color=#8a8272
+  part box x=-47 y=0.5 z=17 w=20 h=17 d=25 color=#6c7078
+  part box x=22 y=4 z=17 w=27 h=24 d=25 color=#48684c
+  part box x=-22 y=4 z=44 w=27 h=24 d=25 color=#5a3a34
+  part box x=-47 y=0.5 z=44 w=20 h=17 d=25 color=#48684c
+  part box x=22 y=4 z=44 w=27 h=24 d=25 color=#6c7078
+  part box x=47 y=0.5 z=44 w=20 h=17 d=25 color=#48684c
+  part box x=-22 y=7 z=71 w=27 h=24 d=25 color=#7a4630
+  part box x=-47 y=0.5 z=71 w=20 h=17 d=25 color=#7a4630
+  part box x=22 y=4 z=71 w=27 h=24 d=25 color=#5a3a34
+  part box x=-22 y=4 z=98 w=27 h=24 d=25 color=#48684c
+  part box x=-47 y=0.5 z=98 w=20 h=17 d=25 color=#6c7078
+  part box x=22 y=4 z=98 w=27 h=24 d=25 color=#8a8272
+  part box x=47 y=0.5 z=98 w=20 h=17 d=25 color=#8a8272
+  part box y=9 z=-10 w=6 h=4 d=250 color=#3c3832
+  part box y=9 z=150 w=92 h=34 d=46 taper=0.12 color=#7a7264
+  part box y=33 z=150 w=44 h=14 d=30 color=#5a544c
+  part disc x=-26 y=33 z=160 r=5 h=26 seg=8 color=#4a443c
+  part disc y=33 z=160 r=5 h=26 seg=8 color=#4a443c
+  part disc x=26 y=33 z=160 r=5 h=26 seg=8 color=#4a443c
+  part engine y=6 z=184 r=14 len=30 glow=#ffa050 color=#3c3832
+  part engine x=32 y=4 z=182 r=11 len=26 glow=#ffa050 color=#3c3832
+  part light x=28 y=12 z=-196 r=2.2 color=#ff5040
+  part light x=-28 y=12 z=-196 r=2.2 color=#60ff90
+  part light x=46 y=28 z=134 r=2.4 mirror=1 color=#ffb040
+  part light y=14 r=2 color=#ffb040
+
+# Gas tanker from Vael: five pressure spheres on an open frame
+model cap_gastanker
+  part box x=20 y=-6 z=6 w=7 h=8 d=290 mirror=1 color=#6a7078
+  part box y=-7.5 z=6 w=47 h=5 d=270 color=#40464e
+  part sphere y=6 z=-98 r=25 seg=14 color=#a89c84
+  part ring y=7 z=-98 r=25.6 thick=1.8 seg=24 color=#8a5a34
+  part box y=30.5 z=-98 w=7 h=5 d=7 color=#5a6068
+  part box y=30.5 z=-74 w=4 h=3 d=44 color=#8a5a34
+  part sphere y=6 z=-50 r=25 seg=14 color=#a89c84
+  part ring y=7 z=-50 r=25.6 thick=1.8 seg=24 color=#8a5a34
+  part box y=30.5 z=-50 w=7 h=5 d=7 color=#5a6068
+  part box y=30.5 z=-26 w=4 h=3 d=44 color=#8a5a34
+  part sphere y=6 z=-2 r=25 seg=14 color=#a89c84
+  part ring y=7 z=-2 r=25.6 thick=1.8 seg=24 color=#8a5a34
+  part box y=30.5 z=-2 w=7 h=5 d=7 color=#5a6068
+  part box y=30.5 z=22 w=4 h=3 d=44 color=#8a5a34
+  part sphere y=6 z=46 r=25 seg=14 color=#a89c84
+  part ring y=7 z=46 r=25.6 thick=1.8 seg=24 color=#8a5a34
+  part box y=30.5 z=46 w=7 h=5 d=7 color=#5a6068
+  part box y=30.5 z=70 w=4 h=3 d=44 color=#8a5a34
+  part sphere y=6 z=94 r=25 seg=14 color=#a89c84
+  part ring y=7 z=94 r=25.6 thick=1.8 seg=24 color=#8a5a34
+  part box y=30.5 z=94 w=7 h=5 d=7 color=#5a6068
+  part box y=30.5 z=118 w=4 h=3 d=44 color=#8a5a34
+  part hull y=0 z=-148 len=56 wid=52 hgt=26 shape=wedge round=4 color=#8a909a
+  part box y=16 z=-140 w=26 h=10 d=18 taper=0.3 color=#a4aab2
+  part box y=17.25 z=-150 w=18 h=2.5 d=2.5 emit=0.7 color=#ffe0a0
+  part box y=7 z=150 w=70 h=30 d=40 taper=0.15 color=#6a7078
+  part greeble y=22 z=150 w=50 d=30 n=16 size=6 seed=5349 color=#8a909a
+  part engine x=20 y=4 z=180 r=12 len=26 glow=#ffa050 color=#40464e
+  part light y=36 z=-98 r=2.2 color=#ff5040
+  part light y=36 z=94 r=2.2 color=#ff5040
+  part light x=28 y=4 z=-120 r=2 mirror=1 color=#ffb040
+
+# Colony ship, now a hospital: a white spindle through a turning wheel with gardens
+model cap_colony
+  part hull y=0 len=440 wid=44 hgt=36 shape=cigar round=3 seg=12 color=#c0c4c0
+  part hull y=6 z=-140 len=90 wid=62 hgt=26 shape=blob seg=12 color=#a8b0b0
+  part box y=23 z=-160 w=26 h=6 d=14 taper=0.3 color=#c0c4c0
+  part box y=23.25 z=-168 w=18 h=2.5 d=2.5 emit=0.7 color=#ffe0a0
+  part ring y=0 r=104 thick=11 seg=36 group=spin spin=5 color=#b0b6b6
+  part ring y=9 r=104 thick=3.4 seg=36 emit=0.32 group=spin spin=5 color=#ffe6b0
+  part box y=0 z=-58 w=9 h=8 d=84 group=spin spin=5 color=#8a9294
+  part box x=50.23 y=0 z=-29 w=9 h=8 d=84 rot=60 group=spin spin=5 color=#8a9294
+  part box x=50.23 y=0 z=29 w=9 h=8 d=84 rot=120 group=spin spin=5 color=#8a9294
+  part box x=0 y=0 z=58 w=9 h=8 d=84 rot=180 group=spin spin=5 color=#8a9294
+  part box x=-50.23 y=0 z=29 w=9 h=8 d=84 rot=240 group=spin spin=5 color=#8a9294
+  part box x=-50.23 y=0 z=-29 w=9 h=8 d=84 rot=300 group=spin spin=5 color=#8a9294
+  part dome x=52 y=7 z=-90.07 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part dome x=104 y=7 z=-0 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part dome x=52 y=7 z=90.07 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part dome x=-52 y=7 z=90.07 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part dome x=-104 y=7 z=0 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part dome x=-52 y=7 z=-90.07 r=17 ry=12 seg=12 group=spin spin=5 color=#4c7a52
+  part disc y=18 r=28 h=16 seg=16 color=#c0c4c0
+  part box y=26.75 w=30 h=1.5 d=9 emit=0.25 color=#4aa070
+  part box y=26.75 w=9 h=1.5 d=30 emit=0.25 color=#4aa070
+  part box y=0 z=160 w=76 h=28 d=60 taper=0.2 color=#8a9294
+  part greeble y=14 z=158 w=56 d=46 n=18 size=6 seed=4902 color=#a8b0b0
+  part engine y=0 z=214 r=13 len=30 glow=#9fd8ff color=#5a6264
+  part engine x=27 y=0 z=206 r=10 len=26 glow=#9fd8ff color=#5a6264
+  part light y=24 z=-196 r=2.4 color=#ff5040
+  part light x=38 y=16 z=180 r=2.4 mirror=1 color=#ffb040
+
+# Raider of the belt: two hulls of different wrecks welded together behind a ram
+model cap_corsair
+  part hull x=-14 y=0 len=236 wid=56 hgt=30 shape=wedge round=3 color=#6e3426
+  part hull x=26 y=2 z=34 len=164 wid=40 hgt=28 shape=cigar round=3 color=#7a6a48
+  part cone r=13 len=62 x=-14 z=-138 y=-1 seg=8 color=#8a8a88
+  part ring x=-14 y=0 z=-112 r=15 thick=3 seg=12 pitch=90 color=#5a5a58
+  part plate y=15 thick=3 pts="-52,-30;-26,-46;-20,10;-44,26" color=#8c4a32
+  part plate y=17 thick=3 pts="8,-20;40,-28;46,24;12,30" color=#4c5450
+  part plate y=16 thick=3 pts="-34,40;2,34;6,80;-30,88" color=#94602c
+  part wing x=-34 y=0 z=60 span=58 root=60 tip=22 sweep=30 thick=5 mirror=0 rot=180 stripe=#a8a498 color=#5a2a20
+  part box x=62 y=3 z=20 w=44 h=6 d=8 rot=-20 color=#4c5450
+  part box x=82 y=3 z=4 w=8 h=6 d=46 rot=-20 color=#4c5450
+  part box x=86 y=6 z=-22 w=18 h=8 d=10 rot=-20 color=#94602c
+  part box x=-12 y=22 z=30 w=26 h=16 d=44 taper=0.25 color=#8a5038
+  part box x=-12 y=25.5 z=9 w=18 h=3 d=3 emit=0.7 color=#ffb050
+  part disc x=-20 y=43 z=44 r=1.8 h=30 seg=6 color=#5a5a58
+  part disc x=-14 y=16.27 z=-44 r=14.95 h=4.55 seg=12 color=#2c2824
+  part box x=-14 y=21.8 z=-44 w=19.5 h=7.8 d=20.8 taper=0.2 color=#8a5038
+  part gun x=-17.57 y=21.8 z=-64.8 r=1.82 len=28.6 mirror=0 color=#2c2824
+  part gun x=-10.43 y=21.8 z=-64.8 r=1.82 len=28.6 mirror=0 color=#2c2824
+  part disc x=28 y=18.75 r=11.5 h=3.5 seg=12 color=#2c2824
+  part box x=28 y=23 w=15 h=6 d=16 taper=0.2 color=#7a6a48
+  part gun x=28 y=23 z=-16 r=1.4 len=22 mirror=0 color=#2c2824
+  part disc x=26 y=18.75 z=78 r=11.5 h=3.5 seg=12 color=#2c2824
+  part box x=26 y=23 z=78 w=15 h=6 d=16 taper=0.2 color=#7a6a48
+  part gun x=23.25 y=23 z=94 r=1.4 len=22 mirror=0 color=#2c2824
+  part gun x=28.75 y=23 z=94 r=1.4 len=22 mirror=0 color=#2c2824
+  part greeble x=-14 y=13 z=84 w=40 d=60 n=26 size=5 seed=7936 color=#5a5a58
+  part engine x=-30 y=0 z=122 r=13 len=26 glow=#ff7a38 mirror=0 color=#2c2824
+  part engine x=-4 y=0 z=124 r=9 len=22 glow=#ff7a38 mirror=0 color=#2c2824
+  part engine x=28 y=2 z=120 r=15 len=28 glow=#ffb060 mirror=0 color=#2c2824
+  part light x=-14 y=6 z=-104 r=2.4 color=#ff4030
+  part light x=86 y=12 z=-26 r=2.2 color=#ffb040
+  part light x=-88 y=4 z=66 r=2.2 color=#ff4030
+  part light x=-20 y=60 z=44 r=2 color=#ff4030
+
+# Raiding cutter: an arrow under two ragged plate sails
+model cap_reaver
+  part hull y=0 len=212 wid=44 hgt=22 shape=arrow round=3 color=#5c4a3a
+  part wing x=10 y=6 z=6 span=70 root=76 tip=26 sweep=62 thick=4 stripe=#b0a48c color=#7e3a28
+  part wing x=10 y=2 z=70 span=40 root=40 tip=16 sweep=26 thick=4 color=#3c6460
+  part box x=38 y=10 z=24 w=26 h=2 d=16 rot=30 color=#94602c
+  part box x=-44 y=10 z=34 w=20 h=2 d=22 rot=-38 color=#4c5450
+  part box y=14.5 z=20 w=14 h=11 d=40 taper=0.3 color=#7a6248
+  part box y=16.25 z=1 w=9 h=2.5 d=2.5 emit=0.7 color=#ffb050
+  part disc y=10.57 z=-26 r=10.35 h=3.15 seg=12 color=#2c2824
+  part box y=14.4 z=-26 w=13.5 h=5.4 d=14.4 taper=0.2 color=#7a6248
+  part gun x=-2.48 y=14.4 z=-40.4 r=1.26 len=19.8 mirror=0 color=#2c2824
+  part gun x=2.48 y=14.4 z=-40.4 r=1.26 len=19.8 mirror=0 color=#2c2824
+  part disc y=11 z=62 r=11 h=10 seg=8 color=#4c5450
+  part engine x=12 y=0 z=106 r=9 len=24 glow=#ff7a38 color=#2c2824
+  part light x=82 y=6 z=66 r=2 mirror=1 color=#ff4030
+  part light y=8 z=-96 r=2 color=#ffb040
+
+# Weaver of the Tessellate: hexagon frames strung along a gold crystal, still being built
+model cap_weaver
+  part crystal y=0 r=24 len=300 seg=6 emit=0.12 color=#b08c4c
+  part crystal y=6 z=-30 r=13 len=210 seg=4 emit=0.4 color=#ff70d8
+  part ring y=0 z=-86 r=40 thick=5 seg=6 rot=30 color=#8a7448
+  part ring y=3 z=-86 r=32 thick=2 seg=6 emit=0.3 color=#ff70d8
+  part box y=0 z=-106 w=4 h=4 d=40 color=#6a5a80
+  part box x=17.32 y=0 z=-96 w=4 h=4 d=40 rot=60 color=#6a5a80
+  part box x=17.32 y=0 z=-76 w=4 h=4 d=40 rot=120 color=#6a5a80
+  part box x=0 y=0 z=-66 w=4 h=4 d=40 rot=180 color=#6a5a80
+  part box x=-17.32 y=0 z=-76 w=4 h=4 d=40 rot=240 color=#6a5a80
+  part box x=-17.32 y=0 z=-96 w=4 h=4 d=40 rot=300 color=#6a5a80
+  part crystal x=20 y=4 z=-120.64 r=6 len=26 seg=4 rot=30 emit=0.2 color=#d0b070
+  part crystal x=40 y=4 z=-86 r=6 len=26 seg=4 rot=90 emit=0.2 color=#d0b070
+  part crystal x=20 y=4 z=-51.36 r=6 len=26 seg=4 rot=150 emit=0.2 color=#d0b070
+  part crystal x=-20 y=4 z=-51.36 r=6 len=26 seg=4 rot=210 emit=0.2 color=#d0b070
+  part crystal x=-40 y=4 z=-86 r=6 len=26 seg=4 rot=270 emit=0.2 color=#d0b070
+  part crystal x=-20 y=4 z=-120.64 r=6 len=26 seg=4 rot=330 emit=0.2 color=#d0b070
+  part ring y=0 z=-30 r=72 thick=5 seg=6 rot=30 color=#8a7448
+  part ring y=3 z=-30 r=57.6 thick=2 seg=6 emit=0.3 color=#ff70d8
+  part box y=0 z=-66 w=4 h=4 d=72 color=#6a5a80
+  part box x=31.18 y=0 z=-48 w=4 h=4 d=72 rot=60 color=#6a5a80
+  part box x=31.18 y=0 z=-12 w=4 h=4 d=72 rot=120 color=#6a5a80
+  part box x=0 y=0 z=6 w=4 h=4 d=72 rot=180 color=#6a5a80
+  part box x=-31.18 y=0 z=-12 w=4 h=4 d=72 rot=240 color=#6a5a80
+  part box x=-31.18 y=0 z=-48 w=4 h=4 d=72 rot=300 color=#6a5a80
+  part crystal x=36 y=4 z=-92.35 r=6 len=26 seg=4 rot=30 emit=0.2 color=#d0b070
+  part crystal x=72 y=4 z=-30 r=6 len=26 seg=4 rot=90 emit=0.2 color=#d0b070
+  part crystal x=36 y=4 z=32.35 r=6 len=26 seg=4 rot=150 emit=0.2 color=#d0b070
+  part crystal x=-36 y=4 z=32.35 r=6 len=26 seg=4 rot=210 emit=0.2 color=#d0b070
+  part crystal x=-72 y=4 z=-30 r=6 len=26 seg=4 rot=270 emit=0.2 color=#d0b070
+  part crystal x=-36 y=4 z=-92.35 r=6 len=26 seg=4 rot=330 emit=0.2 color=#d0b070
+  part ring y=0 z=34 r=94 thick=5 seg=6 rot=30 color=#8a7448
+  part ring y=3 z=34 r=75.2 thick=2 seg=6 emit=0.3 color=#ff70d8
+  part box y=0 z=-13 w=4 h=4 d=94 color=#6a5a80
+  part box x=40.7 y=0 z=10.5 w=4 h=4 d=94 rot=60 color=#6a5a80
+  part box x=40.7 y=0 z=57.5 w=4 h=4 d=94 rot=120 color=#6a5a80
+  part box x=0 y=0 z=81 w=4 h=4 d=94 rot=180 color=#6a5a80
+  part box x=-40.7 y=0 z=57.5 w=4 h=4 d=94 rot=240 color=#6a5a80
+  part box x=-40.7 y=0 z=10.5 w=4 h=4 d=94 rot=300 color=#6a5a80
+  part crystal x=47 y=4 z=-47.41 r=6 len=26 seg=4 rot=30 emit=0.2 color=#d0b070
+  part crystal x=94 y=4 z=34 r=6 len=26 seg=4 rot=90 emit=0.2 color=#d0b070
+  part crystal x=47 y=4 z=115.41 r=6 len=26 seg=4 rot=150 emit=0.2 color=#d0b070
+  part crystal x=-47 y=4 z=115.41 r=6 len=26 seg=4 rot=210 emit=0.2 color=#d0b070
+  part crystal x=-94 y=4 z=34 r=6 len=26 seg=4 rot=270 emit=0.2 color=#d0b070
+  part crystal x=-47 y=4 z=-47.41 r=6 len=26 seg=4 rot=330 emit=0.2 color=#d0b070
+  part ring y=0 z=96 r=62 thick=5 seg=6 rot=30 color=#8a7448
+  part ring y=3 z=96 r=49.6 thick=2 seg=6 emit=0.3 color=#ff70d8
+  part box y=0 z=65 w=4 h=4 d=62 color=#6a5a80
+  part box x=26.85 y=0 z=80.5 w=4 h=4 d=62 rot=60 color=#6a5a80
+  part box x=26.85 y=0 z=111.5 w=4 h=4 d=62 rot=120 color=#6a5a80
+  part box x=0 y=0 z=127 w=4 h=4 d=62 rot=180 color=#6a5a80
+  part box x=-26.85 y=0 z=111.5 w=4 h=4 d=62 rot=240 color=#6a5a80
+  part box x=-26.85 y=0 z=80.5 w=4 h=4 d=62 rot=300 color=#6a5a80
+  part crystal x=31 y=4 z=42.31 r=6 len=26 seg=4 rot=30 emit=0.2 color=#d0b070
+  part crystal x=62 y=4 z=96 r=6 len=26 seg=4 rot=90 emit=0.2 color=#d0b070
+  part crystal x=31 y=4 z=149.69 r=6 len=26 seg=4 rot=150 emit=0.2 color=#d0b070
+  part crystal x=-31 y=4 z=149.69 r=6 len=26 seg=4 rot=210 emit=0.2 color=#d0b070
+  part crystal x=-62 y=4 z=96 r=6 len=26 seg=4 rot=270 emit=0.2 color=#d0b070
+  part crystal x=-31 y=4 z=42.31 r=6 len=26 seg=4 rot=330 emit=0.2 color=#d0b070
+  part engine y=0 z=138 r=8 len=18 glow=#ff80e0 color=#6a5a80
+  part light y=14 z=-140 r=2.6 color=#ff90e8
+  part light x=94 y=8 z=34 r=2.4 mirror=1 color=#ffd080
+  part light x=62 y=6 z=96 r=2.2 mirror=1 color=#ffd080

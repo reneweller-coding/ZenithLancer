@@ -15,6 +15,10 @@ theme space
   exposure 1.0
   bloom 1.0
   fore dust 0.3 #8c98b4 700
+  fleet patrol 0.5 fleet
+  fleet convoy 0.5 trade fleet
+  fleet battle 0.45 fleet raiders
+  mood eclipse veil flare
 
 theme asteroid
   sky #04050a
@@ -32,6 +36,9 @@ theme asteroid
   bloom 0.9
   fore rock 0.6 #6a5e52
   fore dust 0.35 #9a8e80 500
+  fleet patrol 0.4 raiders
+  fleet convoy 0.5 trade fleet
+  mood veil eclipse
 
 theme nebula
   sky #0a0614
@@ -48,6 +55,9 @@ theme nebula
   bloom 1.1
   fore mist 0.45 #6a4a9a 350
   fore rock 0.25 #605070
+  fleet patrol 0.4 raiders
+  fleet battle 0.4 fleet raiders
+  mood veil eclipse
 
 theme station
   structures every=71 group=3 st_containers st_tank st_mast st_hangar st_pad st_uplink st_bunker st_reactor st_fuel st_warehouse st_watchtower st_radar st_helipad st_habitat st_antennas st_shuttle st_lattice_tower st_domes3
@@ -68,6 +78,10 @@ theme station
   groundlight 0.5
   fore girder 0.7 #4e5664
   fore dust 0.2 #a8b4c8 450
+  fleet patrol 0.5 fleet
+  fleet convoy 0.5 trade fleet
+  landmark lm_drydock lm_launchpad lm_dish
+  mood eclipse night dusk
 
 theme range
   sky #05070c
@@ -98,9 +112,9 @@ theme gallery
   stars 0.6
 
 theme lava
-  structures every=82 group=3 fo_stack fo_silo fo_hall fo_tank fo_crane fo_cooling fo_refinery fo_furnace fo_bunker fo_warehouse fo_conveyor fo_silos3 fo_minehead fo_oreheap fo_watertank fo_train fo_lattice_tower fo_radar
-  structures every=50 group=4 fo_drums fo_pipes fo_ingots fo_cart fo_lamp fo_barrier fo_valve fo_pallet
-  structures every=440 group=2 fo_flak fo_rockets fo_launchpad
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
   sky #120604
   fog #2a0a06 0.0014
   sun -0.4 -0.8 -0.3
@@ -119,6 +133,10 @@ theme lava
   groundlight 0.5
   fore smoke 0.6 #2e1e18 420
   fore dust 0.35 #5a4e48 650
+  fleet convoy 0.5 trade fleet
+  fleet patrol 0.35 raiders
+  landmark lm_wreck lm_reactor lm_dish
+  mood ashfall dusk haze
 
 theme desert
   structures every=79 group=3 de_dome de_tower de_mast de_truck de_solar de_house de_bunker de_uplink de_fuel de_watchtower de_watertank de_turbine de_oreheap de_pumpjack de_domes3 de_stalls de_minehead de_train
@@ -143,6 +161,10 @@ theme desert
   groundlight 0.37
   fore dust 0.6 #c09a6a 600
   fore mist 0.25 #b08e5e 300
+  fleet convoy 0.5 trade
+  fleet patrol 0.4 raiders
+  landmark lm_launchpad lm_dish lm_wreck
+  mood sandstorm dusk dawn
 
 theme foundry
   structures every=64 group=3 fo_stack fo_silo fo_hall fo_tank fo_crane fo_cooling fo_refinery fo_furnace fo_bunker fo_warehouse fo_conveyor fo_silos3 fo_minehead fo_oreheap fo_watertank fo_train fo_lattice_tower fo_radar
@@ -168,6 +190,10 @@ theme foundry
   groundlight 0.5
   fore smoke 0.6 #2a201a 420
   fore girder 0.4 #4a3c34 800
+  fleet convoy 0.55 trade fleet
+  fleet patrol 0.35 fleet
+  landmark lm_reactor lm_drydock lm_launchpad
+  mood ashfall night haze
 
 theme ocean
   structures every=112 group=3 oc_rig oc_buoy oc_barge oc_beacon oc_dock oc_farm oc_tanker oc_platform oc_trawler oc_floatcrane oc_helipad oc_radar oc_gastanks oc_habitat oc_turbine oc_weather oc_lattice_tower
@@ -192,11 +218,15 @@ theme ocean
   groundlight 0.48
   fore cloud 0.5 #ffffff 520
   fore mist 0.2 #c8d8e4 300
+  fleet patrol 0.5 fleet
+  fleet convoy 0.45 trade
+  landmark lm_platform lm_dish lm_launchpad
+  mood storm squall dusk dawn
 
 theme storm
-  structures every=105 group=3 oc_rig oc_buoy oc_barge oc_beacon oc_dock oc_farm oc_tanker oc_platform oc_trawler oc_floatcrane oc_helipad oc_radar oc_gastanks oc_habitat oc_turbine oc_weather oc_lattice_tower
-  structures every=63 group=4 oc_boat oc_float oc_crates oc_skiff oc_smallbuoy oc_lifeboat
-  structures every=560 group=2 oc_flak oc_rockets oc_launchpad
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
   sky #060a10
   fog #222c38 0.0016
   sun -0.3 -0.9 -0.3
@@ -216,6 +246,10 @@ theme storm
   groundlight 0.45
   fore cloud 0.65 #8a96a6 480
   fore rain 0.7 #a8bcd8 600
+  fleet patrol 0.45 fleet
+  fleet battle 0.35 fleet raiders
+  landmark lm_stormcrown lm_platform
+  mood night squall
 
 theme ice
   structures every=82 group=3 ic_dome ic_radar ic_tank ic_containers ic_drill ic_igloo ic_hall ic_reactor ic_warehouse ic_greenhouse ic_turbine ic_watchtower ic_antennas ic_domes3 ic_habitat ic_helipad ic_lattice_tower
@@ -239,6 +273,9 @@ theme ice
   groundlight 0.3
   fore snow 0.55 #eef4ff 600
   fore cloud 0.3 #dde8f4 520
+  fleet patrol 0.5 fleet
+  landmark lm_dish lm_wreck lm_airbase
+  mood aurora blizzard dusk
 
 theme city
   structures every=64 group=3 ci_tower ci_tower2 ci_tanks ci_pylon ci_tower3 ci_mall ci_garage ci_house ci_arena ci_warehouse ci_habitat ci_antennas ci_stalls ci_train ci_helipad ci_obelisk ci_turbine ci_watertank ci_lattice_tower
@@ -265,6 +302,10 @@ theme city
   groundlight 0.45
   fore mist 0.3 #6a7488 320
   fore girder 0.25 #3a3e48 820
+  fleet convoy 0.5 trade fleet
+  fleet patrol 0.45 fleet
+  landmark lm_stadium lm_memorial lm_drydock
+  mood night dusk storm
 
 theme jungle
   structures every=82 group=3 ju_hut ju_tower ju_green ju_silo ju_platform ju_stele ju_lab ju_pad ju_watchtower ju_watertank ju_turbine ju_greenhouse ju_radar ju_helipad ju_antennas ju_domes3 ju_stalls
@@ -289,6 +330,10 @@ theme jungle
   groundlight 0.5
   fore mist 0.5 #7a9a7c 300
   fore cloud 0.3 #d8f0d8 560
+  fleet patrol 0.45 fleet
+  fleet convoy 0.3 trade fleet
+  landmark lm_worldtree lm_dish
+  mood spores dusk squall
 
 theme hive
   structures every=82 group=3 hv_pod hv_node hv_hut hv_mound hv_vent hv_chrysalis hv_anemone hv_tendrils hv_pustules hv_membrane hv_rootknot hv_stalks hv_orbs hv_shell hv_spinarms hv_obelisk
@@ -311,6 +356,9 @@ theme hive
   groundlight 0.5
   fore smoke 0.4 #2a1230 420
   fore dust 0.4 #7ab060 550
+  fleet patrol 0.35 fleet
+  landmark lm_broodtower lm_combdome
+  mood spores night
 
 theme corona
   structures every=86 group=3 co_spire co_shrine co_relay co_mirrors co_fins co_gate co_core co_spinarms co_orbs co_obelisk co_lattice_tower co_radar co_domes3 co_antennas co_membrane co_conveyor co_silos3
@@ -331,6 +379,10 @@ theme corona
   bloom 1.0
   fore smoke 0.35 #2a0c06 420
   fore dust 0.3 #4a1408 650
+  fleet battle 0.5 fleet swarm
+  fleet patrol 0.4 swarm
+  landmark lm_ringgate lm_colossus
+  mood flare eclipse
 
 theme lattice
   structures every=75 group=3 la_spire la_relay la_shrine la_gate la_prism la_column la_core la_mirrors la_spinarms la_orbs la_obelisk la_lattice_tower la_membrane la_domes3 la_radar la_stalks la_antennas la_shell
@@ -350,11 +402,15 @@ theme lattice
   groundlight 0.5
   fore girder 0.6 #2a2238
   fore dust 0.2 #8a7aa8 450
+  fleet patrol 0.5 swarm
+  fleet battle 0.45 fleet swarm
+  landmark lm_colossus lm_ringgate lm_stonebell
+  mood eclipse night
 
 theme river
-  structures every=90 group=3 ju_hut ju_tower ju_green ju_silo ju_platform ju_stele ju_lab ju_pad ju_watchtower ju_watertank ju_turbine ju_greenhouse ju_radar ju_helipad ju_antennas ju_domes3 ju_stalls
-  structures every=54 group=4 ju_crates ju_lamp ju_drums ju_rover ju_tent ju_barrier ju_panel ju_drone
-  structures every=480 group=2 ju_flak ju_rockets ju_launchpad
+  structures every=90 group=3 rv_weir rv_raft rv_reeds rv_house rv_greenhouse rv_stalls rv_watermill rv_watchtower rv_watertank rv_domes3 rv_pad rv_tower rv_sails rv_supply rv_mast rv_silos3 rv_turbine
+  structures every=54 group=4 rv_canoe rv_crates rv_drums rv_lamp rv_barrier rv_panel rv_pebble rv_fuelcells
+  structures every=480 group=2 rv_flak rv_rockets rv_launchpad
   sky #0a120a
   fog #1e3a24 0.0013
   sun -0.45 -0.75 -0.45
@@ -373,11 +429,14 @@ theme river
   groundlight 0.5
   fore mist 0.45 #7a9a7c 300
   fore cloud 0.2 #d8f0d8 560
+  fleet patrol 0.4 fleet
+  landmark lm_worldtree lm_wreck
+  mood spores dawn squall
 
 theme cave
-  structures every=98 group=3 de_dome de_tower de_mast de_truck de_solar de_house de_bunker de_uplink de_fuel de_watchtower de_watertank de_turbine de_oreheap de_pumpjack de_domes3 de_stalls de_minehead de_train
-  structures every=58 group=4 de_drums de_rover de_crates de_lamp de_pipes de_panel de_barrier de_pallet
-  structures every=520 group=2 de_flak de_rockets de_launchpad
+  structures every=98 group=3 cv_basketcrane cv_bellstone cv_dripwell cv_house cv_domes3 cv_stalls cv_watertank cv_tower cv_mast cv_watchtower cv_oreheap cv_conveyor cv_supply cv_tank cv_stalks cv_rootknot cv_ropebridge cv_uplink
+  structures every=58 group=4 cv_crates cv_drums cv_lamp cv_pallet cv_barrier cv_fungus cv_pebble cv_panel
+  structures every=520 group=2 cv_flak cv_rockets cv_launchpad
   sky #020304
   fog #03070a 0.0018
   sun -0.3 -0.9 -0.3
@@ -397,3 +456,6 @@ theme cave
   fore rock 0.35 #2a2c30 950
   fore mist 0.35 #1e3a40 320
   fore dust 0.3 #6a7a80 500
+  fleet none
+  landmark lm_dripcrown lm_mushrooms lm_stonebell
+  mood spores

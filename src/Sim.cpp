@@ -19,17 +19,18 @@ namespace
 enum PathKindE : int
 {
     P_STRAIGHT, P_DIVE, P_SINE, P_SWOOP, P_UTURN, P_HOVER, P_STRAFE, P_ZIGZAG, P_CHASE, P_ORBIT, P_LOOP, P_RISE,
-    P_DRIFT, P_BOSS, P_SPLINE, P_GROUND, P_STILL, P_ARC
+    P_DRIFT, P_BOSS, P_SPLINE, P_GROUND, P_STILL, P_ARC, P_BLINK, P_BOUNCE, P_PENDULUM, P_FLOCK
 };
 
 int pathKind( const std::string &n )
 {
     static const char *names[] = { "straight", "dive",  "sine",  "swoop", "uturn", "hover",  "strafe",
                                    "zigzag",   "chase", "orbit", "loop",  "rise",  "drift",  "boss",
-                                   "spline",   "ground", "still", "arc" };
+                                   "spline",   "ground", "still", "arc",  "blink", "bounce", "pendulum",
+                                   "flock" };
     for ( int i = 0; i < (int)( sizeof( names ) / sizeof( names[0] ) ); ++i )
         if ( n == names[i] ) return i;
-    return P_STRAIGHT;
+    return foePathKind( n );
 }
 
 /** @brief A point on a Catmull-Rom spline through pts at t in [0, 1]. */
@@ -60,6 +61,8 @@ const BulletKind EnemyBullets[] = { { "orb", 6, 6 },     { "needle", 4, 5 }, { "
                                     { "missile", 6, 10 }, { "mine", 9, 10 }, { "shard", 5, 5 }, { "wave", 7, 7 } };
 
 }   // namespace
+
+int pathOf( const std::string &name ) { return pathKind( name ); }
 
 Loadout midLoadout( const Catalog &cat, int episode )
 {
@@ -99,10 +102,10 @@ LevelDef bossRush( const Catalog &cat )
     rush.m_theme = "space";
     rush.m_music = "boss";
     rush.m_scroll = 40;
-    // The great bosses: those of each episode's middle, its last but one and its last mission, in order, each
-    // episode over its own ground.
+    // The great bosses: those of each episode's middle, its last but one and its last mission, in order, each over
+    // the ground it holds in the campaign.
     std::vector<std::pair<const EnemyDef *, std::string>> bosses;
-    const char *grounds[] = { "space", "foundry", "ocean", "asteroid", "jungle", "corona", "e6_storm" };
+    const char *const *grounds = part::RushGrounds;
     for ( const auto &[id, ep] : cat.m_episodes )
         for ( const char *m : { "_05", "_09", "_10" } )
             if ( const LevelDef *lv = cat.level( "e" + std::to_string( id ) + m ) )
@@ -112,18 +115,21 @@ LevelDef bossRush( const Catalog &cat )
                         {
                             bool seen = false;
                             for ( const auto &have : bosses ) seen = seen || have.first == b;
-                            if ( !seen ) bosses.push_back( { b, id >= 1 && id <= 6 ? grounds[id] : "space" } );
+                            std::string place = lv->groundAt( ev.m_t );
+                            if ( !cat.theme( place ) ) place = id >= 1 && id <= 6 ? grounds[id] : "space";
+                            if ( !seen ) bosses.push_back( { b, place } );
                         }
     float       t = 2.0f;
-    std::string ground = "space";
+    if ( !bosses.empty() ) rush.m_theme = bosses.front().second;
+    std::string ground = rush.m_theme;
     for ( const auto &[b, place] : bosses )
     {
         if ( place != ground )
         {
             LevelEvent th;
             th.m_t = t;
-            th.m_type = "theme";
-            th.m_p.m_key = "theme";
+            th.m_type = "shift";
+            th.m_p.m_key = "shift";
             th.m_p.m_args = { place };
             rush.m_events.push_back( th );
             ground = place;
@@ -181,12 +187,16 @@ void World::begin( const Catalog *cat, const LevelDef *level, ModeE mode, int di
     m_srng.seed( seed * 2246822519u ^ ( level ? level->m_seed : 7u ) ^ 0x5c3e7u );
     if ( level ) setStructures( level->m_theme, true );
     m_swarmEp = nullptr;
-    if ( level && level->m_name != "survival" && ( mode == ModeE::CAMPAIGN || mode == ModeE::ARCADE ) )
+    if ( level && level->m_name != "survival" && ( mode == ModeE::CAMPAIGN || mode == ModeE::ARCADE || mode == ModeE::EXPEDITION ) )
     {
         auto it = m_cat->m_episodes.find( level->m_episode );
         if ( it != m_cat->m_episodes.end() && !it->second.m_swarm.empty() && it->second.m_swarmEvery > 0 ) m_swarmEp = &it->second;
     }
     m_swarmT = m_swarmEp ? 6.0f : 0.0f;
+    // An expedition has one ship and no second try: it takes only a part of what a difficulty adds to Normal.
+    if ( mode == ModeE::EXPEDITION )
+        for ( float *v : { &m_diff.m_hp, &m_diff.m_fire, &m_diff.m_speed, &m_diff.m_damage } )
+            if ( *v > 1.0f ) *v = 1.0f + ( *v - 1.0f ) * 0.45f;
     // The harder difficulties grow into their full strength over the first two episodes, while the workshop's gear
     // is still small (the autopilot lost episode 1's boss on Impossible every time, 30.10.2026).
     if ( level && level->m_episode <= 2 && level->m_name != "survival" && level->m_name != "bossrush" )
@@ -207,10 +217,21 @@ void World::addPlayer( int i, const Loadout &load, int lives )
     p.m_pos = { FieldW * ( i == 0 ? ( m_players[1].m_active ? 0.4f : 0.5f ) : 0.6f ), FieldH - 110.0f };
     refit( i );
     p.m_armor = p.m_armorMax;
-    p.m_shield = p.m_shieldDef ? p.m_shieldDef->m_max : 0.0f;
+    p.m_shield = p.m_shieldMax;
     p.m_energy = p.m_energyMax;
     p.m_charges = p.m_special ? p.m_special->m_charges : 0;
     p.m_invuln = 1.5f;
+}
+
+void World::setRefits( int i, const PerkSet &perks, float armor )
+{
+    Player &p = m_players[i];
+    p.m_perks = perks;
+    refit( i );
+    p.m_armor = p.m_armorMax * clampf( armor, 0.01f, 1.0f );
+    p.m_shield = p.m_shieldMax;
+    p.m_plates = p.perk( PerkE::SACRIFICE );
+    if ( p.m_special ) p.m_charges += 2 * p.perk( PerkE::SPARE );
 }
 
 void World::setPlus( int plus )
@@ -258,7 +279,8 @@ void World::refit( int i )
         }
         p.m_side[s].m_side = s == 0 ? -1 : 1;
     }
-    p.m_armorMax = p.m_ship ? p.m_ship->m_armor : 20.0f;
+    p.m_armorMax = ( p.m_ship ? p.m_ship->m_armor : 20.0f ) * ( 1.0f + 0.2f * (float)p.perk( PerkE::PLATING ) );
+    p.m_shieldMax = ( p.m_shieldDef ? p.m_shieldDef->m_max : 0.0f ) * ( 1.0f + 0.4f * (float)p.perk( PerkE::CAPACITOR ) );
     p.m_energyMax = p.m_gen ? p.m_gen->m_capacity : 50.0f;
 }
 
@@ -297,7 +319,7 @@ int World::nearestEnemy( Vector2 from, float range, int skip ) const
     for ( size_t i = 0; i < m_enemies.size(); ++i )
     {
         const Enemy &e = m_enemies[i];
-        if ( (int)i == skip || e.m_dead || e.m_gone || e.m_rise > 0 || e.m_def->m_invulnerable ||
+        if ( (int)i == skip || e.m_dead || e.m_gone || e.m_rise > 0 || e.m_def->m_invulnerable || e.m_fs.m_asleep || out( e ) ||
              ( e.m_def->m_scenery && e.m_def->m_fire.empty() ) )
             continue;
         // Seeking weapons leave a shielded body alone while its parts live: they go for the parts.
@@ -338,59 +360,6 @@ Vector2 World::worldPos( const Enemy &e, Vector2 off ) const
     Vector2 right = { -fwd.y, fwd.x };
     float   s = ( e.m_ground ? GroundFactor : 1.0f ) * e.m_def->m_scale;
     return { e.m_pos.x + ( right.x * off.x + fwd.x * off.y ) * s, e.m_pos.y + ( right.y * off.x + fwd.y * off.y ) * s };
-}
-
-void World::setStructures( const std::string &theme, bool fill )
-{
-    m_structSets.clear();
-    const Block *b = m_cat ? m_cat->theme( theme ) : nullptr;
-    if ( !b ) return;
-    for ( const Line &l : b->m_lines )
-        if ( l.m_key == "structures" )
-        {
-            StructureSet s;
-            s.m_every = std::max( 10.0f, l.num( "every", 110.0f ) );
-            s.m_group = std::max( 1, (int)l.num( "group", 3.0f ) );
-            for ( const std::string &n : l.m_args )
-                if ( const EnemyDef *d = m_cat->enemy( n ) ) s.m_defs.push_back( d );
-            s.m_dist = s.m_every * 0.3f;
-            if ( s.m_defs.empty() ) continue;
-            // At a mission's start the ground the field shows is built up already, as the ground further on will be;
-            // guns only in its upper part, away from the pilots.
-            bool armed = false;
-            for ( const EnemyDef *d : s.m_defs ) armed = armed || !d->m_fire.empty();
-            if ( fill )
-                for ( float y = armed ? FieldH * 0.4f : FieldH - 30.0f; y > -40.0f; y -= s.m_every * m_srng.range( 0.6f, 1.4f ) )
-                    spawnStructures( s, y );
-            m_structSets.push_back( s );
-        }
-}
-
-void World::spawnStructures( StructureSet &s, float y )
-{
-    // A group of them at y (just above the field's top edge as the ground comes), turned at random; none on another or
-    // on a ground unit there.
-    int n = 1 + (int)m_srng.below( s.m_group );
-    for ( int tries = 0, placed = 0; placed < n && tries < 3 * n + 3; ++tries )
-    {
-        const EnemyDef *d = s.m_defs[(size_t)m_srng.below( (int)s.m_defs.size() )];
-        Vector2         at = { m_srng.range( 36.0f, FieldW - 36.0f ), y - m_srng.range( 0.0f, 50.0f ) };
-        bool            free = true;
-        for ( const Enemy &e : m_enemies )
-        {
-            if ( e.m_dead || e.m_gone || !e.m_ground || std::fabs( e.m_pos.y - y ) > 120.0f ) continue;
-            float r = ( d->m_radius * d->m_scale + e.m_def->m_radius * e.m_def->m_scale ) * GroundFactor * 0.9f;
-            if ( dist2( e.m_pos, at ) < r * r )
-            {
-                free = false;
-                break;
-            }
-        }
-        if ( !free ) continue;
-        ++placed;
-        int i = spawn( d, at, nullptr );
-        if ( i >= 0 ) m_enemies[(size_t)i].m_face = m_enemies[(size_t)i].m_head = 90.0f * (float)m_srng.below( 4 ) + m_srng.range( -12.0f, 12.0f );
-    }
 }
 
 void World::spawnSwarm()
@@ -473,6 +442,7 @@ int World::spawn( const EnemyDef *def, Vector2 pos, const Line *pathLine, int pa
     ps.m_exit = val( "exit", 0.0f );
     ps.m_side = val( "side", 1.0f ) < 0 ? -1 : 1;
     ps.m_phase = val( "phase", 0.0f );
+    ps.m_hops = (int)val( "hops", ps.m_kind == P_BOUNCE ? 4.0f : 3.0f );
     std::string pts = pathLine && pathLine->has( "pts" ) ? pathLine->str( "pts" ) : def->m_path.str( "pts" );
     if ( !pts.empty() )
     {
@@ -503,7 +473,16 @@ int World::spawn( const EnemyDef *def, Vector2 pos, const Line *pathLine, int pa
         e.m_pos.y = FieldH + 50.0f;
         e.m_base = e.m_pos;
         break;
-    case P_ORBIT: e.m_path.m_phase = std::atan2( pos.y - ps.m_cy, pos.x - ps.m_cx ); break;
+    case P_ORBIT: e.m_path.m_phase = exact::atan2( pos.y - ps.m_cy, pos.x - ps.m_cx ); break;
+    case P_BOUNCE: e.m_vel = mul( dirOf( ps.m_dir == 0.0f ? 35.0f : ps.m_dir ), ps.m_speed ); break;
+    case P_PENDULUM:
+        // Hangs from a point above the field (cx, cy) on a line r long: in from above, the point sinking slowly.
+        if ( !( pathLine && pathLine->has( "cx" ) ) && !def->m_path.has( "cx" ) ) ps.m_cx = pos.x;
+        if ( !( pathLine && pathLine->has( "cy" ) ) && !def->m_path.has( "cy" ) ) ps.m_cy = -260.0f;
+        if ( !( pathLine && pathLine->has( "r" ) ) && !def->m_path.has( "r" ) ) ps.m_r = 400.0f;
+        if ( !( pathLine && pathLine->has( "amp" ) ) && !def->m_path.has( "amp" ) ) ps.m_amp = 45.0f;
+        e.m_pos = e.m_base = { ps.m_cx, ps.m_cy - 40.0f };
+        break;
     default: break;
     }
     if ( pathLine && pathLine->has( "face" ) ) e.m_faceAs = pathLine->str( "face" );
@@ -521,6 +500,7 @@ int World::spawn( const EnemyDef *def, Vector2 pos, const Line *pathLine, int pa
     m_enemies.push_back( e );
     if ( def->m_swarm ) ++m_stats.m_swarm;
     else if ( ( def->m_kind != EnemyKindE::OBSTACLE || !def->m_invulnerable ) && !def->m_scenery ) ++m_stats.m_spawned;
+    int lastTether = 0;
     for ( const PartRef &pr : def->m_parts )
     {
         const EnemyDef *pd = m_cat->enemy( pr.m_enemy );
@@ -530,14 +510,38 @@ int World::spawn( const EnemyDef *def, Vector2 pos, const Line *pathLine, int pa
         {
             m_enemies[(size_t)pi].m_off = { pr.m_x, pr.m_z };
             m_enemies[(size_t)pi].m_lift = pr.m_y * def->m_scale;
+            // Parts with a tether form a chain, each to the one before.
+            if ( pd->m_tether > 0 )
+            {
+                m_enemies[(size_t)pi].m_tether = lastTether;
+                lastTether = m_enemies[(size_t)pi].m_id;
+            }
         }
     }
+    // A leader brings its flock: followers on a ring round it.
+    if ( def->m_flockN > 0 && parent < 0 )
+        if ( const EnemyDef *fd = m_cat->enemy( def->m_flock ) )
+        {
+            int leaderId = m_enemies[(size_t)idx].m_id;
+            for ( int k = 0; k < def->m_flockN; ++k )
+            {
+                float   a = 360.0f * k / def->m_flockN;
+                Vector2 at = { pos.x + exact::cos( a * Deg ) * def->m_flockR, pos.y + exact::sin( a * Deg ) * def->m_flockR * 0.8f };
+                int     fi = spawn( fd, at, nullptr );
+                if ( fi < 0 ) continue;
+                Enemy &f = m_enemies[(size_t)fi];
+                f.m_path.m_kind = P_FLOCK;
+                f.m_leader = leaderId;
+                f.m_slot = a;
+            }
+        }
     if ( def->m_kind == EnemyKindE::BOSS )
     {
         m_bossTitle = def->m_title.empty() ? def->m_name : def->m_title;
         m_bossTitleEn = def->m_titleEn;
         m_hold = true;
     }
+    foeSpawned( idx );
     return idx;
 }
 
@@ -628,8 +632,8 @@ void World::spawnWave( const Line &p, bool ground )
             else if ( form == "arc" )
             {
                 float a = ( n > 1 ? c / ( ( n - 1 ) * 0.5f ) : 0.0f ) * 60.0f * Deg;
-                at.x = x + std::sin( a ) * spacing * n * 0.5f;
-                at.y = y - ( 1.0f - std::cos( a ) ) * spacing * 1.5f;
+                at.x = x + exact::sin( a ) * spacing * n * 0.5f;
+                at.y = y - ( 1.0f - exact::cos( a ) ) * spacing * 1.5f;
             }
             else if ( form == "random" )
             {
@@ -715,6 +719,7 @@ void World::runEvent( const LevelEvent &ev )
         emit( EvE::THEME, { 0, 0 }, 0, 0, p.arg( 0 ) );
         setStructures( p.arg( 0 ) );
     }
+    else if ( t == "shift" ) shiftGround( p.arg( 0 ), GroundBorder::kindOf( p.str( "border" ) ) );
     else if ( t == "clear" )
     {
         for ( Bullet &b : m_bullets )
@@ -729,6 +734,7 @@ void World::runTimeline()
     const std::vector<LevelEvent> &evs = m_level->m_events;
     if ( m_freeDone.size() != evs.size() ) m_freeDone.assign( evs.size(), 0 );
     if ( !m_hold ) m_time += Dt * m_slow;
+    m_fightT = m_hold ? m_fightT + Dt : 0.0f;
     while ( m_next < evs.size() && evs[m_next].m_t <= m_time && !m_hold )
     {
         size_t i = m_next++;
@@ -763,8 +769,34 @@ void World::runTimeline()
             {
                 Enemy &e = m_enemies[(size_t)idx];
                 e.m_wave = pd.m_wave;
+                // Tether pairs: each second member of a wave binds to the first still waiting.
+                if ( e.m_def->m_tether > 0 && pd.m_wave >= 0 )
+                {
+                    bool bound = false;
+                    for ( size_t o = 0; o < m_tetherOpen.size(); ++o )
+                        if ( m_tetherOpen[o].first == pd.m_wave )
+                        {
+                            int j = byId( m_tetherOpen[o].second );
+                            if ( j >= 0 && !m_enemies[(size_t)j].m_dead && !m_enemies[(size_t)j].m_gone )
+                            {
+                                e.m_tether = m_tetherOpen[o].second;
+                                bound = true;
+                            }
+                            m_tetherOpen.erase( m_tetherOpen.begin() + (long)o );
+                            break;
+                        }
+                    if ( !bound ) m_tetherOpen.push_back( { pd.m_wave, e.m_id } );
+                }
                 e.m_hp *= pd.m_hp;
                 e.m_hpMax *= pd.m_hp;
+                // What came with it is as tough as it is.
+                for ( size_t k = (size_t)idx + 1; k < m_enemies.size() && pd.m_hp != 1.0f; ++k )
+                    if ( m_enemies[k].m_fs.m_family == e.m_id )
+                    {
+                        m_enemies[k].m_hp *= pd.m_hp;
+                        m_enemies[k].m_hpMax *= pd.m_hp;
+                    }
+                if ( pd.m_extra ) makeExtra( e );
                 if ( pd.m_rise > 0 )
                 {
                     e.m_rise = pd.m_rise;
@@ -823,16 +855,7 @@ void World::step( const PlayerInput in[2] )
             m_swarmT = m_swarmEp->m_swarmEvery * m_srng.range( 0.6f, 1.4f );
         }
     }
-    if ( m_level )
-        for ( StructureSet &s : m_structSets )
-        {
-            s.m_dist -= m_scroll * GroundFactor * Dt;
-            while ( s.m_dist <= 0.0f )
-            {
-                spawnStructures( s );
-                s.m_dist += s.m_every * m_srng.range( 0.6f, 1.4f );
-            }
-        }
+    if ( m_level ) moveGround();
     runTimeline();
     markShut();
     for ( int i = 0; i < 2; ++i )
@@ -843,12 +866,17 @@ void World::step( const PlayerInput in[2] )
         firePlayer( i, in[i] );
     }
     moveEnemies();
+    moveBonds();
+    moveFoes();
     markShut();
     for ( size_t i = 0; i < m_enemies.size(); ++i ) fireEnemy( (int)i );
     moveBullets();
     moveLasers();
     movePickups();
     collide();
+    if ( m_mode == ModeE::EXPEDITION && m_fightT > 90.0f ) wearBosses();
+    aftershocks();
+    spawnSplits();
     for ( Player &p : m_players )
         if ( p.m_chainT > 0.0f && ( p.m_chainT -= Dt ) <= 0.0f ) p.m_chain = 0;
     compact();
@@ -891,12 +919,19 @@ void World::movePlayer( int i, const PlayerInput &in )
         }
         // The campaign for two: a pilot shot down comes back after a while, as long as the other one still flies.
         const Player &o = m_players[1 - i];
-        if ( m_mode == ModeE::CAMPAIGN && o.m_active && o.m_alive && p.m_dead > 8.0f ) revive( p );
+        if ( earning() && o.m_active && o.m_alive && p.m_dead > 8.0f )
+        {
+            revive( p );
+            // An expedition's armour is not to be had for a crash.
+            if ( m_mode == ModeE::EXPEDITION ) p.m_armor = p.m_armorMax * 0.35f;
+        }
         return;
     }
     float   speed = p.m_ship ? p.m_ship->m_speed : 330.0f;
     float   accel = p.m_ship ? p.m_ship->m_accel : 2600.0f;
     if ( in.m_focus ) speed *= 0.45f;
+    speed *= p.m_drag;
+    p.m_slowed = in.m_focus;
     Vector2 want;
     if ( in.m_mouse )
     {
@@ -917,12 +952,22 @@ void World::movePlayer( int i, const PlayerInput &in )
     if ( l > maxDv ) dv = mul( dv, maxDv / l );
     p.m_vel = add( p.m_vel, dv );
     p.m_pos = add( p.m_pos, mul( p.m_vel, Dt ) );
+    // Magnets drag the ship towards them, harder the nearer it is.
+    for ( const Enemy &e : m_enemies )
+    {
+        if ( e.m_def->m_pull <= 0 || e.m_dead || e.m_gone || !e.m_entered || e.m_rise > 0 || phased( e ) ) continue;
+        Vector2 d = sub( e.m_pos, p.m_pos );
+        float   dl = len( d );
+        if ( dl > 1.0f && dl < e.m_def->m_pullRange )
+            p.m_pos = add( p.m_pos, mul( d, e.m_def->m_pull * ( 1.0f - dl / e.m_def->m_pullRange ) * Dt * m_slow / dl ) );
+    }
     p.m_pos.x = clampf( p.m_pos.x, 18.0f, FieldW - 18.0f );
     p.m_pos.y = clampf( p.m_pos.y, 40.0f, FieldH - 24.0f );
     p.m_bank += ( clampf( p.m_vel.x / std::max( 1.0f, speed ), -1, 1 ) - p.m_bank ) * std::min( 1.0f, Dt * 8.0f );
     if ( p.m_invuln > 0 ) p.m_invuln -= Dt;
     if ( p.m_barrier > 0 ) p.m_barrier -= Dt;
     if ( p.m_magnet > 0 ) p.m_magnet -= Dt;
+    if ( p.m_sweepT > 0 ) p.m_sweepT -= Dt;
     // The generator feeds the guns and the shield.
     float power = p.m_gen ? p.m_gen->m_power : 30.0f;
     if ( p.m_ship ) power *= 1.0f + p.m_ship->m_genBonus;
@@ -933,9 +978,10 @@ void World::movePlayer( int i, const PlayerInput &in )
     {
         if ( p.m_shieldWait > 0 )
             p.m_shieldWait -= Dt;
-        else if ( p.m_shield < p.m_shieldDef->m_max )
+        else if ( p.m_shield < p.m_shieldMax )
         {
-            float add0 = std::min( p.m_shieldDef->m_regen * Dt, p.m_shieldDef->m_max - p.m_shield );
+            float regen = p.m_shieldDef->m_regen * ( p.perk( PerkE::QUICKSHIELD ) ? 2.0f : 1.0f );
+            float add0 = std::min( regen * Dt, p.m_shieldMax - p.m_shield );
             float cost = add0 * p.m_shieldDef->m_cost;
             // The shield takes what the guns leave over, but never the last fifth of the energy.
             if ( p.m_energy - cost > p.m_energyMax * 0.2f || !p.m_firing )
@@ -988,7 +1034,7 @@ void World::useSpecial( int i )
     else if ( k == "shield" )
     {
         // Overcharge: the shield and the generator full at once, and a moment without harm.
-        p.m_shield = p.m_shieldDef ? p.m_shieldDef->m_max : 0.0f;
+        p.m_shield = p.m_shieldMax;
         p.m_energy = p.m_energyMax;
         p.m_barrier = std::max( p.m_barrier, s.m_p.num( "time", 0.6f ) );
     }
@@ -1043,6 +1089,7 @@ void World::useSpecial( int i )
 void World::moveSidekicks( int i, const PlayerInput &in )
 {
     Player &p = m_players[i];
+    float   pace = 1.0f + 0.35f * (float)p.perk( PerkE::WINGMEN );
     for ( Sidekick &s : p.m_side )
     {
         if ( !s.m_def ) continue;
@@ -1051,7 +1098,7 @@ void World::moveSidekicks( int i, const PlayerInput &in )
         if ( place == "orbit" )
         {
             float a = m_clock * 3.0f + ( s.m_side < 0 ? 0.0f : Pi );
-            goal = { p.m_pos.x + std::cos( a ) * 46.0f, p.m_pos.y + std::sin( a ) * 46.0f };
+            goal = { p.m_pos.x + exact::cos( a ) * 46.0f, p.m_pos.y + exact::sin( a ) * 46.0f };
         }
         else if ( place == "trail" )
             goal = { p.m_pos.x + s.m_side * 30.0f, p.m_pos.y + 46.0f };
@@ -1063,14 +1110,14 @@ void World::moveSidekicks( int i, const PlayerInput &in )
         s.m_pos = add( s.m_pos, mul( sub( goal, s.m_pos ), std::min( 1.0f, Dt * follow ) ) );
         if ( s.m_def->m_ammo > 0 && s.m_ammo < s.m_def->m_ammo && s.m_def->m_reload > 0 )
         {
-            s.m_reload += Dt;
+            s.m_reload += Dt * pace;
             if ( s.m_reload >= s.m_def->m_reload )
             {
                 s.m_reload = 0;
                 ++s.m_ammo;
             }
         }
-        if ( s.m_def->m_charge > 0 ) s.m_charge = std::min( s.m_def->m_charge, s.m_charge + Dt );
+        if ( s.m_def->m_charge > 0 ) s.m_charge = std::min( s.m_def->m_charge, s.m_charge + Dt * pace );
     }
     (void)in;
 }
@@ -1091,13 +1138,15 @@ void World::fireShots( int i, const std::vector<ShotDef> &shots, int level, int 
         auto  V = [&]( const char *k, float d ) { return p.range( k, d ).at( t ); };
         int   n = std::max( 1, (int)std::lround( V( "n", 1 ) ) );
         float dx = V( "dx", 10 ), spread = V( "spread", 0 ), angle = V( "angle", 0 );
-        float speed = V( "speed", 820 ), dmg = V( "dmg", 4 ), size = V( "size", 4 );
+        float speed = V( "speed", 820 ), dmg = V( "dmg", 4 ) * m_shotMul, size = V( "size", 4 );
         float life = V( "life", 1.3f ), home = V( "home", 0 ), amp = V( "amp", 0 ), freq = V( "freq", 0 );
         float radius = V( "radius", 0 ), accel = V( "accel", 0 ), drag = V( "drag", 0 ), jitter = V( "jitter", 0 );
-        int   pierce = (int)std::lround( V( "pierce", 0 ) ), bounce = (int)std::lround( V( "bounce", 0 ) );
+        int   pierce = (int)std::lround( V( "pierce", 0 ) ) + m_shotPierce, bounce = (int)std::lround( V( "bounce", 0 ) );
         int   split = (int)std::lround( V( "split", 0 ) );
         float ox = V( "x", 0 ), oy = V( "y", 0 ), length = V( "length", 0 ), slow = V( "slow", 0 );
         float phase = V( "phase", 0 ) * Deg;
+        float absorb = V( "absorb", 0 ), spanW = V( "span", 0 ), ripen = V( "ripen", 0 );
+        bool  boomerang = V( "return", 0 ) > 0;
         Color col = p.color( "color", { 120, 220, 255, 255 } );
         int   sprite = spriteOf( p.str( "sprite", s.m_kind == "homing" ? "rocket" : s.m_kind == "flame" ? "flame" : "pulse" ) );
         Vector2 origin = { from.x + ox, from.y + oy };
@@ -1127,11 +1176,37 @@ void World::fireShots( int i, const std::vector<ShotDef> &shots, int level, int 
             b.m_sprite = sprite;
             b.m_color = col;
             b.m_length = length;
+            b.m_absorb = absorb;
+            b.m_span = spanW;
+            b.m_ripen = ripen;
+            b.m_return = boomerang;
             m_bullets.push_back( b );
             return m_bullets.size() - 1;
         };
         if ( k == "row" || k == "bounce" )
             for ( int j = 0; j < n; ++j ) shoot( { origin.x + ( j - ( n - 1 ) * 0.5f ) * dx, origin.y }, baseDir + angle, speed );
+        else if ( k == "well" || k == "tether" || k == "seed" || k == "boomerang" )
+            for ( int j = 0; j < n; ++j )
+            {
+                size_t  bi = shoot( { origin.x + ( j - ( n - 1 ) * 0.5f ) * dx, origin.y }, baseDir + angle, speed );
+                Bullet &nb = m_bullets[bi];
+                // A well swallows bullets and passes through; a tether shot is a line; a seed bursts into a ring;
+                // a boomerang comes back.
+                if ( k == "well" )
+                {
+                    if ( nb.m_absorb <= 0 ) nb.m_absorb = 40.0f;
+                    if ( !p.has( "pierce" ) ) nb.m_pierce = 99;
+                }
+                else if ( k == "tether" && nb.m_span <= 0 )
+                    nb.m_span = 26.0f;
+                else if ( k == "seed" )
+                {
+                    if ( nb.m_ripen <= 0 ) nb.m_ripen = nb.m_life * 0.6f;
+                    if ( nb.m_split <= 0 ) nb.m_split = 8;
+                }
+                else if ( k == "boomerang" )
+                    nb.m_return = true;
+            }
         else if ( k == "fan" || k == "back" || k == "ripple" )
         {
             float base = baseDir + angle + ( k == "back" ? 180.0f : 0.0f );
@@ -1172,7 +1247,7 @@ void World::fireShots( int i, const std::vector<ShotDef> &shots, int level, int 
                 if ( k == "flame" )
                 {
                     if ( !p.has( "slow" ) ) m_bullets[bi].m_slow = 2.5f;
-                    if ( m_bullets[bi].m_pierce == 0 ) m_bullets[bi].m_pierce = 3;
+                    if ( m_bullets[bi].m_pierce == m_shotPierce ) m_bullets[bi].m_pierce = 3 + m_shotPierce;
                 }
             }
         else if ( k == "bomb" )
@@ -1227,7 +1302,7 @@ void World::fireShots( int i, const std::vector<ShotDef> &shots, int level, int 
         else if ( k == "chain" )
         {
             float   range = V( "range", 260 );
-            int     links = (int)std::lround( V( "chain", 2 ) );
+            int     links = (int)std::lround( V( "chain", 2 ) ) + m_shotPierce;
             Vector2 at = origin;
             int     last = -1;
             for ( int c = 0; c <= links; ++c )
@@ -1296,40 +1371,54 @@ void World::firePlayer( int i, const PlayerInput &in )
         std::vector<ShotDef> v = { lance };
         fireShots( i, v, 1, 1, 0, 0, { p.m_pos.x, p.m_pos.y - 20 }, 180.0f, false, nullptr );
     }
+    if ( p.perk( PerkE::SATELLITES ) ) fireSatellites( i );
     if ( !in.m_fire ) return;
-    int frontLv = std::clamp( p.m_load.m_frontLv, 1, 11 );
+    // The refits: the damage of all guns, the front gun's punch, the energy, the sidekicks' pace.
+    float strong = gunMul( p );
+    float thirst = 1.0f - 0.25f * (float)p.perk( PerkE::COOLANT );
+    int   frontLv = std::clamp( p.m_load.m_frontLv, 1, 11 );
     if ( p.m_front && p.m_frontT <= 0 && !rule( RuleE::REAR ) )
     {
         float t = ( frontLv - 1 ) / 10.0f;
-        float cost = p.m_front->m_energy.at( t );
+        float cost = p.m_front->m_energy.at( t ) * thirst;
         if ( p.m_energy >= cost )
         {
             p.m_energy -= cost;
             p.m_frontT += 1.0f / std::max( 0.5f, p.m_front->m_rate.at( t ) );
             if ( p.m_frontT < 0 ) p.m_frontT = 0;
+            m_shotMul = strong;
+            m_shotPierce = p.perk( PerkE::PIERCE );
+            // An echo: every third volley once more, a little to the side, left and right in turn.
+            if ( p.perk( PerkE::ECHO ) && p.m_frontVolley % 3 == 2 )
+                fireShots( i, p.m_front->m_shots, frontLv, 11, 0, p.m_frontVolley,
+                           { p.m_pos.x + ( p.m_frontVolley % 2 ? 12.0f : -12.0f ), p.m_pos.y - 10 }, 180.0f, false, nullptr );
             fireShots( i, p.m_front->m_shots, frontLv, 11, 0, p.m_frontVolley++, { p.m_pos.x, p.m_pos.y - 18 }, 180.0f,
                        false, nullptr );
+            m_shotMul = 1.0f;
+            m_shotPierce = 0;
             emit( EvE::SHOT, p.m_pos, 0, (float)i, p.m_front->m_sound );
         }
     }
     int rearLv = std::clamp( p.m_load.m_rearLv, 1, 11 );
-    if ( p.m_rear && p.m_rearT <= 0 )
+    if ( p.m_rear && p.m_rearT <= 0 && !( p.m_jam & JAM_REAR ) )
     {
         float t = ( rearLv - 1 ) / 10.0f;
-        float cost = p.m_rear->m_energy.at( t );
+        float cost = p.m_rear->m_energy.at( t ) * thirst;
         if ( p.m_energy >= cost )
         {
             p.m_energy -= cost;
             p.m_rearT += 1.0f / std::max( 0.5f, p.m_rear->m_rate.at( t ) );
             if ( p.m_rearT < 0 ) p.m_rearT = 0;
+            m_shotMul = strong * ( 1.0f + 0.4f * (float)p.perk( PerkE::REARLOAD ) );
             fireShots( i, p.m_rear->m_shots, rearLv, 11, p.m_rearMode, p.m_rearVolley++, { p.m_pos.x, p.m_pos.y + 4 },
                        180.0f, false, nullptr );
+            m_shotMul = 1.0f;
             emit( EvE::SHOT, p.m_pos, 1, (float)i, p.m_rear->m_sound );
         }
     }
     for ( Sidekick &s : p.m_side )
     {
-        if ( !s.m_def ) continue;
+        if ( !s.m_def || ( p.m_jam & JAM_SIDE ) ) continue;
         if ( s.m_t > 0 ) s.m_t -= Dt;
         if ( s.m_t > 0 ) continue;
         if ( s.m_def->m_ammo > 0 && s.m_ammo <= 0 ) continue;
@@ -1342,9 +1431,48 @@ void World::firePlayer( int i, const PlayerInput &in )
             dir = angleOf( sub( m_enemies[(size_t)e].m_pos, s.m_pos ) );
         }
         s.m_t = 1.0f / std::max( 0.2f, s.m_def->m_rate );
+        if ( p.perk( PerkE::WINGMEN ) ) s.m_t /= 1.0f + 0.35f * (float)p.perk( PerkE::WINGMEN );
         if ( s.m_def->m_ammo > 0 ) --s.m_ammo;
         s.m_charge = 0;
+        m_shotMul = strong;
         fireShots( i, s.m_def->m_shots, 1, 1, 0, s.m_volley++, s.m_pos, dir, true, &s );
+        m_shotMul = 1.0f;
+    }
+}
+
+float World::gunMul( const Player &p ) const
+{
+    float m = 1.0f + 0.12f * (float)p.perk( PerkE::CALIBRATED );
+    if ( p.perk( PerkE::STEADY ) && p.m_slowed ) m += 0.35f;
+    if ( p.perk( PerkE::FEVER ) ) m += 0.01f * (float)std::min( p.m_chain, 40 );
+    if ( p.perk( PerkE::LASTSTAND ) && p.m_armor < p.m_armorMax * 0.4f ) m += 0.5f;
+    return m;
+}
+
+void World::fireSatellites( int i )
+{
+    // Shots on a ring round the ship; each round lasts one full turn, so the next one starts where it ended.
+    constexpr float Round = 1.5f;
+    Player         &p = m_players[i];
+    p.m_satT -= Dt;
+    if ( p.m_satT > 0 ) return;
+    p.m_satT += Round;
+    for ( int j = 0; j < 3; ++j )
+    {
+        Bullet b;
+        b.m_player = true;
+        b.m_owner = i;
+        b.m_origin = { 62.0f, 120.0f * (float)j };
+        b.m_pos = add( p.m_pos, mul( dirOf( b.m_origin.y ), b.m_origin.x ) );
+        b.m_spin = 360.0f / Round;
+        b.m_life = Round;
+        b.m_radius = 13.0f;
+        b.m_absorb = 28.0f;
+        b.m_pierce = 99;
+        b.m_damage = ( 20.0f + 8.0f * (float)std::clamp( p.m_load.m_frontLv, 1, 11 ) ) * gunMul( p );
+        b.m_sprite = spriteOf( "orbit" );
+        b.m_color = { 150, 255, 220, 255 };
+        m_bullets.push_back( b );
     }
 }
 
@@ -1352,8 +1480,9 @@ void World::firePlayer( int i, const PlayerInput &in )
 
 void World::moveEnemy( Enemy &e )
 {
+    if ( foeStill( e ) ) return;
     PathState &ps = e.m_path;
-    float      dt = Dt * m_slow;
+    float      dt = Dt * m_slow * e.m_fs.m_pace;
     e.m_t += dt;
     float   t = e.m_t;
     Vector2 old = e.m_pos;
@@ -1379,7 +1508,7 @@ void World::moveEnemy( Enemy &e )
     }
     case P_SINE:
         e.m_pos.y += ps.m_speed * dt;
-        e.m_pos.x = e.m_base.x + ps.m_amp * std::sin( 2 * Pi * ps.m_freq * t + ps.m_phase );
+        e.m_pos.x = e.m_base.x + ps.m_amp * exact::sin( 2 * Pi * ps.m_freq * t + ps.m_phase );
         break;
     case P_SWOOP:
     {
@@ -1417,8 +1546,8 @@ void World::moveEnemy( Enemy &e )
             {
                 float r = ps.m_r * 0.5f;
                 float side = e.m_base.x < FieldW * 0.5f ? 1.0f : -1.0f;
-                e.m_pos.x = e.m_base.x + side * r * ( 1 - std::cos( a ) );
-                e.m_pos.y = ps.m_stop + r * std::sin( a );
+                e.m_pos.x = e.m_base.x + side * r * ( 1 - exact::cos( a ) );
+                e.m_pos.y = ps.m_stop + r * exact::sin( a );
             }
             else
                 e.m_pos.y -= ps.m_speed * dt;
@@ -1440,7 +1569,7 @@ void World::moveEnemy( Enemy &e )
             if ( stopT == 0 ) ps.m_phase = stopT = t;
             float h = t - stopT;
             if ( h < ps.m_wait )
-                e.m_pos.x = e.m_base.x + ps.m_amp * 0.4f * std::sin( 2 * Pi * ps.m_freq * h );
+                e.m_pos.x = e.m_base.x + ps.m_amp * 0.4f * exact::sin( 2 * Pi * ps.m_freq * h );
             else
                 e.m_pos = add( e.m_pos, mul( dirOf( ps.m_exit ), ps.m_speed * std::min( 1.0f, ( h - ps.m_wait ) ) * dt ) );
         }
@@ -1448,7 +1577,7 @@ void World::moveEnemy( Enemy &e )
     }
     case P_STRAFE:
         e.m_pos.x += ps.m_side * ps.m_speed * dt;
-        e.m_pos.y = e.m_base.y + ps.m_amp * 0.25f * std::sin( 2 * Pi * ps.m_freq * t );
+        e.m_pos.y = e.m_base.y + ps.m_amp * 0.25f * exact::sin( 2 * Pi * ps.m_freq * t );
         break;
     case P_ZIGZAG:
     {
@@ -1478,7 +1607,7 @@ void World::moveEnemy( Enemy &e )
         // In to the circle, round it for m_dur seconds, then down and out.
         float   w = ps.m_speed / std::max( 30.0f, ps.m_r );
         float   a = ps.m_phase + w * t * ps.m_side;
-        Vector2 goal = { ps.m_cx + std::cos( a ) * ps.m_r, ps.m_cy + std::sin( a ) * ps.m_r };
+        Vector2 goal = { ps.m_cx + exact::cos( a ) * ps.m_r, ps.m_cy + exact::sin( a ) * ps.m_r };
         if ( t > ps.m_dur + 1.0f )
             e.m_pos.y += ps.m_speed * dt;
         else
@@ -1496,8 +1625,8 @@ void World::moveEnemy( Enemy &e )
             if ( a < 2 * Pi )
             {
                 float side = e.m_base.x < FieldW * 0.5f ? 1.0f : -1.0f;
-                e.m_pos.x = e.m_base.x + side * ps.m_r * ( 1 - std::cos( a ) );
-                e.m_pos.y = ps.m_stop - ps.m_r * std::sin( a ) * 0.8f;
+                e.m_pos.x = e.m_base.x + side * ps.m_r * ( 1 - exact::cos( a ) );
+                e.m_pos.y = ps.m_stop - ps.m_r * exact::sin( a ) * 0.8f;
             }
             else
                 e.m_pos.y += ps.m_speed * 1.3f * dt;
@@ -1506,11 +1635,11 @@ void World::moveEnemy( Enemy &e )
     }
     case P_RISE:
         e.m_pos.y -= ps.m_speed * dt;
-        e.m_pos.x = e.m_base.x + ps.m_amp * 0.3f * std::sin( 2 * Pi * ps.m_freq * t );
+        e.m_pos.x = e.m_base.x + ps.m_amp * 0.3f * exact::sin( 2 * Pi * ps.m_freq * t );
         break;
     case P_DRIFT:
         e.m_pos.y += ps.m_speed * dt;
-        e.m_pos.x += std::sin( t * 0.7f + e.m_id ) * 12.0f * dt + ps.m_dir * dt;
+        e.m_pos.x += exact::sin( t * 0.7f + e.m_id ) * 12.0f * dt + ps.m_dir * dt;
         break;
     case P_BOSS:
     {
@@ -1523,8 +1652,8 @@ void World::moveEnemy( Enemy &e )
             float amp = ps.m_amp > 0 ? ps.m_amp : 140.0f;
             float hp = e.m_hp / std::max( 1.0f, e.m_hpMax );
             float f = ps.m_freq * ( hp < 0.4f ? 1.6f : 1.0f );
-            Vector2 goal = { ps.m_cx + amp * std::sin( 2 * Pi * f * 0.5f * h ),
-                             ps.m_stop + 30.0f * std::sin( 2 * Pi * f * 0.37f * h ) };
+            Vector2 goal = { ps.m_cx + amp * exact::sin( 2 * Pi * f * 0.5f * h ),
+                             ps.m_stop + 30.0f * exact::sin( 2 * Pi * f * 0.37f * h ) };
             e.m_pos = add( e.m_pos, mul( sub( goal, e.m_pos ), std::min( 1.0f, dt * 2.0f ) ) );
         }
         break;
@@ -1539,18 +1668,98 @@ void World::moveEnemy( Enemy &e )
         break;
     }
     case P_GROUND:
-        e.m_pos.y += groundV * dt;
+        e.m_pos.y += groundV * Dt;   // the ground itself knows no slow motion
         if ( ps.m_drive )
             e.m_pos = add( e.m_pos, mul( dirOf( ps.m_dir ), ps.m_speed * GroundFactor * dt ) );
         break;
     case P_STILL: break;
+    case P_BLINK:
+    {
+        // Down to its height, then every m_wait seconds a jump to another place in the upper field; after m_hops
+        // jumps it leaves upwards.
+        if ( ps.m_phase == 0 && e.m_pos.y < ps.m_stop )
+        {
+            e.m_pos.y += std::max( 60.0f, std::min( ps.m_speed, ( ps.m_stop - e.m_pos.y ) * 3.0f ) ) * dt;
+            if ( ps.m_stop - e.m_pos.y < 2.0f ) ps.m_phase = t;
+        }
+        else
+        {
+            if ( ps.m_phase == 0 ) ps.m_phase = t;
+            int k = (int)( ( t - ps.m_phase ) / std::max( 0.4f, ps.m_wait ) );
+            if ( k > ps.m_hop && ps.m_hop < ps.m_hops )
+            {
+                ps.m_hop = k;
+                emit( EvE::SPARK, e.m_pos );
+                uint32_t h = (uint32_t)e.m_id * 2654435761u ^ (uint32_t)k * 40503u;
+                h ^= h >> 13;
+                h *= 0x5bd1e995u;
+                h ^= h >> 15;
+                float lo = 70.0f, hi = std::max( lo + 40.0f, ps.m_stop + 90.0f );
+                e.m_pos.x = 70.0f + ( h % 1000u ) / 1000.0f * ( FieldW - 140.0f );
+                e.m_pos.y = lo + ( ( h / 1000u ) % 1000u ) / 1000.0f * ( hi - lo );
+                e.m_base = old = e.m_pos;
+                emit( EvE::SPARK, e.m_pos );
+            }
+            else if ( ps.m_hop >= ps.m_hops && t - ps.m_phase > ( ps.m_hops + 1 ) * std::max( 0.4f, ps.m_wait ) )
+                e.m_pos.y -= ps.m_speed * 1.5f * dt;
+        }
+        break;
     }
-    if ( e.m_ground && ps.m_kind != P_GROUND && ps.m_kind != P_STILL ) e.m_pos.y += groundV * dt;
+    case P_BOUNCE:
+    {
+        // Diagonally down, off the side walls m_hops times, then on and out.
+        e.m_pos = add( e.m_pos, mul( e.m_vel, dt ) );
+        float r = e.m_def->m_radius * e.m_def->m_scale;
+        if ( ps.m_hop < ps.m_hops && ( ( e.m_pos.x < r && e.m_vel.x < 0 ) || ( e.m_pos.x > FieldW - r && e.m_vel.x > 0 ) ) )
+        {
+            e.m_vel.x = -e.m_vel.x;
+            ++ps.m_hop;
+            emit( EvE::SPARK, e.m_pos );
+        }
+        break;
+    }
+    case P_PENDULUM:
+    {
+        // Swinging on an unseen line from a point that comes down to cy and then sinks slowly.
+        float arrive = ps.m_r / std::max( 40.0f, ps.m_speed );
+        float py = t < arrive ? ps.m_cy - ps.m_r + ps.m_speed * t : ps.m_cy + ps.m_speed * 0.18f * ( t - arrive );
+        float th = ps.m_amp * Deg * exact::sin( 2 * Pi * ps.m_freq * t + ps.m_phase );
+        e.m_pos = { ps.m_cx + exact::sin( th ) * ps.m_r, py + exact::cos( th ) * ps.m_r };
+        break;
+    }
+    case P_FLOCK:
+    {
+        int li = byId( e.m_leader );
+        if ( li >= 0 && !m_enemies[(size_t)li].m_dead && !m_enemies[(size_t)li].m_gone )
+        {
+            const Enemy &L = m_enemies[(size_t)li];
+            float   a = ( e.m_slot + t * 70.0f ) * Deg;
+            float   rr = e.m_def->m_foe.m_pass ? std::max( L.m_def->m_flockR, L.m_def->m_radius * L.m_def->m_scale + 18.0f ) : L.m_def->m_flockR;
+            Vector2 goal = { L.m_pos.x + exact::cos( a ) * rr, L.m_pos.y + exact::sin( a ) * rr * 0.8f };
+            e.m_pos = add( e.m_pos, mul( sub( goal, e.m_pos ), std::min( 1.0f, dt * 5.0f ) ) );
+        }
+        else if ( !e.m_def->m_foe.m_pass || !foePass( e ) )
+        {
+            // Without the leader the flock scatters: each dives at the nearest pilot.
+            ps.m_kind = P_CHASE;
+            ps.m_turn = 80.0f;
+            ps.m_dur = 1.6f;
+            ps.m_speed = std::max( ps.m_speed, 170.0f );
+            e.m_vel = { 0.0f, ps.m_speed };
+            e.m_t = 0.0f;
+            e.m_leader = 0;
+        }
+        break;
+    }
+    default: foePath( e, dt ); break;
+    }
+    if ( e.m_ground && ps.m_kind != P_GROUND && ps.m_kind != P_STILL ) e.m_pos.y += groundV * Dt;
     if ( ps.m_kind != P_STILL )
     {
         Vector2 v = mul( sub( e.m_pos, old ), 1.0f / std::max( 1e-4f, dt ) );
         if ( len( v ) > 1.0f && ps.m_kind != P_SPLINE ) e.m_vel = v;
         if ( ps.m_kind == P_SPLINE ) e.m_vel = len( v ) > 1.0f ? v : e.m_vel;
+        if ( ps.m_kind == P_BLINK && ps.m_hop < ps.m_hops ) e.m_vel = { 0, 0 };
     }
     // Facing and leaning.
     const std::string &face = e.m_faceAs.empty() ? e.m_def->m_face : e.m_faceAs;
@@ -1598,7 +1807,7 @@ void World::moveEnemies()
         if ( e.m_rise > 0 )
         {
             e.m_rise = std::max( 0.0f, e.m_rise - Dt * m_slow );
-            e.m_pos.y += m_scroll * GroundFactor * Dt * m_slow;
+            e.m_pos.y += m_scroll * GroundFactor * Dt;
             e.m_base = e.m_pos;
             e.m_t = 0.0f;
             continue;
@@ -1647,6 +1856,100 @@ void World::moveEnemies()
     }
 }
 
+int World::byId( int id ) const
+{
+    if ( id <= 0 ) return -1;
+    for ( size_t i = 0; i < m_enemies.size(); ++i )
+        if ( m_enemies[i].m_id == id ) return (int)i;
+    return -1;
+}
+
+bool World::phased( const Enemy &e ) const
+{
+    const EnemyDef &d = *e.m_def;
+    if ( d.m_phaseOff <= 0.0f ) return false;
+    // Each its own beat (by its id), solid first.
+    float cyc = std::max( 0.2f, d.m_phaseOn + d.m_phaseOff );
+    float u = std::fmod( e.m_t + ( e.m_id % 7 ) * 0.21f, cyc );
+    return u >= d.m_phaseOn;
+}
+
+void World::moveBonds()
+{
+    m_bonds.clear();
+    float dt = Dt * m_slow;
+    for ( size_t i = 0; i < m_enemies.size(); ++i )
+    {
+        const Enemy &e = m_enemies[i];
+        if ( e.m_dead || e.m_gone || e.m_rise > 0 ) continue;
+        // A tether to its partner, while both are on the field, near enough and solid.
+        if ( e.m_tether > 0 )
+        {
+            int j = byId( e.m_tether );
+            if ( j >= 0 )
+            {
+                const Enemy &o = m_enemies[(size_t)j];
+                bool on = !o.m_dead && !o.m_gone && e.m_entered && o.m_entered && !phased( e ) && !phased( o ) &&
+                          dist2( e.m_pos, o.m_pos ) < 560.0f * 560.0f;
+                if ( on )
+                {
+                    Bond b;
+                    b.m_a = e.m_pos;
+                    b.m_b = o.m_pos;
+                    b.m_va = e.m_vel;
+                    b.m_vb = o.m_vel;
+                    b.m_damage = std::max( e.m_def->m_tether, o.m_def->m_tether );
+                    b.m_color = e.m_def->m_fire.empty() ? Color{ 255, 200, 90, 255 } : e.m_def->m_fire[0].m_color;
+                    b.m_src = e.m_def;
+                    m_bonds.push_back( b );
+                }
+            }
+        }
+        // A mender mends the hurt near it (never bosses, their parts, structures or rocks), four at a time.
+        if ( e.m_def->m_mend > 0 && e.m_entered && !phased( e ) )
+        {
+            int   n = 0;
+            float r2 = e.m_def->m_mendRange * e.m_def->m_mendRange;
+            for ( size_t k = 0; k < m_enemies.size() && n < 4; ++k )
+            {
+                Enemy &o = m_enemies[k];
+                if ( k == i || o.m_dead || o.m_gone || o.m_hp >= o.m_hpMax || o.m_def->m_scenery ) continue;
+                if ( o.m_def->m_kind == EnemyKindE::BOSS || o.m_def->m_kind == EnemyKindE::PART || o.m_def->m_kind == EnemyKindE::OBSTACLE )
+                    continue;
+                if ( dist2( o.m_pos, e.m_pos ) > r2 ) continue;
+                o.m_hp = std::min( o.m_hpMax, o.m_hp + e.m_def->m_mend * dt );
+                Bond b;
+                b.m_tether = false;
+                b.m_a = e.m_pos;
+                b.m_b = o.m_pos;
+                b.m_color = { 110, 255, 170, 255 };
+                m_bonds.push_back( b );
+                ++n;
+            }
+        }
+    }
+}
+
+void World::spawnSplits()
+{
+    std::vector<Split> todo;
+    todo.swap( m_splits );
+    for ( const Split &s : todo )
+        for ( int k = 0; k < s.m_n; ++k )
+        {
+            // A fan downwards, the pieces apart.
+            float a = s.m_n > 1 ? -50.0f + 100.0f * k / ( s.m_n - 1 ) : 0.0f;
+            Line  pl;
+            pl.m_key = "wave";
+            pl.m_kv["path"] = "straight";
+            pl.m_kv["dir"] = std::to_string( a );
+            pl.m_kv["speed"] = std::to_string( s.m_def->m_speed );
+            Vector2 at = add( s.m_pos, mul( dirOf( a ), 10.0f ) );
+            int     i = spawn( s.m_def, at, &pl );
+            if ( i >= 0 ) m_enemies[(size_t)i].m_entered = true;
+        }
+}
+
 void World::enemyBullet( const Enemy &e, const FireDef &f, Vector2 at, float dir, float speed )
 {
     Bullet b;
@@ -1677,14 +1980,14 @@ void World::enemyBullet( const Enemy &e, const FireDef &f, Vector2 at, float dir
 void World::fireEnemy( int idx )
 {
     Enemy &e = m_enemies[(size_t)idx];
-    if ( e.m_dead || e.m_gone || e.m_def->m_fire.empty() || e.m_rise > 0 ) return;
+    if ( e.m_dead || e.m_gone || e.m_def->m_fire.empty() || e.m_rise > 0 || quiet( e ) ) return;
     // Only on the field (and not in its last bottom strip, where shooting down would be unfair).
     if ( e.m_pos.y < 4 || e.m_pos.y > FieldH - 90 || e.m_pos.x < 0 || e.m_pos.x > FieldW ) return;
     int pl = nearestPlayer( e.m_pos );
     if ( pl < 0 ) return;
     float hpFrac = e.m_hp / std::max( 1.0f, e.m_hpMax );
-    float dt = Dt * m_slow;
-    bool  partsLive = false;
+    float dt = Dt * m_slow * e.m_fs.m_haste;
+    bool  partsLive = e.m_def->m_foe.m_gatherN > 0 && e.m_fs.m_stage == 1;   // a gathering joined counts as a ship with parts
     for ( const Enemy &o : m_enemies )
         if ( o.m_parent == idx && !o.m_dead && !o.m_gone ) partsLive = true;
     for ( size_t f = 0; f < e.m_def->m_fire.size(); ++f )
@@ -1698,7 +2001,7 @@ void World::fireEnemy( int idx )
         if ( e.m_fireT[f] > 0 ) continue;
         if ( e.m_burstLeft[f] <= 0 ) e.m_burstLeft[f] = std::max( 1, fd.m_burst );
         --e.m_burstLeft[f];
-        e.m_fireT[f] = e.m_burstLeft[f] > 0 ? fd.m_gap : fd.m_every / std::max( 0.1f, m_diff.m_fire );
+        e.m_fireT[f] = e.m_burstLeft[f] > 0 ? fd.m_gap : fd.m_every / foePace( fd );
         if ( e.m_burstLeft[f] == 0 ) ++e.m_fireN[f];
         for ( int side = 0; side < ( fd.m_mirror ? 2 : 1 ); ++side )
         {
@@ -1733,7 +2036,11 @@ void World::fireEnemy( int idx )
                     enemyBullet( e, fd, { at.x + ( j - ( fd.m_n - 1 ) * 0.5f ) * fd.m_spread, at.y }, fd.m_dir, speed );
             else if ( pt == "rain" )
                 for ( int j = 0; j < fd.m_n; ++j )
-                    enemyBullet( e, fd, at, fd.m_dir + m_rng.range( -fd.m_spread, fd.m_spread ), speed * m_rng.range( 0.8f, 1.15f ) );
+                {
+                    // Two draws in one call would come in the compiler's order: one after the other.
+                    float dir = fd.m_dir + m_rng.range( -fd.m_spread, fd.m_spread );
+                    enemyBullet( e, fd, at, dir, speed * m_rng.range( 0.8f, 1.15f ) );
+                }
             else if ( pt == "wall" )
                 for ( int j = 0; j < fd.m_n; ++j )
                 {
@@ -1761,6 +2068,7 @@ void World::fireEnemy( int idx )
                 m_lasers.push_back( l );
                 emit( EvE::LASER, at, 0, 0, "", fd.m_color );
             }
+            else if ( foeFire( idx, fd, at, pl ) ) {}
             else if ( pt == "radio" )
             {
                 emit( EvE::TEXT, at, 0, 0, fd.m_spawn );
@@ -1838,6 +2146,32 @@ void splinter( std::vector<Bullet> &out, const Bullet &b, Rng &rng )
         s.m_spin = 0;
         s.m_pierce = 0;
         s.m_dead = false;
+        s.m_absorb = s.m_span = s.m_ripen = 0;
+        s.m_return = s.m_back = false;
+        out.push_back( s );
+    }
+}
+
+/** @brief A pilot's seed ripens (ripen=t): its splinters (split=n) fly out in a ring all round. */
+void seedBurst( std::vector<Bullet> &out, const Bullet &b )
+{
+    for ( int j = 0; j < b.m_split; ++j )
+    {
+        Bullet s = b;
+        s.m_vel = mul( dirOf( 360.0f * j / b.m_split + b.m_age * 90.0f ), std::max( 420.0f, len( b.m_vel ) ) );
+        s.m_damage = b.m_damage * 0.5f;
+        s.m_radius = std::max( 2.0f, b.m_radius * 0.6f );
+        s.m_split = 0;
+        s.m_explode = 0;
+        s.m_age = 0;
+        s.m_life = 0.5f;
+        s.m_home = 0;
+        s.m_amp = 0;
+        s.m_spin = 0;
+        s.m_pierce = 0;
+        s.m_absorb = s.m_span = s.m_ripen = 0;
+        s.m_return = s.m_back = false;
+        s.m_dead = false;
         out.push_back( s );
     }
 }
@@ -1850,6 +2184,14 @@ void World::moveBullets()
         if ( b.m_dead ) continue;
         float dt = b.m_player ? Dt : Dt * m_slow;
         b.m_age += dt;
+        if ( b.m_ripen > 0 && b.m_age >= b.m_ripen )
+        {
+            // A seed ripens.
+            seedBurst( m_born, b );
+            b.m_dead = true;
+            emit( EvE::EXPLODE, b.m_pos, 0, 1, "", b.m_color );
+            continue;
+        }
         if ( b.m_age > b.m_life )
         {
             b.m_dead = true;
@@ -1889,6 +2231,29 @@ void World::moveBullets()
             b.m_pos = add( p.m_pos, mul( dirOf( b.m_origin.y ), b.m_origin.x ) );
             continue;
         }
+        if ( b.m_return )
+        {
+            // A boomerang: halfway it turns for home and may hit what it hit on the way out once more.
+            const Player &p = m_players[b.m_owner];
+            if ( !b.m_back && b.m_age > b.m_life * 0.45f )
+            {
+                b.m_back = true;
+                b.m_lastHit = -1;
+                b.m_life = b.m_age + 3.0f;
+            }
+            if ( b.m_back )
+            {
+                if ( dist2( p.m_pos, b.m_pos ) < 24.0f * 24.0f )
+                {
+                    b.m_dead = true;
+                    continue;
+                }
+                float spd = std::max( 380.0f, len( b.m_vel ) );
+                float want = angleOf( sub( p.m_pos, b.m_pos ) ), have = angleOf( b.m_vel );
+                float d = clampf( wrapDeg( want - have ), -720.0f * dt, 720.0f * dt );
+                b.m_vel = mul( dirOf( have + d ), spd );
+            }
+        }
         if ( b.m_home > 0 )
         {
             Vector2 target = { -1, -1 };
@@ -1925,7 +2290,7 @@ void World::moveBullets()
             // Weaving across its way.
             Vector2 d = norm( b.m_vel );
             Vector2 side = { -d.y, d.x };
-            float   w0 = std::sin( 2 * Pi * b.m_freq * ( b.m_age - dt ) + b.m_phase ), w1 = std::sin( 2 * Pi * b.m_freq * b.m_age + b.m_phase );
+            float   w0 = exact::sin( 2 * Pi * b.m_freq * ( b.m_age - dt ) + b.m_phase ), w1 = exact::sin( 2 * Pi * b.m_freq * b.m_age + b.m_phase );
             b.m_pos = add( b.m_pos, mul( side, b.m_amp * ( w1 - w0 ) ) );
         }
         if ( b.m_bounce > 0 && ( b.m_pos.x < 0 || b.m_pos.x > FieldW ) )
@@ -1934,6 +2299,9 @@ void World::moveBullets()
             b.m_pos.x = clampf( b.m_pos.x, 0, FieldW );
             --b.m_bounce;
         }
+        if ( b.m_absorb > 0 && b.m_player )
+            for ( Bullet &o : m_bullets )
+                if ( !o.m_dead && !o.m_player && dist2( o.m_pos, b.m_pos ) < b.m_absorb * b.m_absorb ) o.m_dead = true;
         float m = b.m_player ? 40.0f : 30.0f;
         if ( b.m_pos.x < -m || b.m_pos.x > FieldW + m || b.m_pos.y < -m - 40 || b.m_pos.y > FieldH + m ) b.m_dead = true;
     }
@@ -1971,7 +2339,7 @@ void World::movePickups()
 {
     for ( Pickup &p : m_pickups )
     {
-        if ( p.m_dead ) continue;
+        if ( p.m_dead || p.m_fake > 0 ) continue;
         p.m_t += Dt;
         int   pl = nearestPlayer( p.m_pos );
         bool  pulled = false;
@@ -1979,7 +2347,7 @@ void World::movePickups()
         {
             const Player &pp = m_players[pl];
             float         d = std::sqrt( dist2( pp.m_pos, p.m_pos ) );
-            float         reach = pp.m_magnet > 0 ? 2000.0f : ( p.m_kind == PickE::CREDITS ? 110.0f : 70.0f );
+            float         reach = pp.m_magnet > 0 ? 2000.0f : ( p.m_kind == PickE::CREDITS ? 110.0f : 70.0f ) * ( pp.perk( PerkE::TRACTOR ) ? 4.0f : 1.0f );
             if ( d < reach )
             {
                 pulled = true;
@@ -2051,11 +2419,20 @@ void World::hitEnemy( int idx, float dmg, int owner, Vector2 at )
         for ( const Enemy &o : m_enemies )
             if ( o.m_parent == idx && !o.m_dead && !o.m_gone ) shielded = true;
     if ( !e.m_entered && e.m_def->m_kind != EnemyKindE::PART ) shielded = true;
+    // A guard's shield: what comes at it from within the arc about its facing sparks off.
+    if ( e.m_def->m_guard > 0 )
+    {
+        Vector2 rel = sub( at, e.m_pos );
+        if ( len( rel ) > 1.0f && std::fabs( wrapDeg( angleOf( rel ) - e.m_face ) ) < e.m_def->m_guard * 0.5f ) shielded = true;
+    }
+    if ( !shielded && !foeHit( idx, dmg, owner, at ) ) shielded = true;
     if ( shielded )
     {
         if ( m_rng.chance( 0.3f ) ) emit( EvE::SPARK, at );
         return;
     }
+    if ( owner >= 0 && ( e.m_def->m_kind == EnemyKindE::BOSS || e.m_def->m_kind == EnemyKindE::PART ) )
+        if ( int n = m_players[owner].perk( PerkE::BIGGAME ) ) dmg *= 1.0f + 0.3f * (float)n;
     e.m_hp -= rule( RuleE::GLASS ) ? dmg * 2.0f : dmg;
     bool big = e.m_def->m_kind == EnemyKindE::BOSS || e.m_def->m_kind == EnemyKindE::PART || e.m_hpMax > 400.0f;
     // A flicker, not a glare: a new flash only once the last has faded (steady fire would keep a ship white).
@@ -2080,6 +2457,7 @@ void World::killEnemy( int idx, int owner )
     m_events.push_back( ev );
     if ( size >= 2 ) emit( EvE::SHAKE, e.m_pos, size == 3 ? 1.0f : 0.4f );
     if ( d.m_invulnerable ) return;
+    foeKilled( idx, owner );
     if ( d.m_scenery )
     {
         ++m_stats.m_structures;
@@ -2127,14 +2505,18 @@ void World::killEnemy( int idx, int owner )
         m_stats.m_bestChain = std::max( m_stats.m_bestChain, p.m_chain );
         float mult = chainMult( p.m_chain ) * ( rule( RuleE::TOUGH ) ? 1.5f : 1.0f );
         p.m_score += (long long)std::lround( score * mult );
-        if ( m_mode == ModeE::CAMPAIGN )
+        if ( earning() )
         {
             int money = (int)std::lround( score * ( e.m_extra ? std::min( d.m_worth, 0.2f ) : d.m_worth ) );
+            if ( int n = p.perk( PerkE::SALVAGE ) ) money = (int)std::lround( money * ( 1.0f + 0.3f * (float)n ) );
             m_players[who].m_credits += money;
             m_stats.m_credits += money;
         }
     }
     for ( const DropDef &dd : d.m_drops ) drop( e, dd );
+    // The refits: an arc, a blast (after the step's hits, World::aftershocks).
+    if ( owner >= 0 && !m_shaking && ( m_players[who].perk( PerkE::ARC ) || m_players[who].perk( PerkE::VOLATILE ) ) )
+        m_aftershocks.push_back( { e.m_pos, std::min( e.m_hpMax, 300.0f ), who } );
     // Arcade: now and then a power-up from the stream of kills.
     if ( m_mode == ModeE::ARCADE && d.m_kind != EnemyKindE::PART && !extra )
     {
@@ -2160,7 +2542,7 @@ void World::killEnemy( int idx, int owner )
                 d2.m_chance = 1.0f;
                 drop( e, d2 );
             }
-            else if ( m_mode == ModeE::CAMPAIGN )
+            else if ( earning() )
             {
                 int bonus = m_waveBonus[(size_t)e.m_wave];
                 if ( bonus < 0 ) bonus = m_waveSize[(size_t)e.m_wave] >= 5 ? 10 * m_waveSize[(size_t)e.m_wave] : 0;
@@ -2185,6 +2567,9 @@ void World::killEnemy( int idx, int owner )
             m_born.push_back( b );
         }
     }
+    // A splitter breaks into pieces (made after the step's hits: the list of enemies must not grow under them).
+    if ( d.m_splitN > 0 )
+        if ( const EnemyDef *sd = m_cat->enemy( d.m_split ) ) m_splits.push_back( { sd, e.m_pos, d.m_splitN } );
     if ( d.m_kind == EnemyKindE::BOSS )
     {
         ++m_stats.m_bossKills;
@@ -2203,6 +2588,60 @@ void World::killEnemy( int idx, int owner )
     }
 }
 
+void World::aftershocks()
+{
+    if ( m_aftershocks.empty() ) return;
+    std::vector<Aftershock> todo;
+    todo.swap( m_aftershocks );
+    m_shaking = true;
+    for ( const Aftershock &a : todo )
+    {
+        const Player &p = m_players[a.m_owner];
+        if ( int n = p.perk( PerkE::VOLATILE ) )
+        {
+            float r = 70.0f + 25.0f * (float)n, dmg = 5.0f * (float)n + 0.35f * a.m_strength;
+            emit( EvE::EXPLODE, a.m_pos, 1, 0, "", { 255, 170, 80, 255 } );
+            // By its index and only over what stood here before: a wreck may leave a ruin at the list's end.
+            for ( size_t e = 0, all = m_enemies.size(); e < all; ++e )
+                if ( !m_enemies[e].m_dead && !m_enemies[e].m_gone && dist2( m_enemies[e].m_pos, a.m_pos ) < r * r )
+                    hitEnemy( (int)e, dmg, a.m_owner, m_enemies[e].m_pos );
+        }
+        // The arc leaps to the nearest enemy, with a second refit on to another one.
+        Vector2 at = a.m_pos;
+        int     last = -1;
+        for ( int k = 0; k < p.perk( PerkE::ARC ); ++k )
+        {
+            int e = nearestEnemy( at, 260.0f, last );
+            if ( e < 0 ) break;
+            SimEvent ev;
+            ev.m_type = EvE::CHAIN;
+            ev.m_pos = at;
+            ev.m_to = m_enemies[(size_t)e].m_pos;
+            ev.m_color = { 150, 220, 255, 255 };
+            m_events.push_back( ev );
+            at = m_enemies[(size_t)e].m_pos;
+            hitEnemy( e, 8.0f + 0.4f * a.m_strength, a.m_owner, at );
+            last = e;
+        }
+    }
+    m_shaking = false;
+}
+
+void World::wearBosses()
+{
+    // The gear of a run is what its cards gave, and nobody may stand before a boss for ever: from a minute and a half
+    // on its parts and then its body lose a sixty-sixth of their strength a second.
+    for ( size_t e = 0, all = m_enemies.size(); e < all; ++e )
+        if ( m_enemies[e].m_def->m_kind == EnemyKindE::BOSS || m_enemies[e].m_def->m_kind == EnemyKindE::PART )
+            hitEnemy( (int)e, m_enemies[e].m_hpMax * 0.015f * Dt, -1, m_enemies[e].m_pos );
+}
+
+void World::sweepBullets( Vector2 at, float reach )
+{
+    for ( Bullet &b : m_bullets )
+        if ( !b.m_player && dist2( b.m_pos, at ) < reach * reach ) b.m_dead = true;
+}
+
 void World::revive( Player &p )
 {
     p.m_alive = true;
@@ -2210,7 +2649,7 @@ void World::revive( Player &p )
     p.m_pos = { FieldW * 0.5f, FieldH - 100.0f };
     p.m_vel = { 0, 0 };
     p.m_armor = p.m_armorMax;
-    p.m_shield = p.m_shieldDef ? p.m_shieldDef->m_max : 0;
+    p.m_shield = p.m_shieldMax;
     p.m_energy = p.m_energyMax;
     p.m_invuln = 3.0f;
     if ( p.m_special ) p.m_charges = std::max( p.m_charges, p.m_special->m_charges );
@@ -2225,6 +2664,14 @@ void World::hurtPlayer( int i, float dmg, Vector2 at, const EnemyDef *by, const 
         emit( EvE::SPARK, at );
         return;
     }
+    if ( p.m_plates > 0 )
+    {
+        // A sacrificial plate (a refit): the hit is gone, and a breath to get away.
+        --p.m_plates;
+        p.m_invuln = 0.8f;
+        emit( EvE::PLAYERHIT, at, 0.0f, 1.0f );
+        return;
+    }
     dmg *= m_diff.m_damage * ( rule( RuleE::GLASS ) ? 2.0f : 1.0f );
     p.m_damageTaken += dmg;
     m_stats.m_damage += dmg;
@@ -2235,11 +2682,46 @@ void World::hurtPlayer( int i, float dmg, Vector2 at, const EnemyDef *by, const 
     p.m_shield -= fromShield;
     float rest = dmg - fromShield;
     p.m_shieldWait = p.m_shieldDef ? p.m_shieldDef->m_delay : 1.0f;
+    if ( p.perk( PerkE::QUICKSHIELD ) ) p.m_shieldWait *= 0.5f;
+    if ( rest <= 0 && p.perk( PerkE::REBOUND ) && std::string( how ) == "bullet" )
+    {
+        // What the shield took goes back where it came from.
+        Bullet b;
+        b.m_player = true;
+        b.m_owner = i;
+        b.m_pos = b.m_origin = at;
+        b.m_vel = mul( dirOf( angleOf( sub( at, p.m_pos ) ) ), 620.0f );
+        b.m_home = 420.0f;
+        b.m_damage = 40.0f + 8.0f * dmg;
+        b.m_radius = 6.0f;
+        b.m_life = 2.0f;
+        b.m_sprite = spriteOf( "star" );
+        b.m_color = { 130, 215, 255, 255 };
+        m_born.push_back( b );
+    }
     emit( EvE::PLAYERHIT, at, dmg, rest <= 0 ? 1.0f : 0.0f );
     if ( rest > 0 )
     {
         p.m_armor -= rest;
         emit( EvE::SHAKE, p.m_pos, 0.25f + std::min( 0.5f, rest / 20.0f ) );
+        if ( p.perk( PerkE::SHOCKWAVE ) && p.m_sweepT <= 0 )
+        {
+            sweepBullets( p.m_pos, 200.0f );
+            p.m_sweepT = 2.0f;
+            emit( EvE::NOVA, p.m_pos, 200.0f, 0, "sweep", { 255, 190, 120, 255 } );
+        }
+    }
+    if ( p.m_armor <= 0 && p.perk( PerkE::SECONDLIFE ) )
+    {
+        // The second life: on with half the armour, once; the refit is used up.
+        --p.m_perks[(size_t)PerkE::SECONDLIFE];
+        p.m_armor = p.m_armorMax * 0.5f;
+        p.m_shield = p.m_shieldMax;
+        p.m_energy = p.m_energyMax;
+        p.m_invuln = 3.0f;
+        sweepBullets( p.m_pos, 320.0f );
+        emit( EvE::NOVA, p.m_pos, 320.0f, (float)i, "secondlife", { 160, 255, 200, 255 } );
+        return;
     }
     if ( p.m_armor <= 0 )
     {
@@ -2285,7 +2767,9 @@ void World::take( int i, Pickup &pk )
     case PickE::CREDITS:
     {
         int v = (int)std::lround( pk.m_value * m_diff.m_credits );
-        if ( m_mode == ModeE::CAMPAIGN )
+        if ( int n = p.perk( PerkE::SALVAGE ) ) v = (int)std::lround( v * ( 1.0f + 0.3f * (float)n ) );
+        if ( int n = p.perk( PerkE::PATCH ) ) p.m_armor = std::min( p.m_armorMax, p.m_armor + p.m_armorMax * 0.02f * (float)n );
+        if ( earning() )
         {
             p.m_credits += v;
             m_stats.m_credits += v;
@@ -2304,7 +2788,7 @@ void World::take( int i, Pickup &pk )
         what = "power";
         break;
     case PickE::SHIELD:
-        p.m_shield = p.m_shieldDef ? p.m_shieldDef->m_max : 0;
+        p.m_shield = p.m_shieldMax;
         p.m_energy = p.m_energyMax;
         what = "shield";
         break;
@@ -2408,13 +2892,26 @@ void World::collide()
         for ( size_t e : order )
         {
             Enemy &en = m_enemies[e];
-            if ( en.m_dead || en.m_gone || en.m_rise > 0 || (int)e == b.m_lastHit ) continue;
+            if ( en.m_dead || en.m_gone || en.m_rise > 0 || (int)e == b.m_lastHit || out( en ) ) continue;
             float r = en.m_def->m_radius * ( en.m_ground ? GroundFactor : 1.0f ) * en.m_def->m_scale;
-            if ( dist2( b.m_pos, en.m_pos ) > ( r + b.m_radius ) * ( r + b.m_radius ) ) continue;
+            Vector2 at = b.m_pos;
+            if ( b.m_span > 0 )
+            {
+                // A tether shot: the nearest point of its line, which lies across its flight.
+                Vector2 d = len( b.m_vel ) > 1.0f ? norm( b.m_vel ) : Vector2{ 0, -1 };
+                float   u = clampf( ( en.m_pos.x - b.m_pos.x ) * -d.y + ( en.m_pos.y - b.m_pos.y ) * d.x, -b.m_span, b.m_span );
+                at = add( b.m_pos, mul( Vector2{ -d.y, d.x }, u ) );
+            }
+            if ( dist2( at, en.m_pos ) > ( r + b.m_radius ) * ( r + b.m_radius ) ) continue;
             if ( !en.m_def->m_solid && en.m_def->m_invulnerable ) continue;
             // (Read before the hit: a structure destroyed leaves a ruin, a new enemy, and en may then point nowhere.)
             bool scenery = en.m_def->m_scenery;
-            hitEnemy( (int)e, b.m_damage, b.m_owner, b.m_pos );
+            if ( en.m_def->m_foe.m_mirror > 0 && foeReflect( en, b, at ) )
+            {
+                b.m_dead = true;
+                break;
+            }
+            hitEnemy( (int)e, b.m_damage, b.m_owner, at );
             b.m_lastHit = (int)e;
             // A structure of the ground does not stop a shot: it flies on to what it was fired at.
             if ( scenery ) continue;
@@ -2459,6 +2956,11 @@ void World::collide()
                 ++m_stats.m_grazes;
                 p.m_score += (long long)std::lround( 10.0f * chainMult( p.m_chain ) );
                 if ( p.m_chain > 0 ) p.m_chainT = chainTime();
+                if ( p.perk( PerkE::HAIRLINE ) )
+                {
+                    p.m_shield = std::min( p.m_shieldMax, p.m_shield + p.m_shieldMax * 0.05f );
+                    p.m_energy = std::min( p.m_energyMax, p.m_energy + p.m_energyMax * 0.08f );
+                }
                 emit( EvE::GRAZE, b.m_pos, 0, (float)i );
             }
         }
@@ -2474,10 +2976,25 @@ void World::collide()
                 hurtPlayer( i, l.m_damage * Dt * 4.0f, p.m_pos,
                             l.m_owner >= 0 && l.m_owner < (int)m_enemies.size() ? m_enemies[(size_t)l.m_owner].m_def : nullptr, "laser" );
         }
+        // Tether beams burn like lasers (a line of several pieces once).
+        int burnt = 0;
+        for ( const Bond &bd : m_bonds )
+        {
+            if ( !bd.m_tether || ( bd.m_id > 0 && bd.m_id == burnt ) ) continue;
+            Vector2 ab = sub( bd.m_b, bd.m_a );
+            float   l2 = std::max( 1.0f, ab.x * ab.x + ab.y * ab.y );
+            float   u = clampf( ( ( p.m_pos.x - bd.m_a.x ) * ab.x + ( p.m_pos.y - bd.m_a.y ) * ab.y ) / l2, 0.0f, 1.0f );
+            Vector2 q = add( bd.m_a, mul( ab, u ) );
+            if ( dist2( q, p.m_pos ) < ( 6.0f + r * 0.7f ) * ( 6.0f + r * 0.7f ) )
+            {
+                hurtPlayer( i, bd.m_damage * Dt * 4.0f, p.m_pos, bd.m_src, "tether" );
+                burnt = bd.m_id;
+            }
+        }
         for ( size_t e = 0; e < m_enemies.size(); ++e )
         {
             Enemy &en = m_enemies[e];
-            if ( en.m_dead || en.m_gone || en.m_ground || en.m_rise > 0 ) continue;
+            if ( en.m_dead || en.m_gone || en.m_ground || en.m_rise > 0 || out( en ) ) continue;
             float er = en.m_def->m_radius * 0.75f * en.m_def->m_scale;
             if ( dist2( en.m_pos, p.m_pos ) < ( er + r ) * ( er + r ) )
             {
@@ -2490,7 +3007,7 @@ void World::collide()
             }
         }
         for ( Pickup &pk : m_pickups )
-            if ( !pk.m_dead && dist2( pk.m_pos, p.m_pos ) < 30.0f * 30.0f ) take( i, pk );
+            if ( !pk.m_dead && pk.m_fake == 0 && dist2( pk.m_pos, p.m_pos ) < 30.0f * 30.0f ) take( i, pk );
     }
 }
 
@@ -2555,6 +3072,7 @@ PlayerInput autopilot( const World &w, int i )
             if ( s.m_from <= p.m_load.m_frontLv && s.m_kind != "orbit" ) reach = std::min( reach, std::max( r, 120.0f ) );
         }
     float targetY = -1.0f;
+    const Enemy *target = nullptr;
     // A shielded body whose parts still live is no target: its parts are.
     std::vector<char> shut( w.m_enemies.size(), 0 );
     for ( size_t e = 0; e < w.m_enemies.size(); ++e )
@@ -2572,17 +3090,27 @@ PlayerInput autopilot( const World &w, int i )
             continue;
         if ( reach < 560.0f && e.m_pos.y > FieldH * 0.75f ) continue;
         float score = std::fabs( e.m_pos.x - p.m_pos.x ) + ( p.m_pos.y - e.m_pos.y ) * 0.3f -
-                      ( e.m_def->m_kind == EnemyKindE::BOSS ? 200.0f : 0.0f );
-        if ( score < best )
+                      ( e.m_def->m_kind == EnemyKindE::BOSS ? 200.0f : 0.0f ) + foeWorth( w, e );
+        if ( score < best && score < 1e8f )
         {
             best = score;
             goal.x = e.m_pos.x;
             targetY = e.m_pos.y;
+            target = &e;
         }
     }
+    // A guard's shield faces it: fire past its flank.
+    if ( target && target->m_def->m_guard > 0 )
+    {
+        float r = target->m_def->m_radius * target->m_def->m_scale;
+        float side = p.m_pos.x < target->m_pos.x ? -1.0f : 1.0f;
+        if ( target->m_pos.x + side * r < 30.0f || target->m_pos.x + side * r > FieldW - 30.0f ) side = -side;
+        goal.x = target->m_pos.x + side * ( r * 0.9f + 4.0f );
+    }
+    if ( target ) foeGoal( w, *target, p, goal );
     if ( targetY >= 0 && reach < 560.0f ) goal.y = clampf( targetY + reach * 0.75f, FieldH * 0.4f, FieldH * 0.8f );
     for ( const Pickup &pk : w.m_pickups )
-        if ( std::fabs( pk.m_pos.y - p.m_pos.y ) < 220 && pk.m_pos.y > 200 )
+        if ( std::fabs( pk.m_pos.y - p.m_pos.y ) < 220 && pk.m_pos.y > 200 && pk.m_fake == 0 )
         {
             goal = pk.m_pos;
             break;
@@ -2593,7 +3121,7 @@ PlayerInput autopilot( const World &w, int i )
         if ( !b.m_player && dist2( b.m_pos, p.m_pos ) < 320.0f * 320.0f ) near.push_back( &b );
     std::vector<const Enemy *> nearE;
     for ( const Enemy &e : w.m_enemies )
-        if ( !e.m_dead && !e.m_gone && !e.m_ground && dist2( e.m_pos, p.m_pos ) < 420.0f * 420.0f ) nearE.push_back( &e );
+        if ( !e.m_dead && !e.m_gone && !e.m_ground && e.m_fs.m_host < 0 && dist2( e.m_pos, p.m_pos ) < 420.0f * 420.0f ) nearE.push_back( &e );
     // Choose among moves the one with the least danger in the next half second.
     float speed = p.m_ship ? p.m_ship->m_speed : 330.0f;
     float bestScore = 1e18f;
@@ -2608,6 +3136,7 @@ PlayerInput autopilot( const World &w, int i )
         for ( float t = 0.05f; t <= 0.5f; t += 0.075f )
         {
             Vector2 at = add( p.m_pos, mul( d, s * t ) );
+            danger += foeDanger( w, at, t );
             if ( at.x < 18 || at.x > FieldW - 18 || at.y < 40 || at.y > FieldH - 24 ) danger += 50.0f;
             for ( const Bullet *bb : near )
             {
@@ -2629,6 +3158,19 @@ PlayerInput autopilot( const World &w, int i )
                 float across = std::fabs( rel.x * -ld.y + rel.y * ld.x );
                 if ( across < l.m_width + 24 ) danger += 20.0f;
             }
+            for ( const Bond &bd : w.m_bonds )
+            {
+                if ( !bd.m_tether ) continue;
+                // Where the beam's ends will be by then.
+                Vector2 a0 = add( bd.m_a, mul( bd.m_va, t ) ), b0 = add( bd.m_b, mul( bd.m_vb, t ) );
+                Vector2 ab = sub( b0, a0 );
+                float   l2 = std::max( 1.0f, ab.x * ab.x + ab.y * ab.y );
+                float   u = clampf( ( ( at.x - a0.x ) * ab.x + ( at.y - a0.y ) * ab.y ) / l2, 0.0f, 1.0f );
+                Vector2 q = add( a0, mul( ab, u ) );
+                // Beams sweep down with their ends: a margin below them.
+                if ( dist2( q, at ) < 34.0f * 34.0f || ( at.y > q.y && at.y - q.y < 60.0f && std::fabs( at.x - q.x ) < 30.0f ) )
+                    danger += 20.0f;
+            }
             for ( const Enemy *ee : nearE )
             {
                 const Enemy &e = *ee;
@@ -2649,6 +3191,8 @@ PlayerInput autopilot( const World &w, int i )
     in.m_x = bestDir.x;
     in.m_y = bestDir.y;
     in.m_focus = bestFocus;
+    // Something clings to the hull: from side to side until it lets go.
+    if ( foeClings( w, i ) ) in.m_x = (int)( w.m_clock * 60 ) / 10 % 2 ? 1.0f : -1.0f, in.m_focus = false;
     // The special when it gets tight.
     in.m_special = p.m_charges > 0 && p.m_armor < p.m_armorMax * 0.35f && ( (int)( w.m_clock * 60 ) % 30 == 0 );
     in.m_mode = p.m_rear && p.m_rear->m_modes > 1 && (int)( w.m_clock * 60 ) % 900 == 0;
@@ -2688,6 +3232,8 @@ SimResult simulate( const Catalog &cat, const LevelDef &level, int difficulty, c
     r.m_plans = (int)w->m_stats.m_plans.size();
     r.m_timeline = w->m_time;
     r.m_bosses = w->m_stats.m_bossKills;
+    if ( !w->m_stats.m_deathNotes.empty() )
+        r.m_killer = w->m_stats.m_deathNotes.back().m_by + " (" + w->m_stats.m_deathNotes.back().m_how + ")";
     // What still holds the field when the time ran out (a boss that cannot be beaten shows here).
     if ( !r.m_won && !w->failed() )
         for ( const Enemy &e : w->m_enemies )

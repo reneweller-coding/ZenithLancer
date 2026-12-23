@@ -1,0 +1,40 @@
+# What the models are made of (docs/DATA.md, "Looks"): skin <kind>, then "of" lines with models' names (one "*" for
+# anything). What is not named here is built: plates, seams, bare metal. Later lines count more than earlier ones.
+# How things look belongs to no replay: this folder is left out of the data's checksum.
+
+# ------------------------------------------------------------------------------- what the parts' worlds share
+# Grown by their kind, whatever world they stand in.
+skin grown
+  of *_pustules *_tendrils *_hatchery *_sporegun *_spore *_rootknot *_eggs *_spines *_anemone *_pod *_bulb *_fungus
+  of *_stalks *_chrysalis hv_* vd_*
+
+skin crystal
+  of la_shell la_shrine la_membrane la_shard la_spire la_prism la_node la_core la_pebble la_orbs la_emitter la_obelisk
+  of co_shard co_spire co_node co_pebble
+
+# ------------------------------------------------------------------------------- the enemies
+# Crystal things: facets, light in the seams (the Tessellate's lattice).
+skin crystal
+  of e1_mote e1_shard e1_latticewing e1_weaver e1_hivecarrier e1_gardener
+  of e2_mote e2_swallow e2_ray e2_lancefish e2_hydrofoil e2_reef e2_lev_node e2_archive_lens e2_stormreaper
+  of e3_chip e3_shardwing e3_mine
+  of e4_shard e4_prism e4_latticeship e4_diktat_core
+  of e5_mote e5_shard e5_petal e5_seedling e5_prism e5_weaver e5_spire e5_node e5_curator* e5_firstseed
+  of e5_warden_eye e5_ringsmith_hand
+  of e6_glimmer e6_splinter e6_reverb e6_shard e6_weaver* e6_echo*
+
+# Grown things: chitin and flesh, segments, veins (the jungle's life, the borers).
+skin grown
+  of e2_jelly e3_mite e3_borer e3_tunneler e3_carrier e3_queen*
+  of e4_sporeling e4_mothwing e4_lancefly e4_umbrella e4_beetle e4_seedmine e4_broodmother e4_sporepod e4_thorn*
+  of e4_crawler e4_riverray e4_hivemite e4_tumor* e5_moth e6_jelly
+
+skin rock
+  of e2_floe
+
+# The ones with a habit of their own (foes.txt).
+skin crystal
+  of e2_sskip e3_sflick e3_lens e5_sgutter e5_mirrorqueen e6_srain
+
+skin grown
+  of e3_pilferer e4_sseed e4_centipede e4_centiseg e4_burr e4_domebeetle e6_diver

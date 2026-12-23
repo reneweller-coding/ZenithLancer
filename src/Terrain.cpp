@@ -5,6 +5,9 @@
  * @author Rene Weller
  */
 #include "Terrain.h"
+#include "TerrainBuild.h"
+#include "TerrainMade.h"
+#include "TerrainMore.h"
 
 #include <raymath.h>
 #include <rlgl.h>
@@ -18,6 +21,8 @@
 namespace zenith
 {
 
+using namespace ground;
+
 namespace
 {
 
@@ -27,301 +32,6 @@ constexpr float PlateSize = 160.0f;                  ///< station plating: the b
 constexpr float CityBlock = 60.0f;                   ///< city: a block with its street (the shader knows it too)
 constexpr float StreetW = 10.0f;                     ///< city: the street's width (the shader knows it too)
 constexpr float HexR = 38.0f;                        ///< lattice: the cells' size (the shader knows it too)
-
-/** @brief What a vertex is made of (the ground shader's fragMat.x). */
-enum MatE : int
-{
-    M_GROUND = 0, M_BUILDING = 1, M_METAL = 2, M_LAMP = 3, M_ROCK = 4, M_PLANT = 5, M_HALL = 6, M_HOT = 7
-};
-
-uint32_t hash2( int x, int y, uint32_t seed )
-{
-    uint32_t h = (uint32_t)x * 374761393u + (uint32_t)y * 668265263u + seed * 2246822519u;
-    h = ( h ^ ( h >> 13 ) ) * 1274126177u;
-    return h ^ ( h >> 16 );
-}
-
-float hashf( int x, int y, uint32_t seed ) { return ( hash2( x, y, seed ) & 0xffffff ) / 16777215.0f; }
-
-/** @brief Smooth value noise in [-1, 1]. */
-float vnoise( float x, float y, uint32_t seed )
-{
-    int   ix = (int)std::floor( x ), iy = (int)std::floor( y );
-    float fx = x - ix, fy = y - iy;
-    float ux = fx * fx * ( 3 - 2 * fx ), uy = fy * fy * ( 3 - 2 * fy );
-    float a = hashf( ix, iy, seed ), b = hashf( ix + 1, iy, seed ), c = hashf( ix, iy + 1, seed ),
-          d = hashf( ix + 1, iy + 1, seed );
-    return ( lerpf( lerpf( a, b, ux ), lerpf( c, d, ux ), uy ) ) * 2.0f - 1.0f;
-}
-
-float fbm( float x, float y, uint32_t seed, int oct )
-{
-    float s = 0, amp = 0.5f, f = 1;
-    for ( int i = 0; i < oct; ++i )
-    {
-        s += vnoise( x * f, y * f, seed + i * 101 ) * amp;
-        f *= 2.03f;
-        amp *= 0.5f;
-    }
-    return s;
-}
-
-float smooth( float a, float b, float x )
-{
-    float t = clampf( ( x - a ) / ( b - a ), 0.0f, 1.0f );
-    return t * t * ( 3 - 2 * t );
-}
-
-Color numColor( const Line &l, size_t i, Color def ) { return parseColor( l.arg( i ), def ); }
-
-Color withAlpha( Color c, int a ) { return { c.r, c.g, c.b, (unsigned char)std::clamp( a, 0, 255 ) }; }
-
-/** @brief Fills chunk geometry: vertices with their material, indexed triangles, a new part when one is full. */
-class Builder
-{
-public:
-    explicit Builder( Terrain::Geometry &geo ) : m_geo( geo )
-    {
-        if ( m_geo.m_parts.empty() ) m_geo.m_parts.emplace_back();
-    }
-
-    /** @return true when n more vertices fit (a new part is started when this one is full) */
-    bool room( int n )
-    {
-        if ( count() + n <= 65535 ) return true;
-        if ( (int)m_geo.m_parts.size() >= Terrain::MaxParts ) return false;
-        m_geo.m_parts.emplace_back();
-        return true;
-    }
-
-    int count() const { return (int)( m_geo.m_parts.back().m_pos.size() / 3 ); }
-
-    int vert( Vector3 p, Vector3 n, Color c, float u, float v, float mat, float rnd, Vector4 t = { 0, 0, 0, 0 } )
-    {
-        Terrain::Geometry::Part &q = m_geo.m_parts.back();
-        q.m_pos.insert( q.m_pos.end(), { p.x, p.y, p.z } );
-        q.m_nrm.insert( q.m_nrm.end(), { n.x, n.y, n.z } );
-        q.m_col.insert( q.m_col.end(), { c.r, c.g, c.b, c.a } );
-        q.m_uv.insert( q.m_uv.end(), { u, v } );
-        q.m_uv2.insert( q.m_uv2.end(), { mat, rnd } );
-        q.m_tan.insert( q.m_tan.end(), { t.x, t.y, t.z, t.w } );
-        return count() - 1;
-    }
-
-    void tri( int a, int b, int c )
-    {
-        Terrain::Geometry::Part &q = m_geo.m_parts.back();
-        q.m_idx.insert( q.m_idx.end(), { (unsigned short)a, (unsigned short)b, (unsigned short)c } );
-    }
-
-    void quad( int a, int b, int c, int d )
-    {
-        tri( a, b, c );
-        tri( a, c, d );
-    }
-
-    /**
-     * @brief A box standing on its base (no bottom): flat faces, each with its own surface coordinates (walls: along
-     *        the wall and up; the roof: from its middle) and the half size in the tangent (roof edges, windows).
-     */
-    void box( Vector3 c, Vector3 h, Color top, Color side, float mat, float rnd, float taper = 0.0f )
-    {
-        if ( !room( 20 ) ) return;
-        float   tx = h.x * ( 1 - taper ), tz = h.z * ( 1 - taper );
-        Vector4 tan = { tx, tz, h.y * 2, 0 };
-        float   y0 = c.y - h.y, y1 = c.y + h.y;
-        int     a = vert( { c.x - tx, y1, c.z - tz }, { 0, 1, 0 }, top, -tx, tz, mat, rnd, tan );
-        int     b = vert( { c.x + tx, y1, c.z - tz }, { 0, 1, 0 }, top, tx, tz, mat, rnd, tan );
-        int     cc = vert( { c.x + tx, y1, c.z + tz }, { 0, 1, 0 }, top, tx, -tz, mat, rnd, tan );
-        int     d = vert( { c.x - tx, y1, c.z + tz }, { 0, 1, 0 }, top, -tx, -tz, mat, rnd, tan );
-        quad( a, b, cc, d );
-        // The walls, counter-clockwise seen from above: bottom corners p0 p1, top corners q0 q1.
-        const Vector3 p[4] = { { c.x - h.x, y0, c.z + h.z }, { c.x + h.x, y0, c.z + h.z }, { c.x + h.x, y0, c.z - h.z },
-                               { c.x - h.x, y0, c.z - h.z } };
-        const Vector3 q[4] = { { c.x - tx, y1, c.z + tz }, { c.x + tx, y1, c.z + tz }, { c.x + tx, y1, c.z - tz },
-                               { c.x - tx, y1, c.z - tz } };
-        for ( int i = 0; i < 4; ++i )
-        {
-            int     j = ( i + 1 ) & 3;
-            Vector3 n = Vector3Normalize( Vector3CrossProduct( Vector3Subtract( p[j], p[i] ),
-                                                               Vector3Subtract( q[i], p[i] ) ) );
-            Vector3 mid = Vector3Scale( Vector3Add( p[i], p[j] ), 0.5f );
-            if ( Vector3DotProduct( n, Vector3Subtract( mid, { c.x, mid.y, c.z } ) ) < 0 ) n = Vector3Negate( n );
-            float len = Vector3Distance( p[i], p[j] );
-            int   v0 = vert( p[i], n, side, 0, 0, mat, rnd, tan ), v1 = vert( p[j], n, side, len, 0, mat, rnd, tan );
-            int   v2 = vert( q[j], n, side, len, h.y * 2, mat, rnd, tan ), v3 = vert( q[i], n, side, 0, h.y * 2, mat, rnd, tan );
-            quad( v0, v1, v2, v3 );
-        }
-    }
-
-    /** @brief Sets the surface coordinates of the last n vertices (a lamp's blink: rate a second, phase). */
-    void setUvLast( int n, float u, float v )
-    {
-        std::vector<float> &uv = m_geo.m_parts.back().m_uv;
-        for ( size_t i = uv.size() - (size_t)std::min( n, count() ) * 2; i < uv.size(); i += 2 )
-        {
-            uv[i] = u;
-            uv[i + 1] = v;
-        }
-    }
-
-    /** @brief A small light: steady (rate 0), blinking (rate > 0 a second) or pulsing (rate < 0). */
-    void lamp( Vector3 c, float s, Color col, float rate, float phase )
-    {
-        if ( !room( 20 ) ) return;
-        box( c, { s, s * 0.7f, s }, col, col, M_LAMP, 0 );
-        setUvLast( 20, rate, phase );
-    }
-
-    /**
-     * @brief An upright (tapering) cylinder with smooth sides and a flat top of its own material; a lamp top gets
-     *        topRate as its blink (see lamp).
-     */
-    void cylinder( Vector3 base, float r0, float r1, float hgt, int sides, Color side, Color top, float mat, float topMat,
-                   float rnd, float angle = 0.0f, float topRate = 0.0f )
-    {
-        if ( !room( sides * 3 + 3 ) ) return;
-        int   first = count();
-        float slope = ( r0 - r1 ) / std::max( 0.01f, hgt );
-        for ( int i = 0; i <= sides; ++i )
-        {
-            float   a = angle + i / (float)sides * 2 * Pi, cs = std::cos( a ), sn = std::sin( a );
-            Vector3 n = Vector3Normalize( { cs, slope, sn } );
-            // A lamp's surface coordinates are its blink, not a place.
-            bool  lampSide = (int)mat == M_LAMP;
-            float u = lampSide ? topRate : i / (float)sides * 2 * Pi * r0;
-            vert( { base.x + cs * r0, base.y, base.z + sn * r0 }, n, side, u, lampSide ? rnd : 0, mat, rnd );
-            vert( { base.x + cs * r1, base.y + hgt, base.z + sn * r1 }, n, side, u, lampSide ? rnd : hgt, mat, rnd );
-        }
-        for ( int i = 0; i < sides; ++i ) quad( first + i * 2, first + i * 2 + 2, first + i * 2 + 3,
-                                                first + i * 2 + 1 );
-        if ( r1 <= 0.01f ) return;
-        int centre = vert( { base.x, base.y + hgt, base.z }, { 0, 1, 0 }, top, topRate, rnd, topMat, rnd );
-        for ( int i = 0; i <= sides; ++i )
-        {
-            float a = angle + i / (float)sides * 2 * Pi;
-            vert( { base.x + std::cos( a ) * r1, base.y + hgt, base.z + std::sin( a ) * r1 }, { 0, 1, 0 }, top, topRate,
-                  rnd, topMat, rnd );
-        }
-        for ( int i = 0; i < sides; ++i ) tri( centre, centre + 1 + i, centre + 2 + i );
-    }
-
-    /** @brief A lying pipe from a to b (horizontal), smooth all round. */
-    void pipe( Vector3 a, Vector3 b, float r, int sides, Color col, float rnd )
-    {
-        if ( !room( ( sides + 1 ) * 2 ) ) return;
-        Vector3 ax = Vector3Normalize( Vector3Subtract( b, a ) );
-        Vector3 up = { 0, 1, 0 }, side = Vector3Normalize( Vector3CrossProduct( ax, up ) );
-        float   len = Vector3Distance( a, b );
-        int     first = count();
-        for ( int i = 0; i <= sides; ++i )
-        {
-            float   t = i / (float)sides * Pi;   // the upper half is all the camera sees
-            Vector3 n = Vector3Add( Vector3Scale( side, std::cos( t ) ), Vector3Scale( up, std::sin( t ) ) );
-            vert( Vector3Add( a, Vector3Scale( n, r ) ), n, col, 0, t * r, M_METAL, rnd );
-            vert( Vector3Add( b, Vector3Scale( n, r ) ), n, col, len, t * r, M_METAL, rnd );
-        }
-        for ( int i = 0; i < sides; ++i ) quad( first + i * 2, first + i * 2 + 1, first + i * 2 + 3,
-                                                first + i * 2 + 2 );
-    }
-
-    /** @brief A dome (half a squashed sphere). */
-    void dome( Vector3 c, float r, float hgt, Color col, float mat, float rnd )
-    {
-        const int seg = 10, rings = 4;
-        if ( !room( seg * rings + 1 ) ) return;
-        int first = count();
-        for ( int j = 0; j < rings; ++j )
-        {
-            float t = j / (float)rings * Pi * 0.5f, cr = std::cos( t ), sr = std::sin( t );
-            for ( int i = 0; i < seg; ++i )
-            {
-                float   a = i / (float)seg * 2 * Pi;
-                Vector3 n = Vector3Normalize( { std::cos( a ) * cr / r, sr / std::max( 0.1f, hgt ), std::sin( a ) * cr / r } );
-                vert( { c.x + std::cos( a ) * cr * r, c.y + sr * hgt, c.z + std::sin( a ) * cr * r }, n, col, a * r,
-                      sr * hgt, mat, rnd );
-            }
-        }
-        int top = vert( { c.x, c.y + hgt, c.z }, { 0, 1, 0 }, col, 0, hgt, mat, rnd );
-        for ( int j = 0; j + 1 < rings; ++j )
-            for ( int i = 0; i < seg; ++i )
-            {
-                int i1 = ( i + 1 ) % seg;
-                quad( first + j * seg + i, first + j * seg + i1, first + ( j + 1 ) * seg + i1,
-                      first + ( j + 1 ) * seg + i );
-            }
-        for ( int i = 0; i < seg; ++i ) tri( first + ( rings - 1 ) * seg + i,
-                                             first + ( rings - 1 ) * seg + ( i + 1 ) % seg, top );
-    }
-
-    /** @brief A rock: a lumpy sphere (subdivided icosahedron) that tumbles about its middle (in the tangent). */
-    void rock( Vector3 c, float r, Color col, float spin, uint32_t seed, Rng &rng )
-    {
-        struct Ico
-        {
-            std::vector<Vector3> m_v;
-            std::vector<int>     m_t;
-        };
-        static const Ico ico = []() {
-            Ico   s;
-            float t = ( 1.0f + std::sqrt( 5.0f ) ) * 0.5f;
-            s.m_v = { { -1, t, 0 }, { 1, t, 0 }, { -1, -t, 0 }, { 1, -t, 0 }, { 0, -1, t }, { 0, 1, t },
-                      { 0, -1, -t }, { 0, 1, -t }, { t, 0, -1 }, { t, 0, 1 }, { -t, 0, -1 }, { -t, 0, 1 } };
-            for ( Vector3 &v : s.m_v ) v = Vector3Normalize( v );
-            std::vector<int> f = { 0, 11, 5, 0, 5, 1, 0, 1, 7, 0, 7, 10, 0, 10, 11, 1, 5, 9, 5, 11, 4, 11, 10, 2, 10, 7, 6,
-                                   7, 1, 8, 3, 9, 4, 3, 4, 2, 3, 2, 6, 3, 6, 8, 3, 8, 9, 4, 9, 5, 2, 4, 11, 6, 2, 10,
-                                   8, 6, 7, 9, 8, 1 };
-            // One subdivision: every edge's middle once.
-            std::map<std::pair<int, int>, int> mids;
-            auto mid = [&]( int a, int b ) {
-                auto key = std::make_pair( std::min( a, b ), std::max( a, b ) );
-                auto it = mids.find( key );
-                if ( it != mids.end() ) return it->second;
-                s.m_v.push_back( Vector3Normalize( Vector3Add( s.m_v[(size_t)a], s.m_v[(size_t)b] ) ) );
-                return mids[key] = (int)s.m_v.size() - 1;
-            };
-            for ( size_t i = 0; i < f.size(); i += 3 )
-            {
-                int a = f[i], b = f[i + 1], cc = f[i + 2], ab = mid( a, b ), bc = mid( b, cc ), ca = mid( cc, a );
-                s.m_t.insert( s.m_t.end(), { a, ab, ca, b, bc, ab, cc, ca, bc, ab, bc, ca } );
-            }
-            return s;
-        }();
-        int nv = (int)ico.m_v.size();
-        if ( !room( nv ) ) return;
-        Vector3 stretch = { rng.range( 0.8f, 1.3f ), rng.range( 0.6f, 0.9f ), rng.range( 0.8f, 1.3f ) };
-        float   o = rng.range( 0, 100 );
-        std::vector<Vector3> p( (size_t)nv ), n( (size_t)nv, { 0, 0, 0 } );
-        for ( int i = 0; i < nv; ++i )
-        {
-            const Vector3 &v = ico.m_v[(size_t)i];
-            float          k = 0.78f + 0.42f * fbm( v.x * 1.6f + o, v.y * 1.6f + v.z * 1.1f, seed, 3 ) +
-                      0.12f * fbm( v.z * 4.0f + o, v.x * 4.0f - v.y * 2.0f, seed + 7, 2 );
-            p[(size_t)i] = { v.x * k * stretch.x * r, v.y * k * stretch.y * r, v.z * k * stretch.z * r };
-        }
-        for ( size_t t = 0; t < ico.m_t.size(); t += 3 )
-        {
-            int     a = ico.m_t[t], b = ico.m_t[t + 1], cc = ico.m_t[t + 2];
-            Vector3 fn = Vector3CrossProduct( Vector3Subtract( p[(size_t)b], p[(size_t)a] ),
-                                              Vector3Subtract( p[(size_t)cc], p[(size_t)a] ) );
-            for ( int q : { a, b, cc } ) n[(size_t)q] = Vector3Add( n[(size_t)q], fn );
-        }
-        int     first = count();
-        Vector4 tan = { c.x, c.y, c.z, spin };
-        for ( int i = 0; i < nv; ++i )
-        {
-            Vector3 nn = Vector3Normalize( n[(size_t)i] );
-            if ( Vector3DotProduct( nn, p[(size_t)i] ) < 0 ) nn = Vector3Negate( nn );
-            Color k = scaleColor( col, rng.range( 0.75f, 1.15f ) );
-            vert( Vector3Add( c, p[(size_t)i] ), nn, withAlpha( k, 0 ), 0, 0, M_ROCK, rng.unit(), tan );
-        }
-        for ( size_t t = 0; t < ico.m_t.size(); t += 3 ) tri( first + ico.m_t[t], first + ico.m_t[t + 1],
-                                                              first + ico.m_t[t + 2] );
-    }
-
-private:
-    Terrain::Geometry &m_geo;
-};
 
 // ---------------------------------------------------------------------------------------------------------------
 // Shaders. The ground shader is one text with a surface per style; the style and the fluid are #defines.
@@ -416,6 +126,11 @@ in vec4 fragTan;
 in vec2 fragGround;
 uniform sampler2D texture1;   // the shadows of what flies
 uniform sampler2D texture2;   // the clouds (alpha)
+uniform sampler2D texture3;   // the marks: r shadows of what stands, g scorched, b still glowing, a roads and yards
+uniform vec4 marksRect;
+uniform float marksOn;
+uniform vec3 paveCol;
+uniform float night;   // 0 in daylight .. 1 without a sun: the roads' lamps burn
 uniform vec3 sunDir;
 uniform vec3 sunColor;
 uniform vec3 ambUp;
@@ -460,6 +175,7 @@ struct Surf
     float spec;
     float gloss;
     float ao;
+    float sun;   // how much of the sun reaches it (the surface's own small shadows)
 };
 
 // The nearest of jittered points on a unit grid: the distance to it, to the cell's border, its cell, the way to it.
@@ -1063,6 +779,52 @@ void hall( inout Surf s )
     }
 }
 
+// Roads and yards, from the marks' alpha: about 0.45 a road, 0.6 the dashes on it, 1 a yard.
+void pave( inout Surf s, vec2 gp, float a, vec2 mu, bool wet )
+{
+    float k = smoothstep( 0.18, 0.4, a );
+    vec2 t = 2.6 / marksRect.zw;
+    float sideX = min( texture( texture3, mu + vec2( t.x, 0.0 ) ).a, texture( texture3, mu - vec2( t.x, 0.0 ) ).a );
+    float sideY = min( texture( texture3, mu + vec2( 0.0, t.y ) ).a, texture( texture3, mu - vec2( 0.0, t.y ) ).a );
+    float inner = min( sideX, sideY );
+    float kerb = k * ( 1.0 - smoothstep( 0.18, 0.4, inner ) );
+    float yard = smoothstep( 0.74, 0.92, a );
+#if STYLE == S_HIVE
+    // Grown: a trodden, wet skin with veins of the colony's glow.
+    vec3 c = band0 * ( 0.5 + 0.3 * fbm3( gp / 14.0 ) );
+    float vein = fline( fbm3( gp / 24.0 + 3.0 ) - 0.5, 0.9 );
+    s.emit += glowCol * vein * 0.22 * k;
+    s.spec = mix( s.spec, 0.4, k );
+    kerb = 0.0;
+#else
+    vec3 c = paveCol * ( 0.8 + 0.24 * fbm3( gp / 19.0 ) + 0.08 * vn( gp / 1.7 ) );
+    vec2 j = abs( fract( gp / 26.0 ) - 0.5 );
+    c *= 1.0 - 0.4 * max( smoothstep( 0.465, 0.485, j.x ), smoothstep( 0.465, 0.485, j.y ) ) * yard;
+    // Tyre marks and oil on a yard, two worn tracks along a road.
+    c *= 1.0 - 0.3 * yard * smoothstep( 0.55, 0.8, vn( gp / 11.0 + 4.0 ) );
+    float dash = smoothstep( 0.5, 0.56, a ) * ( 1.0 - smoothstep( 0.64, 0.7, a ) );
+    c = mix( c, paveCol * 1.9 + 0.05, dash * 0.65 );
+    s.spec = mix( s.spec, 0.08, k );
+#endif
+    c = mix( c, paveCol * 1.7 + 0.02, kerb * 0.55 );
+    // The ground creeps back over it here and there; at sea it is a jetty of planks and stays whole.
+    if ( wet ) c *= 0.75 + 0.25 * step( 0.16, fract( gp.x / 5.0 ) );
+    else k *= 1.0 - 0.6 * smoothstep( 0.58, 0.78, fbm3( gp / 31.0 + 9.0 ) );
+    s.alb = mix( s.alb, c, k );
+    s.n = normalize( mix( s.n, vec3( 0.0, 1.0, 0.0 ), k * 0.8 ) );
+    s.emit *= 1.0 - k * ( STYLE == S_HIVE ? 0.3 : 1.0 );
+    s.gloss = mix( s.gloss, 18.0, k );
+    s.ao = mix( s.ao, 1.0, k * 0.6 );
+    if ( night > 0.0 )
+    {
+        // Lamps along the kerbs, each with its pool of light on the way.
+        float run = sideX < sideY ? gp.y : gp.x, one = floor( run / 44.0 ), d = ( fract( run / 44.0 ) - 0.5 ) * 44.0;
+        vec3 warm = mix( vec3( 1.0, 0.66, 0.32 ), glowCol, 0.45 );
+        float burns = step( 0.12, h12( vec2( one, 7.0 ) ) );
+        s.emit += warm * burns * night * k * ( kerb * ( 1.0 - smoothstep( 0.8, 2.0, abs( d ) ) ) * 1.1 + exp( -d * d / 90.0 ) * 0.075 * ( 1.0 - yard ) );
+    }
+}
+
 void lamp( inout Surf s )
 {
     // A light; fragUv: blinks a second (0 steady), its phase.
@@ -1089,33 +851,67 @@ void main()
     s.spec = 0.04;
     s.gloss = 16.0;
     s.ao = 1.0;
+    s.sun = 1.0;
     g_upp = max( fwidth( fragGround.x ), 1e-4 );
     int mat = int( fragMat.x + 0.5 );
     float h = fragPos.y + GROUND_DEPTH;
+    float bd = 1e5;
+    if ( mat == 0 && !borderCut( fragGround, bd ) ) discard;
     if ( mat == 0 )
     {
         float depth = waterH - fragUv.x;
-#if FLUID != F_NONE
-        if ( depth < 14.0 || FLUID != F_LAVA ) land( s, fragGround, h, fragUv.x, fragColor );
+#if FLUID != F_NONE && !defined( OWN_WATER )
+        if ( depth < 14.0 || FLUID != F_LAVA ) ground( s, h, fragUv.x, fragColor );
         if ( depth > 0.0 ) fluid( s, fragGround, depth, h, fragColor );
 #else
-        land( s, fragGround, h, fragUv.x, fragColor );
+        ground( s, h, fragUv.x, fragColor );
 #endif
+        borderPaint( s, fragGround, bd );
     }
     else if ( mat == 1 ) building( s );
     else if ( mat == 3 ) lamp( s );
     else if ( mat == 6 ) hall( s );
     else if ( mat == 7 ) hot( s );
+    else if ( mat == 8 ) thing( s );
+    else if ( mat == 9 )
+    {
+        // A shadow lying on the ground: what is there only gets darker.
+        finalColor = vec4( 0.0, 0.0, 0.0, 0.52 );
+        return;
+    }
     else
     {
         s.spec = mat == 2 ? 0.35 : 0.06;
         s.gloss = mat == 2 ? 40.0 : 14.0;
         s.emit = fragColor.rgb * fragColor.a * 2.0;
     }
+    // The marks: roads and yards, scorched places (a shallow crater, glowing while it is fresh), shadows of what stands.
+    vec4 mk = vec4( 0.0 );
+    vec2 mu = ( fragPos.xz - marksRect.xy ) / marksRect.zw;
+    if ( marksOn > 0.5 && mu.x > 0.0 && mu.y > 0.0 && mu.x < 1.0 && mu.y < 1.0 )
+    {
+        mk = texture( texture3, mu );
+        bool wet = mat == 0 && waterH - fragUv.x > 0.0;
+        if ( mat == 0 && mk.a > 0.02 ) pave( s, fragGround, mk.a, mu, wet );
+        if ( mk.g > 0.01 && !wet )
+        {
+            vec2 t = 3.0 / marksRect.zw;
+            vec2 dg = vec2( texture( texture3, mu + vec2( t.x, 0.0 ) ).g - texture( texture3, mu - vec2( t.x, 0.0 ) ).g,
+                            texture( texture3, mu + vec2( 0.0, t.y ) ).g - texture( texture3, mu - vec2( 0.0, t.y ) ).g );
+            float sc = clamp( mk.g * ( 0.7 + 0.6 * vn( fragGround / 4.0 ) ), 0.0, 1.0 );
+            s.n = normalize( s.n + vec3( dg.x, 0.0, -dg.y ) * 1.6 );
+            s.alb *= 1.0 - 0.62 * sc;
+            s.emit *= 1.0 - 0.8 * sc;
+            s.spec *= 1.0 - sc;
+            float crack = 1.0 - smoothstep( 0.0, 0.2, abs( fbm3( fragGround / 9.0 ) - 0.5 ) );
+            s.emit += vec3( 1.0, 0.3, 0.06 ) * mk.b * ( 0.1 + 0.9 * crack ) * ( 0.85 + 0.15 * sin( time * 9.0 + fragGround.x ) );
+        }
+        s.ao *= 1.0 - 0.35 * mk.r;
+    }
     // Light: the sun (dimmed under what flies and under the clouds), the sky, the short lights of the battle.
     vec3 l = -sunDir;
     float ndl = max( dot( s.n, l ), 0.0 );
-    float sun = 1.0;
+    float sun = ( 1.0 - 0.75 * mk.r ) * s.sun;
     if ( shadowOn > 0.5 )
     {
         vec2 sq = fragPos.xz + sunDir.xz * ( ( shadowY - fragPos.y ) / sunDir.y );
@@ -1158,7 +954,7 @@ void main()
     }
     float depthF = max( 0.0, -fragPos.y - 40.0 );
     col = mix( col, fogColor.rgb, 1.0 - exp( -depthF * fogColor.a ) );
-    finalColor = vec4( col, 1.0 );
+    finalColor = vec4( col, g_alpha );
 }
 )";
 
@@ -1193,6 +989,10 @@ uniform float starAmt;
 uniform vec4 planet;
 uniform vec3 planetCol;
 uniform vec3 sunDir;
+uniform vec3 glowA;     // the theme's glow colours and its form, for what lies out there (TerrainSky.cpp)
+uniform vec3 glowB;
+uniform vec4 form;
+uniform float skyShare;   // less than 1 while another sky takes over
 out vec4 finalColor;
 
 // This pixel on a layer d below the field, in its own coordinates (field units on the screen, g up the screen).
@@ -1219,7 +1019,7 @@ vec3 starLayer( vec2 p, float cell, float dens, float size, float seed )
     col = mix( col, vec3( 1.0 ), 0.4 );
     return col * k * ( 0.22 + 1.5 * b ) * tw;
 }
-
+//SCENE
 void main()
 {
     vec3 col = skyCol;
@@ -1241,6 +1041,9 @@ void main()
     st += starLayer( layer( 4200.0 ), 17.0, 0.6, 0.55, 2.0 ) * 0.8;
     st += starLayer( layer( 1800.0 ), 31.0, 0.55, 0.7, 3.0 );
     st += starLayer( layer( 600.0 ), 58.0, 0.45, 0.9, 4.0 ) * 1.1;
+#ifdef HAS_SCENE
+    scene( col, st );
+#endif
     col += st * starAmt * dim;
     // A planet very far below, lit from the side.
     if ( planet.x > 0.0 )
@@ -1274,7 +1077,7 @@ void main()
             col = mix( col, planetCol * 0.5 * ( 0.35 + 0.65 * smoothstep( -0.5, 0.5, side ) ), ring * 0.5 );
         }
     }
-    finalColor = vec4( col, 1.0 );
+    finalColor = vec4( col, skyShare );
 }
 )";
 
@@ -1307,14 +1110,14 @@ enum GroundLocE : int
     G_TIME, G_SCROLLG, G_SUNDIR, G_SUNCOL, G_AMBUP, G_AMBDOWN, G_CAMPOS, G_LIGHTCOUNT, G_LIGHTPOS, G_LIGHTCOL, G_FOG,
     G_GROUNDLIGHT, G_RELIEF, G_WATERH, G_BAND0, G_BAND1, G_BAND2, G_BAND3, G_WATERCOL, G_WATERGLOW, G_GLOWCOL,
     G_GLOWCOL2, G_GLOWAMOUNT, G_TREECOL, G_SHADOWRECT, G_SHADOWY, G_SHADOWON, G_CLOUDPARAM, G_CLOUDY, G_WINDOWS,
-    G_WAVES, G_DETAIL, G_PAINT, G_MISTCOL, G_MIST, G_COUNT
+    G_WAVES, G_DETAIL, G_PAINT, G_MISTCOL, G_MIST, G_MARKSRECT, G_MARKSON, G_PAVE, G_SEED, G_NIGHT, G_COUNT
 };
 const char *GroundLocNames[G_COUNT] = { "time", "scrollG", "sunDir", "sunColor", "ambUp", "ambDown", "camPos",
                                         "lightCount", "lightPos", "lightCol", "fogColor", "groundLight", "relief",
                                         "waterH", "band0", "band1", "band2", "band3", "waterCol", "waterGlow",
                                         "glowCol", "glowCol2", "glowAmount", "treeCol", "shadowRect", "shadowY",
                                         "shadowOn", "cloudParam", "cloudY", "windows", "waves", "detail", "paint",
-                                        "mistCol", "mist" };
+                                        "mistCol", "mist", "marksRect", "marksOn", "paveCol", "seedI", "night" };
 
 enum SkyLocE : int
 {
@@ -1368,9 +1171,53 @@ Mesh toMesh( Terrain::Geometry::Part &p )
 
 // ---------------------------------------------------------------------------------------------------------------
 
-void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed, float halfW )
+bool Terrain::readFore( const Line &l, Fore &f )
 {
-    unload();
+    // The kinds with their colour and height when the line names none.
+    struct Kind
+    {
+        const char *m_name;
+        ForeE       m_kind;
+        Color       m_color;
+        float       m_height;
+    };
+    static const Kind kinds[] = {
+        { "cloud", ForeE::CLOUD, { 255, 255, 255, 255 }, 520.0f }, { "smoke", ForeE::SMOKE, { 58, 54, 50, 255 }, 420.0f },
+        { "mist", ForeE::MIST, { 200, 216, 208, 255 }, 300.0f },   { "girder", ForeE::GIRDER, { 74, 78, 88, 255 }, 760.0f },
+        { "rock", ForeE::ROCK, { 90, 82, 74, 255 }, 900.0f },      { "dust", ForeE::DUST, { 200, 176, 144, 255 }, 600.0f },
+        { "rain", ForeE::RAIN, { 160, 180, 208, 255 }, 600.0f },   { "snow", ForeE::SNOW, { 232, 240, 255, 255 }, 600.0f } };
+    for ( const Kind &kd : kinds )
+        if ( l.arg( 0 ) == kd.m_name )
+        {
+            f.m_kind = kd.m_kind;
+            f.m_amount = clampf( l.argNum( 1, 0.5f ), 0.0f, 1.0f );
+            f.m_color = numColor( l, 2, kd.m_color );
+            f.m_height = clampf( l.argNum( 3, kd.m_height ), 100.0f, 1300.0f );
+            return true;
+        }
+    return false;
+}
+
+namespace
+{
+
+/** @brief The surfaces of this file and of TerrainMade.cpp by their names in the data, in StyleE's order (the further ones: TerrainMore.h). */
+const char *StyleNames[] = { "rock", "sand", "island", "ice", "jungle", "plating", "lattice", "corona", "city", "foundry", "hive", "hull",
+                             "decks", "court", "stacks", "vaults", "mirrors", "wrecks", "core", "weave", "slips", "scrap", "crucible" };
+
+}   // namespace
+
+bool Terrain::knowsStyle( const std::string &name )
+{
+    for ( const char *n : StyleNames )
+        if ( name == n ) return true;
+    return surfaceKind( name ) != nullptr;
+}
+
+bool Terrain::knowsScene( const std::string &name ) { return skyScene( name ) != nullptr; }
+
+void Terrain::shape( const Catalog &cat, const std::string &theme, uint32_t seed, float halfW )
+{
     m_name = theme;
     m_seed = seed;
     m_viewHalfW = halfW;
@@ -1405,6 +1252,7 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
     m_detail = 1.0f;
     m_propColor = { 120, 120, 130, 255 };
     m_treeColor = { 40, 90, 50, 255 };
+    m_paveColor = { 0, 0, 0, 0 };
     m_cloudColor = { 255, 255, 255, 255 };
     m_clouds = 0.0f;
     m_mistColor = { 200, 220, 200, 255 };
@@ -1418,6 +1266,12 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
     m_fore.clear();
     m_foreTime = -1.0f;
     m_foreSpeed = 0.0f;
+    m_site = GroundSite();
+    m_kind = nullptr;
+    m_scene = nullptr;
+    m_turn = 0.0f;
+    m_size = 1.0f;
+    for ( float &f : m_form ) f = 0.5f;
     std::string style, fluid;
     const Block *b = cat.theme( theme );
     if ( !b ) b = cat.theme( "space" );
@@ -1479,6 +1333,7 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
         else if ( k == "plates" ) m_plates = l.argNum( 0, 1 );
         else if ( k == "rocks" ) m_rocks = l.argNum( 0, 0.3f );
         else if ( k == "props" ) m_propColor = numColor( l, 0, m_propColor );
+        else if ( k == "settle" ) m_paveColor = numColor( l, 1, m_paveColor );
         else if ( k == "clouds" )
         {
             m_cloudColor = numColor( l, 0, m_cloudColor );
@@ -1490,6 +1345,7 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
             m_nebulaB = numColor( l, 1, m_nebulaB );
             m_nebula = l.argNum( 2, 1.0f );
         }
+        else if ( layoutLine( l ) ) continue;
         else if ( k == "style" ) style = l.arg( 0 );
         else if ( k == "fluid" ) fluid = l.arg( 0 );
         else if ( k == "rivers" )
@@ -1535,45 +1391,20 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
         }
         else if ( k == "fore" )
         {
-            // The kinds with their colour and height when the line names none.
-            struct Kind
-            {
-                const char *m_name;
-                ForeE       m_kind;
-                Color       m_color;
-                float       m_height;
-            };
-            static const Kind kinds[] = {
-                { "cloud", ForeE::CLOUD, { 255, 255, 255, 255 }, 520.0f }, { "smoke", ForeE::SMOKE, { 58, 54, 50, 255 }, 420.0f },
-                { "mist", ForeE::MIST, { 200, 216, 208, 255 }, 300.0f },   { "girder", ForeE::GIRDER, { 74, 78, 88, 255 }, 760.0f },
-                { "rock", ForeE::ROCK, { 90, 82, 74, 255 }, 900.0f },      { "dust", ForeE::DUST, { 200, 176, 144, 255 }, 600.0f },
-                { "rain", ForeE::RAIN, { 160, 180, 208, 255 }, 600.0f },   { "snow", ForeE::SNOW, { 232, 240, 255, 255 }, 600.0f } };
-            for ( const Kind &kd : kinds )
-                if ( l.arg( 0 ) == kd.m_name )
-                {
-                    Fore f;
-                    f.m_kind = kd.m_kind;
-                    f.m_amount = clampf( l.argNum( 1, 0.5f ), 0.0f, 1.0f );
-                    f.m_color = numColor( l, 2, kd.m_color );
-                    f.m_height = clampf( l.argNum( 3, kd.m_height ), 100.0f, 1300.0f );
-                    m_fore.push_back( f );
-                }
+            Fore f;
+            if ( readFore( l, f ) ) m_fore.push_back( f );
         }
     }
     std::stable_sort( m_fore.begin(), m_fore.end(), []( const Fore &a, const Fore &b ) { return a.m_height < b.m_height; } );
     // The surface: named, or guessed from what the theme has (themes of other files keep working).
-    static const std::pair<const char *, StyleE> styles[] = {
-        { "rock", StyleE::ROCK },       { "sand", StyleE::SAND },       { "island", StyleE::ISLAND },
-        { "ice", StyleE::ICE },         { "jungle", StyleE::JUNGLE },   { "plating", StyleE::PLATING },
-        { "lattice", StyleE::LATTICE }, { "corona", StyleE::CORONA },   { "city", StyleE::CITY },
-        { "foundry", StyleE::FOUNDRY }, { "hive", StyleE::HIVE } };
     m_style = m_plates > 0 ? ( m_city > 0.2f ? StyleE::FOUNDRY : StyleE::PLATING )
               : m_trees >= 0.5f ? StyleE::JUNGLE
               : m_city >= 0.5f  ? StyleE::CITY
               : ( m_water > -1e8f && m_water >= 0 && m_waterGlow < 0.5f ) ? StyleE::ISLAND
                                                                        : StyleE::ROCK;
-    for ( const auto &[n, s] : styles )
-        if ( style == n ) m_style = s;
+    for ( int i = 0; i < (int)StyleE::MORE; ++i )
+        if ( style == StyleNames[i] ) m_style = (StyleE)i;
+    if ( ( m_kind = surfaceKind( style ) ) != nullptr ) m_style = StyleE::MORE;
     m_fluid = m_water < -1e8f ? FluidE::NONE : m_waterGlow >= 0.5f ? FluidE::LAVA : FluidE::WATER;
     if ( fluid == "water" ) m_fluid = FluidE::WATER;
     else if ( fluid == "lava" ) m_fluid = FluidE::LAVA;
@@ -1582,79 +1413,234 @@ void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed
     if ( m_style == StyleE::CORONA ) m_fluid = FluidE::NONE;   // the plasma is all surface
     if ( m_fluid == FluidE::NONE ) m_water = -1e9f;
 
-    // The noise picture the shaders build everything from: four tileable value noises, one in each channel.
-    {
-        const int W = 256, P = 16;   // 16 lattice steps of 16 texels
-        Image     img = GenImageColor( W, W, BLANK );
-        Color    *px = (Color *)img.data;
-        for ( int y = 0; y < W; ++y )
-            for ( int x = 0; x < W; ++x )
-            {
-                float         fx = x / 16.0f, fy = y / 16.0f;
-                int           ix = (int)fx, iy = (int)fy;
-                float         ux = fx - ix, uy = fy - iy;
-                ux = ux * ux * ux * ( ux * ( ux * 6 - 15 ) + 10 );
-                uy = uy * uy * uy * ( uy * ( uy * 6 - 15 ) + 10 );
-                unsigned char ch[4];
-                for ( int c = 0; c < 4; ++c )
-                {
-                    uint32_t s = 911u + (uint32_t)c * 7717u;
-                    float    a = hashf( ix % P, iy % P, s ), bb = hashf( ( ix + 1 ) % P, iy % P, s ),
-                          cc = hashf( ix % P, ( iy + 1 ) % P, s ), d = hashf( ( ix + 1 ) % P, ( iy + 1 ) % P, s );
-                    ch[c] = (unsigned char)( lerpf( lerpf( a, bb, ux ), lerpf( cc, d, ux ), uy ) * 255.0f );
-                }
-                px[y * W + x] = { ch[0], ch[1], ch[2], ch[3] };
-            }
-        m_noiseTex = LoadTextureFromImage( img );
-        GenTextureMipmaps( &m_noiseTex );
-        SetTextureFilter( m_noiseTex, TEXTURE_FILTER_TRILINEAR );
-        SetTextureWrap( m_noiseTex, TEXTURE_WRAP_REPEAT );
-        UnloadImage( img );
-        m_hasNoise = true;
-    }
-    if ( m_clouds > 0 )
-    {
-        // A soft noise picture for the clouds.
-        const int W = 256;
-        Image     img = GenImageColor( W, W, BLANK );
-        Color    *px = (Color *)img.data;
-        // Tileable value noise: every octave's lattice wraps at the picture's edge.
-        auto tile = [&]( float x, float y, int period, uint32_t s ) {
-            int   ix = (int)std::floor( x ), iy = (int)std::floor( y );
-            float fx = x - ix, fy = y - iy;
-            fx = fx * fx * ( 3 - 2 * fx );
-            fy = fy * fy * ( 3 - 2 * fy );
-            auto  at = [&]( int a, int b ) { return hashf( ( a % period + period ) % period, ( b % period + period ) % period, s ); };
-            return lerpf( lerpf( at( ix, iy ), at( ix + 1, iy ), fx ), lerpf( at( ix, iy + 1 ), at( ix + 1, iy + 1 ), fx ),
-                          fy ) * 2 - 1;
-        };
-        for ( int y = 0; y < W; ++y )
-            for ( int x = 0; x < W; ++x )
-            {
-                float n = 0, amp = 0.55f;
-                for ( int o = 0; o < 5; ++o )
-                {
-                    int period = 4 << o;
-                    n += tile( x * period / (float)W, y * period / (float)W, period, seed + 9 + (uint32_t)o * 31u ) * amp;
-                    amp *= 0.5f;
-                }
-                float a = clampf( ( n + 0.02f ) * 2.0f, 0.0f, 1.0f );
-                a = a * a * ( 3 - 2 * a );
-                px[y * W + x] = { 255, 255, 255, (unsigned char)( a * 255 ) };
-            }
-        m_cloudTex = LoadTextureFromImage( img );
-        GenTextureMipmaps( &m_cloudTex );
-        SetTextureFilter( m_cloudTex, TEXTURE_FILTER_TRILINEAR );
-        SetTextureWrap( m_cloudTex, TEXTURE_WRAP_REPEAT );
-        UnloadImage( img );
-        m_hasCloudTex = true;
-    }
-    if ( !m_fore.empty() ) makeForeTextures();
+}
+
+float Terrain::depthAt( Vector2 field, double scroll ) const
+{
+    float x = FieldW * 0.5f + ( field.x - FieldW * 0.5f ) / GroundFactor;
+    float g = (float)scroll - ( field.y - FieldH * 0.5f ) / GroundFactor;
+    if ( m_other && sideOf( x, g ) < 0.0f ) return m_other->depthAt( field, scroll );
+    if ( m_look.m_space || m_water < -1e8f ) return -1e6f;
+    return m_water * m_relief - rawHeight( x, g );
+}
+
+bool Terrain::openAt( Vector2 field, float r, double scroll ) const
+{
+    float x = FieldW * 0.5f + ( field.x - FieldW * 0.5f ) / GroundFactor;
+    float g = (float)scroll - ( field.y - FieldH * 0.5f ) / GroundFactor;
+    if ( m_other && sideOf( x, g ) < 0.0f ) return m_other->openAt( field, r, scroll );
+    static const SurfaceKind *arcs = surfaceKind( "arcs" );
+    // How low the open places of the two lie (arcsH, madeHeight), and a little above it; elsewhere there is a floor.
+    float low = m_style == StyleE::DECKS ? -0.25f : m_kind && m_kind == arcs ? -0.8f : 0.0f;
+    if ( low == 0.0f || m_look.m_space ) return false;
+    // Its middle and four places of its rim: a foot may stand out over the edge, not half the house.
+    float q = 0.55f * r / GroundFactor;
+    for ( Vector2 d : { Vector2{ 0, 0 }, Vector2{ q, 0 }, Vector2{ -q, 0 }, Vector2{ 0, q }, Vector2{ 0, -q } } )
+        if ( rawHeight( x + d.x, g + d.y ) < low * m_relief ) return true;
+    return false;
+}
+
+void Terrain::setup( const Catalog &cat, const std::string &theme, uint32_t seed, float halfW )
+{
+    unload();
+    shape( cat, theme, seed, halfW );
+    m_mood.read( nullptr );
+    m_moodless = true;
+    makePictures();
     makeShaders();
+    m_moodShare = 0.0f;
+    m_own = m_now = air();
+    m_shipLook = m_look;
+    m_dusk = 1.0f;
     setStaticUniforms();
 }
 
-void Terrain::makeForeTextures()
+Air Terrain::air() const
+{
+    Air a;
+    a.m_look = m_look;
+    a.m_clouds = m_clouds;
+    a.m_lightning = m_lightning;
+    a.m_windows = m_windows;
+    a.m_waves = m_waves;
+    a.m_mist = m_mist;
+    a.m_stars = m_stars;
+    a.m_nebula = m_nebula;
+    a.m_cloudColor = m_cloudColor;
+    a.m_mistColor = m_mistColor;
+    a.m_nebulaA = m_nebulaA;
+    a.m_nebulaB = m_nebulaB;
+    a.m_planetColor = m_planetColor;
+    return a;
+}
+
+void Terrain::setAir( const Air &a )
+{
+    m_now = a;
+    m_look = a.m_look;
+    m_clouds = a.m_clouds;
+    m_lightning = a.m_lightning;
+    m_windows = a.m_windows;
+    m_waves = a.m_waves;
+    m_mist = a.m_mist;
+    m_stars = a.m_stars;
+    m_nebula = a.m_nebula;
+    m_cloudColor = a.m_cloudColor;
+    m_mistColor = a.m_mistColor;
+    m_nebulaA = a.m_nebulaA;
+    m_nebulaB = a.m_nebulaB;
+    m_planetColor = a.m_planetColor;
+    // What flies keeps nearly all of the theme's light, in the mood's colours: the ground darkens under it, and ships
+    // and bullets stand out more, never less.
+    auto lum = []( Color c ) { return ( c.r * 0.3f + c.g * 0.59f + c.b * 0.11f ) / 255.0f; };
+    const Look &o = m_own.m_look;
+    Look       &s = m_shipLook = m_look;
+    float       sun0 = lum( o.m_sunColor ) * o.m_sunPower, sun1 = std::max( 0.01f, lum( s.m_sunColor ) * s.m_sunPower );
+    s.m_sunPower *= std::max( 1.0f, 0.9f * sun0 / sun1 );
+    auto keep = [&]( Color c, Color own ) { return scaleColor( c, std::max( 1.0f, 0.92f * lum( own ) / std::max( 0.01f, lum( c ) ) ) ); };
+    s.m_ambUp = keep( s.m_ambUp, o.m_ambUp );
+    s.m_ambDown = keep( s.m_ambDown, o.m_ambDown );
+    m_dusk = clampf( ( sun1 + lum( m_look.m_ambUp ) ) / std::max( 0.01f, lum( s.m_sunColor ) * s.m_sunPower + lum( s.m_ambUp ) ), 0.3f, 1.0f );
+}
+
+void Terrain::setMood( const Catalog &cat, const std::string &name, float from )
+{
+    if ( !m_hasShaders ) return;
+    m_moodless = false;
+    m_moodFrom = from;
+    if ( m_moodShare > 0.0f ) setAir( m_own );
+    m_moodShare = 0.0f;
+    m_fore.erase( std::remove_if( m_fore.begin(), m_fore.end(), []( const Fore &f ) { return f.m_mood; } ), m_fore.end() );
+    m_mood.read( name.empty() ? nullptr : cat.mood( name ) );
+    for ( const Line &l : m_mood.m_fore )
+    {
+        Fore f;
+        f.m_mood = true;
+        if ( readFore( l, f ) ) m_fore.push_back( f );
+    }
+    std::stable_sort( m_fore.begin(), m_fore.end(), []( const Fore &a, const Fore &b ) { return a.m_height < b.m_height; } );
+    makePictures();
+    makeCloudShader();
+    setAir( m_own );
+    setStaticUniforms();
+}
+
+void Terrain::setProgress( float p )
+{
+    if ( !m_mood.on() ) return;
+    float k = m_mood.share( clampf( p, 0.0f, 1.0f ) );
+    // In steps too small to see.
+    if ( std::fabs( k - m_moodShare ) < 0.002f && !( k == 0.0f && m_moodShare > 0.0f ) ) return;
+    m_moodShare = k;
+    setAir( m_mood.mix( m_own, k ) );
+    setStaticUniforms();
+}
+
+namespace
+{
+
+/** @brief The noise picture the shaders build everything from: four tileable value noises, one in each channel. */
+void makeNoisePicture( Texture2D &tex )
+{
+    const int W = 256, P = 16;   // 16 lattice steps of 16 texels
+    Image     img = GenImageColor( W, W, BLANK );
+    Color    *px = (Color *)img.data;
+    for ( int y = 0; y < W; ++y )
+        for ( int x = 0; x < W; ++x )
+        {
+            float         fx = x / 16.0f, fy = y / 16.0f;
+            int           ix = (int)fx, iy = (int)fy;
+            float         ux = fx - ix, uy = fy - iy;
+            ux = ux * ux * ux * ( ux * ( ux * 6 - 15 ) + 10 );
+            uy = uy * uy * uy * ( uy * ( uy * 6 - 15 ) + 10 );
+            unsigned char ch[4];
+            for ( int c = 0; c < 4; ++c )
+            {
+                uint32_t s = 911u + (uint32_t)c * 7717u;
+                float    a = hashf( ix % P, iy % P, s ), bb = hashf( ( ix + 1 ) % P, iy % P, s ),
+                      cc = hashf( ix % P, ( iy + 1 ) % P, s ), d = hashf( ( ix + 1 ) % P, ( iy + 1 ) % P, s );
+                ch[c] = (unsigned char)( lerpf( lerpf( a, bb, ux ), lerpf( cc, d, ux ), uy ) * 255.0f );
+            }
+            px[y * W + x] = { ch[0], ch[1], ch[2], ch[3] };
+        }
+    tex = LoadTextureFromImage( img );
+    GenTextureMipmaps( &tex );
+    SetTextureFilter( tex, TEXTURE_FILTER_TRILINEAR );
+    SetTextureWrap( tex, TEXTURE_WRAP_REPEAT );
+    UnloadImage( img );
+}
+
+/**
+ * @brief A soft noise picture for the clouds.
+ * @param[out] tex   the picture
+ * @param[in]  seed  which one
+ */
+void makeCloudPicture( Texture2D &tex, uint32_t seed )
+{
+    // A soft noise picture for the clouds.
+    const int W = 256;
+    Image     img = GenImageColor( W, W, BLANK );
+    Color    *px = (Color *)img.data;
+    // Tileable value noise: every octave's lattice wraps at the picture's edge.
+    auto tile = [&]( float x, float y, int period, uint32_t s ) {
+        int   ix = (int)std::floor( x ), iy = (int)std::floor( y );
+        float fx = x - ix, fy = y - iy;
+        fx = fx * fx * ( 3 - 2 * fx );
+        fy = fy * fy * ( 3 - 2 * fy );
+        auto  at = [&]( int a, int b ) { return hashf( ( a % period + period ) % period, ( b % period + period ) % period, s ); };
+        return lerpf( lerpf( at( ix, iy ), at( ix + 1, iy ), fx ), lerpf( at( ix, iy + 1 ), at( ix + 1, iy + 1 ), fx ),
+                      fy ) * 2 - 1;
+    };
+    for ( int y = 0; y < W; ++y )
+        for ( int x = 0; x < W; ++x )
+        {
+            float n = 0, amp = 0.55f;
+            for ( int o = 0; o < 5; ++o )
+            {
+                int period = 4 << o;
+                n += tile( x * period / (float)W, y * period / (float)W, period, seed + 9 + (uint32_t)o * 31u ) * amp;
+                amp *= 0.5f;
+            }
+            float a = clampf( ( n + 0.02f ) * 2.0f, 0.0f, 1.0f );
+            a = a * a * ( 3 - 2 * a );
+            px[y * W + x] = { 255, 255, 255, (unsigned char)( a * 255 ) };
+        }
+    tex = LoadTextureFromImage( img );
+    GenTextureMipmaps( &tex );
+    SetTextureFilter( tex, TEXTURE_FILTER_TRILINEAR );
+    SetTextureWrap( tex, TEXTURE_WRAP_REPEAT );
+    UnloadImage( img );
+}
+
+}   // namespace
+
+void Terrain::makePictures()
+{
+    // Made once in a run and shared by all grounds: a few of each, a mission has one of them.
+    constexpr int Noise = 0, Clouds = 10, Fores = 20, Variants = 3;
+    int           v = (int)( m_seed % Variants );
+    if ( !sharedPicture( Noise, m_noiseTex ) )
+    {
+        makeNoisePicture( m_noiseTex );
+        sharePicture( Noise, m_noiseTex );
+    }
+    m_hasCloudTex = m_clouds > 0 || m_mood.clouds();
+    if ( m_hasCloudTex && !sharedPicture( Clouds + v, m_cloudTex ) )
+    {
+        makeCloudPicture( m_cloudTex, (uint32_t)v * 1013u + 77u );
+        sharePicture( Clouds + v, m_cloudTex );
+    }
+    m_hasForeTex = !m_fore.empty();
+    if ( m_hasForeTex && !( sharedPicture( Fores + v, m_puffTex ) && sharedPicture( Fores + 10 + v, m_dotTex ) && sharedPicture( Fores + 20 + v, m_rockTex ) ) )
+    {
+        makeForeTextures( (uint32_t)v * 1013u + 77u );
+        sharePicture( Fores + v, m_puffTex );
+        sharePicture( Fores + 10 + v, m_dotTex );
+        sharePicture( Fores + 20 + v, m_rockTex );
+    }
+}
+
+void Terrain::makeForeTextures( uint32_t seed )
 {
     auto load = []( Image &img, Texture2D &tex ) {
         tex = LoadTextureFromImage( img );
@@ -1688,7 +1674,7 @@ void Terrain::makeForeTextures()
                 float u = ( x + 0.5f ) / W * 2 - 1, v = ( y + 0.5f ) / W * 2 - 1;
                 float r = std::sqrt( u * u + v * v );
                 float fall = clampf( 1.0f - r * r, 0.0f, 1.0f );
-                float a = clampf( fall * 1.6f - 0.25f + fbm( x / 22.0f, y / 22.0f, m_seed + 31, 4 ) * 0.9f, 0.0f, 1.0f );
+                float a = clampf( fall * 1.6f - 0.25f + fbm( x / 22.0f, y / 22.0f, seed + 31, 4 ) * 0.9f, 0.0f, 1.0f );
                 a = a * a * ( 3 - 2 * a ) * std::sqrt( fall );
                 px[y * W + x] = { 255, 255, 255, (unsigned char)( a * 255 ) };
             }
@@ -1703,7 +1689,7 @@ void Terrain::makeForeTextures()
             for ( int x = 0; x < D; ++x )
             {
                 float u = ( x + 0.5f ) / D * 2 - 1, v = ( y + 0.5f ) / D * 2 - 1;
-                float a = std::exp( -( u * u + v * v ) * 4.0f ) * clampf( 1.0f - std::sqrt( u * u + v * v ), 0.0f, 1.0f );
+                float a = exact::exp( -( u * u + v * v ) * 4.0f ) * clampf( 1.0f - std::sqrt( u * u + v * v ), 0.0f, 1.0f );
                 px[y * D + x] = { 255, 255, 255, (unsigned char)( clampf( a * 1.4f, 0.0f, 1.0f ) * 255 ) };
             }
         load( img, m_dotTex );
@@ -1713,73 +1699,100 @@ void Terrain::makeForeTextures()
         Image  img = GenImageColor( W, W, BLANK );
         Color *px = (Color *)img.data;
         float  ph[4];
-        for ( int i = 0; i < 4; ++i ) ph[i] = hashf( i, 7, m_seed + 47 ) * 6.2832f;
+        for ( int i = 0; i < 4; ++i ) ph[i] = hashf( i, 7, seed + 47 ) * 6.2832f;
         Vector3 sun = Vector3Normalize( { -0.55f, -0.6f, 0.6f } );
         for ( int y = 0; y < W; ++y )
             for ( int x = 0; x < W; ++x )
             {
                 float u = ( x + 0.5f ) / W * 2 - 1, v = ( y + 0.5f ) / W * 2 - 1;
-                float ang = std::atan2( v, u ), r = std::sqrt( u * u + v * v );
-                float edge = 0.74f + 0.07f * std::sin( 2 * ang + ph[0] ) + 0.05f * std::sin( 3 * ang + ph[1] ) +
-                             0.035f * std::sin( 5 * ang + ph[2] ) + 0.02f * std::sin( 9 * ang + ph[3] );
+                float ang = exact::atan2( v, u ), r = std::sqrt( u * u + v * v );
+                float edge = 0.74f + 0.07f * exact::sin( 2 * ang + ph[0] ) + 0.05f * exact::sin( 3 * ang + ph[1] ) +
+                             0.035f * exact::sin( 5 * ang + ph[2] ) + 0.02f * exact::sin( 9 * ang + ph[3] );
                 float a = clampf( ( edge - r ) / 0.05f, 0.0f, 1.0f );
                 // A bulge for the light: the normal of a dome inside the outline, roughened.
                 float   q = clampf( r / edge, 0.0f, 0.999f );
                 Vector3 n = Vector3Normalize( { u / edge, v / edge, std::sqrt( 1.0f - q * q ) + 0.15f } );
-                n.x += fbm( x / 9.0f, y / 9.0f, m_seed + 53, 3 ) * 0.5f;
-                n.y += fbm( x / 9.0f + 40, y / 9.0f, m_seed + 53, 3 ) * 0.5f;
+                n.x += fbm( x / 9.0f, y / 9.0f, seed + 53, 3 ) * 0.5f;
+                n.y += fbm( x / 9.0f + 40, y / 9.0f, seed + 53, 3 ) * 0.5f;
                 n = Vector3Normalize( n );
                 float lit = 0.22f + 0.78f * std::max( 0.0f, Vector3DotProduct( n, sun ) );
-                lit *= 0.82f + 0.18f * fbm( x / 5.0f, y / 5.0f, m_seed + 61, 2 );
+                lit *= 0.82f + 0.18f * fbm( x / 5.0f, y / 5.0f, seed + 61, 2 );
                 auto c = (unsigned char)( clampf( lit, 0.0f, 1.0f ) * 255 );
                 px[y * W + x] = { c, c, c, (unsigned char)( a * 255 ) };
             }
         load( img, m_rockTex );
     }
-    m_hasForeTex = true;
 }
 
 void Terrain::makeShaders()
 {
-    char defs[512];
+    char        defs[2048];
     snprintf( defs, sizeof( defs ),
               "#version 330\n#define S_ROCK 0\n#define S_SAND 1\n#define S_ISLAND 2\n#define S_ICE 3\n#define S_JUNGLE 4\n"
               "#define S_PLATING 5\n#define S_LATTICE 6\n#define S_CORONA 7\n#define S_CITY 8\n#define S_FOUNDRY 9\n"
-              "#define S_HIVE 10\n#define F_NONE 0\n#define F_WATER 1\n#define F_LAVA 2\n#define F_BIO 3\n"
+              "#define S_HIVE 10\n#define S_HULL 11\n#define S_DECKS 12\n#define S_COURT 13\n#define S_STACKS 14\n#define S_VAULTS 15\n"
+              "#define S_MIRRORS 16\n#define S_WRECKS 17\n#define S_CORE 18\n#define S_WEAVE 19\n#define S_SLIPS 20\n#define S_SCRAP 21\n#define S_CRUCIBLE 22\n#define S_MORE 23\n"
+              "#define F_NONE 0\n#define F_WATER 1\n#define F_LAVA 2\n#define F_BIO 3\n"
               "#define STYLE %d\n#define FLUID %d\n#define GROUND_DEPTH %.1f\n",
               (int)m_style, (int)m_fluid, GroundDepth );
-    std::string vs = std::string( defs ) + GroundVs;
-    std::string fs = std::string( defs ) + NoiseGlsl + GroundHeadFs + GroundStylesFs + GroundFluidFs + GroundMainFs;
-    m_ground = LoadShaderFromMemory( vs.c_str(), fs.c_str() );
+    std::string own = m_kind && m_kind->m_water ? "#define OWN_WATER\n" : "";
+    if ( m_kind && strstr( m_kind->m_glsl, "float fine(" ) ) own += "#define HAS_FINE\n";
+    // One program for each surface and fluid, kept for the whole run: a ground that comes under way must not wait for it.
+    m_ground = program( "ground " + std::to_string( (int)m_style ) + ' ' + std::to_string( (int)m_fluid ) + ' ' + ( m_kind ? m_kind->m_name : "" ), [&]() {
+        std::string vs = std::string( defs ) + GroundVs;
+        std::string fs = std::string( defs ) + own + NoiseGlsl + GroundHeadFs + BorderFs + GroundStylesFs + MadeStylesFs + SurfaceCommonFs +
+                         ( m_kind ? m_kind->m_glsl : "" ) + SurfaceGroundFs + GroundFluidFs + GroundMainFs;
+        return LoadShaderFromMemory( vs.c_str(), fs.c_str() );
+    } );
     for ( int i = 0; i < G_COUNT; ++i ) m_loc[i] = GetShaderLocation( m_ground, GroundLocNames[i] );
     m_groundMat = LoadMaterialDefault();
+    m_ground.locs[SHADER_LOC_MAP_ROUGHNESS] = GetShaderLocation( m_ground, "texture3" );
     m_groundMat.shader = m_ground;
     if ( m_look.m_space )
     {
-        std::string sfs = std::string( "#version 330\n" ) + NoiseGlsl + SkyFs;
-        m_sky = LoadShaderFromMemory( SkyVs, sfs.c_str() );
+        m_sky = program( std::string( "sky " ) + ( m_scene ? m_scene->m_name : "" ), [&]() {
+            std::string sfs = std::string( "#version 330\n" ) + ( m_scene ? "#define HAS_SCENE\n" : "" ) + NoiseGlsl + SkyFs;
+            sfs.replace( sfs.find( "//SCENE" ), 7, m_scene ? std::string( SkySceneFs ) + m_scene->m_glsl : "" );
+            return LoadShaderFromMemory( SkyVs, sfs.c_str() );
+        } );
         for ( int i = 0; i < K_COUNT; ++i ) m_skyLoc[i] = GetShaderLocation( m_sky, SkyLocNames[i] );
     }
-    if ( m_hasCloudTex || m_hasForeTex )
-    {
-        m_cloud = LoadShaderFromMemory( SkyVs, CloudFs );
-        for ( int i = 0; i < C_COUNT; ++i ) m_cloudLoc[i] = GetShaderLocation( m_cloud, CloudLocNames[i] );
-    }
+    makeCloudShader();
     m_hasShaders = true;
+}
+
+void Terrain::makeCloudShader()
+{
+    // One small program for all grounds, there from the first one on: a mood may bring clouds later.
+    if ( m_cloud.id ) return;
+    m_cloud = program( "clouds", []() { return LoadShaderFromMemory( SkyVs, CloudFs ); } );
+    for ( int i = 0; i < C_COUNT; ++i ) m_cloudLoc[i] = GetShaderLocation( m_cloud, CloudLocNames[i] );
 }
 
 void Terrain::setStaticUniforms()
 {
+    claim( m_ground.id );
     Shader &s = m_ground;
     auto    f1 = [&]( int i, float v ) { SetShaderValue( s, m_loc[i], &v, SHADER_UNIFORM_FLOAT ); };
     auto    f3 = [&]( int i, Vector3 v ) { SetShaderValue( s, m_loc[i], &v, SHADER_UNIFORM_VEC3 ); };
-    const Look &L = m_look;
+    // Two grounds in one picture lie in one light.
+    const Look &L = m_borderSide != 0 ? m_shown : m_look;
     f3( G_SUNDIR, L.m_sunDir );
     f3( G_SUNCOL, v3( L.m_sunColor, L.m_sunPower ) );
+    // Roads: the theme's colour, else the ground's own, greyer and towards its buildings'.
+    Color   mid = m_mid, prop = m_propColor;
+    float   grey = ( mid.r * 0.3f + mid.g * 0.59f + mid.b * 0.11f ) / 255.0f;
+    Vector3 pave = Vector3Add( Vector3Scale( v3( mid ), 0.35f ), Vector3Add( Vector3Scale( v3( prop ), 0.3f ), { grey * 0.3f, grey * 0.3f, grey * 0.3f } ) );
+    f3( G_PAVE, m_paveColor.a ? v3( m_paveColor ) : pave );
+    int seed = (int)m_seed;
+    SetShaderValue( s, m_loc[G_SEED], &seed, SHADER_UNIFORM_INT );
+    float day = ( L.m_sunColor.r * 0.3f + L.m_sunColor.g * 0.59f + L.m_sunColor.b * 0.11f ) / 255.0f * L.m_sunPower * L.m_groundLight;
+    f1( G_NIGHT, clampf( ( 0.42f - day ) * 4.0f, 0.0f, 1.0f ) );
+    setLayoutUniforms();
     f3( G_AMBUP, v3( L.m_ambUp ) );
     f3( G_AMBDOWN, v3( L.m_ambDown ) );
     // Rocks in space fade into the sky with depth; on a ground the theme's fog does it.
-    Vector4 fog = L.m_space ? Vector4{ L.m_sky.r / 255.0f, L.m_sky.g / 255.0f, L.m_sky.b / 255.0f, 0.0009f }
+    Vector4 fog = m_look.m_space ? Vector4{ L.m_sky.r / 255.0f, L.m_sky.g / 255.0f, L.m_sky.b / 255.0f, 0.0009f }
                             : Vector4{ L.m_fog.r / 255.0f, L.m_fog.g / 255.0f, L.m_fog.b / 255.0f, L.m_fogDensity };
     SetShaderValue( s, m_loc[G_FOG], &fog, SHADER_UNIFORM_VEC4 );
     f1( G_GROUNDLIGHT, L.m_groundLight );
@@ -1807,9 +1820,10 @@ void Terrain::setStaticUniforms()
     m_groundMat.maps[MATERIAL_MAP_NORMAL].texture = m_hasCloudTex ? m_cloudTex : m_noiseTex;
     if ( m_look.m_space )
     {
+        claim( m_sky.id );
         Shader &k = m_sky;
         auto    k3 = [&]( int i, Vector3 v ) { SetShaderValue( k, m_skyLoc[i], &v, SHADER_UNIFORM_VEC3 ); };
-        k3( K_SKY, v3( L.m_sky ) );
+        k3( K_SKY, v3( m_look.m_sky ) );
         k3( K_NEBA, v3( m_nebulaA ) );
         k3( K_NEBB, v3( m_nebulaB ) );
         k3( K_PLANETCOL, v3( m_planetColor ) );
@@ -1822,6 +1836,7 @@ void Terrain::setStaticUniforms()
         Vector4 pl = { m_planet[0], ( m_planet[1] - 0.5f ) * 2.0f * m_viewHalfW, -( m_planet[2] - 0.5f ) * FieldH,
                        m_planet[3] };
         SetShaderValue( k, m_skyLoc[K_PLANET], &pl, SHADER_UNIFORM_VEC4 );
+        setSceneUniforms( m_borderSide > 0 && m_other->m_look.m_space ? m_air : 1.0f );
     }
 }
 
@@ -1844,12 +1859,16 @@ void Terrain::setFrameUniforms( float time )
     SetShaderValue( s, m_loc[G_SHADOWRECT], &m_frame.m_shadowRect, SHADER_UNIFORM_VEC4 );
     f1( G_SHADOWY, m_frame.m_shadowY );
     m_groundMat.maps[MATERIAL_MAP_METALNESS].texture.id = shadow ? m_frame.m_shadowTex : m_noiseTex.id;
+    m_groundMat.maps[MATERIAL_MAP_ROUGHNESS].texture = m_noiseTex;
+    if ( m_frame.m_marksTex ) m_groundMat.maps[MATERIAL_MAP_ROUGHNESS].texture.id = m_frame.m_marksTex;
+    f1( G_MARKSON, m_frame.m_marksTex && !( m_kind && m_kind->m_flows ) ? 1.0f : 0.0f );
+    SetShaderValue( s, m_loc[G_MARKSRECT], &m_frame.m_marksRect, SHADER_UNIFORM_VEC4 );
     // The lower cloud layer's shadow (drawOver draws it at the same place).
     Vector4 cp = { 1100.0f, 0.0f, 0.0f, 0.0f };
     if ( m_clouds > 0 )
     {
         cp.z = ( -(float)m_scroll - time * 9.0f ) / cp.x;
-        cp.w = std::min( 0.6f, 0.75f * m_clouds );
+        cp.w = std::min( 0.6f, 0.75f * m_clouds ) * m_air;
     }
     SetShaderValue( s, m_loc[G_CLOUDPARAM], &cp, SHADER_UNIFORM_VEC4 );
     f1( G_CLOUDY, -GroundDepth * 0.55f );
@@ -1857,28 +1876,17 @@ void Terrain::setFrameUniforms( float time )
 
 void Terrain::unload()
 {
-    releaseChunks();
-    if ( m_hasShaders )
-    {
-        UnloadShader( m_ground );
-        if ( m_sky.id ) UnloadShader( m_sky );
-        if ( m_cloud.id ) UnloadShader( m_cloud );
-        MemFree( m_groundMat.maps );
-        m_groundMat = {};
-        m_sky = m_cloud = m_ground = {};
-        m_hasShaders = false;
-    }
-    if ( m_hasNoise ) UnloadTexture( m_noiseTex );
-    m_hasNoise = false;
-    if ( m_hasCloudTex ) UnloadTexture( m_cloudTex );
-    m_hasCloudTex = false;
-    if ( m_hasForeTex )
-    {
-        UnloadTexture( m_puffTex );
-        UnloadTexture( m_dotTex );
-        UnloadTexture( m_rockTex );
-    }
-    m_hasForeTex = false;
+    releaseChunks();   // (its worker may still ask the next one for heights)
+    if ( m_next ) m_next->unload();
+    m_next.reset();
+    setBorder( GroundBorder(), 0, nullptr );
+    m_shiftN = 0;
+    m_air = 1.0f;
+    disclaim();
+    if ( m_hasShaders ) MemFree( m_groundMat.maps );
+    m_groundMat = {};
+    m_sky = m_cloud = m_ground = {};
+    m_hasShaders = m_hasCloudTex = m_hasForeTex = false;
 }
 
 void Terrain::releaseChunks()
@@ -1901,13 +1909,14 @@ float Terrain::mesa( float x, float g ) const
     return smooth( 0.3f - 0.22f * m_mesas, 0.36f - 0.22f * m_mesas, m );
 }
 
-float Terrain::rawHeight( float x, float g ) const
+float Terrain::wildHeight( float x, float g ) const
 {
     float s = m_scale;
     float n = fbm( x * s, g * s, m_seed, 5 );
     if ( m_ridge > 0 ) n = lerpf( n, 0.6f - std::fabs( n ) * 1.6f, m_ridge );
     float h = n * m_relief;
     float waterLv = m_water > -1e8f ? m_water * m_relief : -1e9f;
+    if ( m_style >= StyleE::HULL ) return laidHeight( x, g );
     if ( m_style == StyleE::SAND )
     {
         // Mesas: tables with flat tops and steep sides, a terrace or two on the way up.
@@ -1996,7 +2005,7 @@ float Terrain::rawHeight( float x, float g ) const
         {
             float cx = FieldW * 0.5f + ( nr == 1 ? 0.0f : ( i - 0.5f ) * 760.0f ) + ( hashf( i, 1, m_seed + 60 ) - 0.5f ) * 300.0f;
             float wander = m_riverCanyon > 0 ? 0.45f : 1.0f;   // a gorge stays under the field
-            float xr = cx + wander * ( 240.0f * std::sin( g * 0.0021f + i * 2.1f + m_seed % 7 ) +
+            float xr = cx + wander * ( 240.0f * exact::sin( g * 0.0021f + i * 2.1f + m_seed % 7 ) +
                                        200.0f * fbm( g * 0.0016f, i * 13.7f, m_seed + 61, 3 ) );
             float w = ( dry ? 26.0f : 15.0f ) * std::min( 1.5f, m_rivers ) * m_riverWidth *
                       ( 0.75f + 0.5f * ( fbm( g * 0.003f, i * 3.3f, m_seed + 62, 2 ) * 0.5f + 0.5f ) );
@@ -2021,7 +2030,7 @@ float Terrain::rawHeight( float x, float g ) const
     if ( m_walls > 0 )
     {
         // A cave: rock walls rise beside a winding corridor (the field flies down the corridor).
-        float cx = FieldW * 0.5f + 110.0f * std::sin( g * 0.0017f + m_seed % 5 ) + 70.0f * fbm( g * 0.003f, 7.7f, m_seed + 150, 2 );
+        float cx = FieldW * 0.5f + 110.0f * exact::sin( g * 0.0017f + m_seed % 5 ) + 70.0f * fbm( g * 0.003f, 7.7f, m_seed + 150, 2 );
         float d = std::fabs( x - cx ) - m_wallWidth * 0.5f + 60.0f * fbm( x * 0.004f, g * 0.006f, m_seed + 152, 2 );
         if ( d > -40.0f )
             h += m_walls * smooth( -40.0f, 120.0f, d ) *
@@ -2037,17 +2046,21 @@ float Terrain::forest( float x, float g, float raw ) const
     float n = fbm( x * 0.004f, g * 0.004f, m_seed + 90, 3 ) * 2.2f + ( m_trees - 0.5f ) * 2.0f + 0.5f;
     float k = clampf( n, 0.0f, 1.0f );
     if ( m_water > -1e8f ) k *= smooth( m_water * m_relief + 1.5f, m_water * m_relief + 5.0f, raw );
+    k *= 1.0f - siteMask( x, g );
+    // It thins out towards another ground: the two meet at one height.
+    if ( m_borderSide != 0 && !m_look.m_space ) k *= smooth( 4.0f, 34.0f, sideOf( x, g ) );
     return k;
 }
 
 float Terrain::built( float x, float g ) const
 {
     if ( m_city <= 0 ) return 0.0f;
-    return m_city * clampf( fbm( x * 0.0025f, g * 0.0025f, m_seed + 400, 2 ) * 2.5f + 0.4f, 0, 1.4f );
+    return ( 1.0f - siteMask( x, g ) ) * m_city * clampf( fbm( x * 0.0025f, g * 0.0025f, m_seed + 400, 2 ) * 2.5f + 0.4f, 0, 1.4f );
 }
 
 float Terrain::groundHeight( float x, float g ) const
 {
+    if ( m_other && !m_other->m_look.m_space && sideOf( x, g ) < 0.0f ) return m_other->groundHeight( x, g );
     float raw = rawHeight( x, g );
     float h = m_water > -1e8f ? std::max( raw, m_water * m_relief ) : raw;
     // The jungle's canopy stands above the ground.
@@ -2089,6 +2102,8 @@ Terrain::Geometry Terrain::buildChunk( int k ) const
             raw[at] = rawHeight( x, g );
             float h = m_water > -1e8f ? std::max( raw[at], m_water * m_relief ) : raw[at];
             if ( m_style == StyleE::JUNGLE ) h += forest( x, g, raw[at] ) * 9.0f;
+            // Beyond the border it lies just as the other one does.
+            if ( m_borderSide != 0 ) h = groundHeight( x, g );
             hc[at] = h;
         }
     auto  H = [&]( int i, int j ) { return hc[(size_t)( j + 1 ) * stride + ( i + 1 )]; };
@@ -2130,6 +2145,7 @@ Terrain::Geometry Terrain::buildChunk( int k ) const
         for ( int i = 0; i < nx; ++i )
         {
             int a = first + j * ( nx + 1 ) + i, bb = a + 1, d = a + nx + 1, c = d + 1;
+            if ( m_borderSide != 0 && sideOf( x0 + ( i + 0.5f ) * Cell, k * ChunkLen + ( j + 0.5f ) * Cell ) < -BorderBlend ) continue;
             if ( std::fabs( H( i, j ) - H( i + 1, j + 1 ) ) <= std::fabs( H( i + 1, j ) - H( i, j + 1 ) ) )
             {
                 b.tri( a, bb, c );
@@ -2154,6 +2170,12 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
     auto        local = [&]( float g ) { return -( g - g0 ); };   // a ground coordinate in the chunk's frame
     const Color lampRed = { 255, 70, 40, 200 }, lampGreen = { 80, 255, 140, 200 };
     r.seed( m_seed * 31u + (uint32_t)k * 7919u + 5u );
+    if ( m_borderSide != 0 || m_site.m_on )
+    {
+        // Nothing hangs over the edge, nothing stands in the landmark's place: large things are asked by their middle.
+        float keep = m_border.m_kind == GroundBorder::KindE::RIVER ? 44.0f : m_border.m_kind == GroundBorder::KindE::WALL ? 26.0f : 14.0f;
+        b.only( [this, g0, keep]( float x, float z ) { return sideOf( x, g0 - z ) > keep && siteMask( x, g0 - z ) <= 0.1f; } );
+    }
 
     // Cities: blocks on the street grid (the shader paints the streets where the built-up mask is).
     if ( m_city > 0 && m_style != StyleE::FOUNDRY )
@@ -2231,6 +2253,7 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
                 Rng q;
                 q.seed( hash2( px, pz, m_seed + 600 ) );
                 float cx = ( px + 0.5f ) * PlateSize, cg = ( pz + 0.5f ) * PlateSize;
+                if ( siteMask( cx, cg ) > 0.0f ) continue;   // the landmark's place
                 float h = groundHeight( cx, cg );
                 float rnd = q.unit();
                 Color metal = withAlpha( scaleColor( m_propColor, q.range( 0.8f, 1.1f ) ), 0 );
@@ -2355,7 +2378,7 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
                 {
                     float cx = ( ix + 0.5f + half * 0.5f ) * sx, cg = ( jz + 0.5f ) * sz + half * sz * 0.5f;
                     if ( cg < g0 || cg >= g0 + ChunkLen ) continue;
-                    if ( hashf( ix * 2 + half, jz, m_seed + 650 ) > 0.07f ) continue;
+                    if ( hashf( ix * 2 + half, jz, m_seed + 650 ) > 0.07f || siteMask( cx, cg ) > 0.1f ) continue;
                     float h = groundHeight( cx, cg ), ph = 20 + 50 * hashf( ix, jz, m_seed + 651 );
                     Color pc = withAlpha( scaleColor( m_propColor, 1.2f ), 0 );
                     Color ring = withAlpha( hashf( ix, jz, m_seed + 652 ) < 0.6f ? m_glow2 : m_glow, 90 );
@@ -2389,9 +2412,43 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
         {
             float x = r.range( x0, x1 ), g = g0 + r.range( 0, ChunkLen );
             float h = groundHeight( x, g ), s = r.range( 4, 9 );
+            if ( siteMask( x, g ) > 0.1f ) continue;
             Color sc = withAlpha( scaleColor( m_low, r.range( 0.7f, 1.0f ) ), 0 );
             b.cylinder( { x, h - 3, local( g ) }, s, s * 0.35f, s * r.range( 2.0f, 4.5f ), 5, sc, sc, M_PLANT, M_PLANT,
                         r.unit(), r.range( 0, 6.28f ) );
+        }
+    }
+    if ( m_kind ) kindProps( b, k, x0, x1 );
+    else if ( m_style >= StyleE::HULL )
+    {
+        // Built grounds: hatches, vents, masts and lamps where a place is level.
+        int n = 12 + r.below( 8 );
+        for ( int i = 0; i < n; ++i )
+        {
+            float x = r.range( x0, x1 ), g = g0 + r.range( 4, ChunkLen - 4 ), u = r.unit(), ph = r.unit();
+            float h = rawHeight( x, g );
+            if ( ( wl > -1e8f && h <= wl + 1.0f ) || siteMask( x, g ) > 0.1f ) continue;
+            bool level = true;
+            for ( int c = 0; c < 4; ++c ) level = level && std::fabs( rawHeight( x + ( c & 1 ? 11.0f : -11.0f ), g + ( c & 2 ? 11.0f : -11.0f ) ) - h ) < 2.0f;
+            if ( !level ) continue;
+            Color metal = withAlpha( scaleColor( m_propColor, r.range( 0.6f, 0.95f ) ), 0 );
+            if ( u < 0.4f )
+            {
+                float w = r.range( 3, 9 ), d = r.range( 3, 9 ), t = r.range( 2, 6 );
+                b.box( { x, h + t * 0.5f, local( g ) }, { w, t * 0.5f, d }, scaleColor( metal, 1.1f ), metal, M_METAL, ph );
+                if ( r.chance( 0.4f ) ) b.box( { x + w * 0.4f, h + t + 1.0f, local( g ) }, { w * 0.4f, 1.0f, d * 0.5f }, metal, metal, M_METAL, ph );
+            }
+            else if ( u < 0.62f )
+                b.cylinder( { x, h, local( g ) }, r.range( 3, 8 ), r.range( 2.5f, 6 ), r.range( 3, 9 ), 10, metal, scaleColor( metal, 0.7f ), M_METAL, M_METAL, ph );
+            else if ( u < 0.78f )
+            {
+                float mh = r.range( 16, 36 );
+                b.box( { x, h + mh * 0.5f, local( g ) }, { 0.9f, mh * 0.5f, 0.9f }, metal, metal, M_METAL, ph );
+                b.box( { x, h + mh * 0.75f, local( g ) }, { 4.0f, 0.6f, 0.6f }, metal, metal, M_METAL, ph );
+                b.lamp( { x, h + mh + 0.8f, local( g ) }, 0.9f, lampRed, 0.7f, ph );
+            }
+            else
+                b.lamp( { x, h + 0.8f, local( g ) }, 1.0f, withAlpha( m_glow, 170 ), r.chance( 0.3f ) ? 0.5f : 0.0f, ph );
         }
     }
     if ( m_crystals > 0 )
@@ -2404,6 +2461,7 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
             float x = r.range( x0, x1 ), g = g0 + r.range( 0, ChunkLen );
             float h = groundHeight( x, g );
             float ph = r.unit(), rate = -r.range( 0.5f, 1.3f );
+            if ( siteMask( x, g ) > 0.1f ) continue;
             if ( r.chance( 0.5f ) )
             {
                 int   cnt = 3 + r.below( 4 );
@@ -2423,9 +2481,9 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
                 for ( int j = 0; j < cnt; ++j )
                 {
                     float s = r.range( 1.5f, 3.5f );
-                    b.dome( { x + r.range( -8, 8 ), h - 0.5f, local( g + r.range( -8, 8 ) ) }, s, s * 0.6f, fc, M_LAMP,
-                            ph );
-                    b.setUvLast( 41, rate, ph );
+                    Vector3 at = { x + r.range( -8, 8 ), h - 0.5f, local( g + r.range( -8, 8 ) ) };
+                    b.dome( at, s, s * 0.6f, fc, M_LAMP, ph );
+                    if ( b.stands( at.x, at.z ) ) b.setUvLast( 41, rate, ph );
                 }
             }
         }
@@ -2438,6 +2496,7 @@ void Terrain::buildProps( Geometry &geo, int k, float x0, float x1 ) const
         {
             float x = r.range( x0, x1 ), g = g0 + r.range( 0, ChunkLen );
             float h = groundHeight( x, g ), s = r.range( 2.5f, 6.0f );
+            if ( siteMask( x, g ) > 0.1f ) continue;
             Color sc = withAlpha( scaleColor( m_mid, r.range( 0.55f, 0.8f ) ), 0 );
             b.dome( { x, h - 1, local( g ) }, s, s * 0.7f, sc, M_PLANT, r.unit() );
         }
@@ -2449,6 +2508,7 @@ void Terrain::buildRocks( Geometry &geo, int k ) const
     Builder b( geo );
     Rng     r;
     r.seed( m_seed * 31u + (uint32_t)k * 7919u );
+    if ( m_borderSide != 0 ) b.only( [this, k]( float x, float z ) { return sideOf( x, k * ChunkLen - z ) > 0.0f; } );
     int n = (int)( m_rocks * 46 );
     for ( int i = 0; i < n; ++i )
     {
@@ -2503,7 +2563,7 @@ void Terrain::ensureChunks( int kNeed0, int kNeed1, int kAhead )
     for ( auto &[k, f] : now ) upload( k, f.get() );
     // Then the next one ahead, on the worker.
     if ( !m_pending.valid() )
-        for ( int k = kNeed1 + 1; k <= kAhead; ++k )
+        for ( int k = std::max( kNeed0, kNeed1 + 1 ); k <= kAhead; ++k )
             if ( !m_chunks.count( k ) )
             {
                 m_pendingK = k;
@@ -2531,6 +2591,7 @@ void Terrain::drawSky( float time )
 {
     Shader &k = m_sky;
     float   sc = (float)m_scroll;
+    if ( claim( k.id ) || m_borderSide != 0 ) setStaticUniforms();
     SetShaderValue( k, m_skyLoc[K_CAMPOS], &m_frame.m_camPos, SHADER_UNIFORM_VEC3 );
     SetShaderValue( k, m_skyLoc[K_SCROLL], &sc, SHADER_UNIFORM_FLOAT );
     SetShaderValue( k, m_skyLoc[K_TIME], &time, SHADER_UNIFORM_FLOAT );
@@ -2565,20 +2626,60 @@ void Terrain::draw( Material &mat, double scroll, float time )
     m_scroll = scroll;
     m_drawnVerts = m_drawnMeshes = 0;
     if ( !m_hasShaders ) return;
-    if ( m_look.m_space ) drawSky( time );
+    if ( !m_next )
+    {
+        if ( m_look.m_space ) drawSky( time );
+        drawGround( scroll, time, false );
+        return;
+    }
+    // Two of them. What lies deeper first: the skies, then the old ground, the new one over its edge; a ground that
+    // ends in space fades out over the new sky.
+    blendLight( scroll );
+    m_next->m_frame = m_frame;
+    m_next->m_scroll = scroll;
+    m_next->m_drawnVerts = m_next->m_drawnMeshes = 0;
+    bool from = m_look.m_space, to = m_next->m_look.m_space;
+    if ( from ) drawSky( time );
+    if ( to ) m_next->drawSky( time );
+    drawGround( scroll, time, to && !from );
+    m_next->drawGround( scroll, time, !to );
+    m_drawnVerts += m_next->m_drawnVerts;
+    m_drawnMeshes += m_next->m_drawnMeshes;
+}
+
+void Terrain::drawGround( double scroll, float time, bool mask )
+{
     if ( m_look.m_space && m_rocks <= 0 ) return;
     // The chunks in view: the ground's view reaches FieldH / 2 / GroundFactor either side (rocks deeper further).
     float view = FieldH * 0.5f / GroundFactor + 40.0f;
     if ( m_look.m_space ) view = FieldH * 0.5f * ( CamHeight + GroundDepth + 900.0f ) / CamHeight + 60.0f;
     int k0 = (int)std::floor( ( (float)scroll - view ) / ChunkLen );
-    int k1 = (int)std::floor( ( (float)scroll + view ) / ChunkLen );
-    ensureChunks( k0, k1, k1 + 2 );
+    int k1 = (int)std::floor( ( (float)scroll + view ) / ChunkLen ), last = k1 + 2;
+    if ( m_borderSide != 0 )
+    {
+        // Nothing of it lies far beyond the border.
+        float far = m_border.reach() + BorderBlend;
+        if ( m_borderSide > 0 )
+        {
+            k0 = std::max( k0, (int)std::floor( ( m_border.m_g - far ) / ChunkLen ) );
+            last = std::max( last, k0 );   // its first chunks are built on the worker while they are out of view
+        }
+        else
+        {
+            last = std::min( last, (int)std::floor( ( m_border.m_g + far ) / ChunkLen ) );
+            k1 = std::min( k1, last );
+        }
+    }
+    ensureChunks( k0, k1, last );
+    if ( k1 < k0 ) return;
+    if ( claim( m_ground.id ) || m_borderSide != 0 ) setStaticUniforms();
     setFrameUniforms( time );
+    setBorderUniforms( mask );
     for ( int k = k0; k <= k1; ++k )
     {
         auto it = m_chunks.find( k );
         if ( it == m_chunks.end() ) continue;
-        Matrix m = MatrixTranslate( 0, -GroundDepth, FieldH * 0.5f + (float)scroll - k * ChunkLen );
+        Matrix m = MatrixTranslate( 0, -GroundDepth + ( mask ? 0.4f : 0.0f ), FieldH * 0.5f + (float)scroll - k * ChunkLen );
         for ( int i = 0; i < it->second.m_parts; ++i )
         {
             DrawMesh( it->second.m_mesh[i], m_groundMat, m );
@@ -2606,9 +2707,29 @@ Vector4 Terrain::lightningFlash( float time ) const
     return flash;
 }
 
+namespace
+{
+
+Aurora s_aurora;   ///< for all grounds: its program stays
+
+}   // namespace
+
 void Terrain::drawOver( double scroll, float time )
 {
-    if ( !m_hasCloudTex || m_clouds <= 0 ) return;
+    drawClouds( scroll, time );
+    Air a = m_now;
+    a.m_aurora *= m_air;
+    s_aurora.draw( a, m_noiseTex, m_viewHalfW, scroll, time );
+    if ( !m_next ) return;
+    m_next->drawClouds( scroll, time );
+    a = m_next->m_now;
+    a.m_aurora *= m_next->m_air;
+    s_aurora.draw( a, m_noiseTex, m_viewHalfW, scroll, time );
+}
+
+void Terrain::drawClouds( double scroll, float time )
+{
+    if ( !m_hasCloudTex || m_clouds <= 0 || m_air <= 0.002f ) return;
     // Layers of cloud as large textured quads that scroll with the ground at their own depth.
     struct Layer
     {
@@ -2617,7 +2738,7 @@ void Terrain::drawOver( double scroll, float time )
     const Layer layers[2] = { { GroundDepth * 0.55f, 1100.0f, std::min( 0.95f, 0.6f * m_clouds ), 9.0f },
                               { GroundDepth * 0.25f, 1500.0f, std::min( 0.8f, 0.38f * m_clouds ), 14.0f } };
     Vector4     flash = lightningFlash( time );
-    const Look &L = m_look;
+    const Look &L = m_borderSide != 0 ? m_shown : m_look;
     Vector3     light = Vector3Add( v3( L.m_sunColor, L.m_sunPower * 0.62f ), v3( L.m_ambUp, 0.4f ) );
     Vector3     shade = Vector3Add( v3( L.m_ambUp, 0.55f ), v3( L.m_ambDown, 0.4f ) );
     light = Vector3Scale( light, L.m_groundLight * 1.35f );
@@ -2641,7 +2762,7 @@ void Terrain::drawOver( double scroll, float time )
         rlSetTexture( m_cloudTex.id );
         rlBegin( RL_QUADS );
         rlColor4ub( m_cloudColor.r, m_cloudColor.g, m_cloudColor.b,
-                    (unsigned char)( clampf( Ly.m_alpha, 0, 1 ) * 255 ) );
+                    (unsigned char)( clampf( Ly.m_alpha * m_air, 0, 1 ) * 255 ) );
         float u0 = ( cx - hw ) / Ly.m_scale, u1 = ( cx + hw ) / Ly.m_scale;
         float t0 = v0 + ( cz - hh ) / Ly.m_scale, t1 = v0 + ( cz + hh ) / Ly.m_scale;
         rlNormal3f( 0, 1, 0 );
@@ -2664,7 +2785,13 @@ void Terrain::drawOver( double scroll, float time )
 
 void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
 {
-    if ( m_fore.empty() || !m_hasForeTex || f.m_amount <= 0 ) return;
+    drawNear( scroll, time, f );
+    if ( m_next ) m_next->drawNear( scroll, time, f );
+}
+
+void Terrain::drawNear( double scroll, float time, const ForeFrame &f )
+{
+    if ( m_fore.empty() || !m_hasForeTex || f.m_amount <= 0 || m_air <= 0.002f ) return;
     // How fast the field scrolls (for the streaks of dust and rain), smoothed over the frames.
     if ( m_foreTime >= 0 && time > m_foreTime )
     {
@@ -2675,7 +2802,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
     m_foreScroll = scroll;
     m_foreTime = time;
 
-    const Look &L = m_look;
+    const Look &L = m_borderSide != 0 ? m_shown : m_look;
     Vector3     light = Vector3Add( v3( L.m_sunColor, L.m_sunPower * 0.62f ), v3( L.m_ambUp, 0.4f ) );
     Vector3     shade = Vector3Add( v3( L.m_ambUp, 0.55f ), v3( L.m_ambDown, 0.4f ) );
     light = Vector3Scale( light, L.m_groundLight * 1.35f );
@@ -2683,7 +2810,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
     float   lum = clampf( light.x * 0.3f + light.y * 0.59f + light.z * 0.11f, 0.3f, 1.15f );
     Vector4 flash = lightningFlash( time );
     // The options: weaker is thinner and rarer.
-    float aMul = 0.1f + 0.9f * f.m_amount, pMul = 0.2f + 0.8f * f.m_amount;
+    float aFull = ( 0.1f + 0.9f * f.m_amount ) * m_air, pMul = 0.2f + 0.8f * f.m_amount;
     float cx = FieldW * 0.5f, cz = FieldH * 0.5f;
     auto  tint = []( Color c, float k, float a ) {
         return Color{ (unsigned char)clampf( c.r * k, 0, 255 ), (unsigned char)clampf( c.g * k, 0, 255 ),
@@ -2695,7 +2822,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
         float a = 1.0f;
         for ( int i = 0; i < f.m_pilotN; ++i )
         {
-            float d = std::hypot( fx - f.m_pilots[i].x, fz - f.m_pilots[i].y );
+            float d = exact::hypot( fx - f.m_pilots[i].x, fz - f.m_pilots[i].y );
             float r0 = r * k * 0.35f, r1 = r * k + 70.0f;
             float t = clampf( ( d - r0 ) / ( r1 - r0 ), 0.0f, 1.0f );
             a = std::min( a, 0.3f + 0.7f * t * t * ( 3 - 2 * t ) );
@@ -2704,7 +2831,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
     };
     // A picture on the layer's plane: middle, half sizes along its own axes, turned by ang.
     auto quad = [&]( float x, float z, float y, float hx, float hz, float ang, Color c ) {
-        float   cs = std::cos( ang ), sn = std::sin( ang );
+        float   cs = exact::cos( ang ), sn = exact::sin( ang );
         Vector2 ax = { cs * hx, sn * hx }, az = { -sn * hz, cs * hz };
         rlBegin( RL_QUADS );
         rlColor4ub( c.r, c.g, c.b, c.a );
@@ -2733,7 +2860,8 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
     for ( const Fore &F : m_fore )
     {
         uint32_t s = m_seed + 4000u + (uint32_t)li++ * 131u;
-        float    amount = F.m_amount * pMul;
+        float    amount = F.m_amount * pMul, aMul = F.m_mood ? aFull * m_moodShare : aFull;
+        if ( aMul <= 0.004f ) continue;
         bool     puffs = F.m_kind == ForeE::CLOUD || F.m_kind == ForeE::SMOKE || F.m_kind == ForeE::MIST;
         bool     specks = F.m_kind == ForeE::DUST || F.m_kind == ForeE::RAIN || F.m_kind == ForeE::SNOW;
         if ( puffs )
@@ -2769,7 +2897,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
                         float h1 = hashf( ci * 8 + t, j * 6 + 1, s + 7 ), h2 = hashf( ci * 8 + t, j * 6 + 2, s + 7 );
                         float h3 = hashf( ci * 8 + t, j * 6 + 3, s + 7 ), h4 = hashf( ci * 8 + t, j * 6 + 4, s + 7 );
                         float r = lerpf( p.m_rMin, p.m_rMax, h1 );
-                        if ( F.m_kind == ForeE::SMOKE ) r *= 1.0f + 0.15f * std::sin( time * 0.5f + h4 * 6.2832f );
+                        if ( F.m_kind == ForeE::SMOKE ) r *= 1.0f + 0.15f * exact::sin( time * 0.5f + h4 * 6.2832f );
                         float x = cx + across( uc, wide, time * p.m_wind ) + ( h2 - 0.5f ) * 2.0f * p.m_spread;
                         float z = cz + (float)( S - qc ) + ( h3 - 0.5f ) * p.m_spread;
                         if ( std::fabs( z - cz ) > high || std::fabs( x - cx ) > wide ) continue;
@@ -2793,7 +2921,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
             // A strip from a to b, half width hw, in pieces short enough to thin out over a ship.
             auto strip = [&]( Vector2 a, Vector2 b, float hw, Color c, float alpha ) {
                 Vector2 d = { b.x - a.x, b.y - a.y };
-                float   len = std::max( 1.0f, std::hypot( d.x, d.y ) );
+                float   len = std::max( 1.0f, exact::hypot( d.x, d.y ) );
                 Vector2 n = { -d.y / len * hw, d.x / len * hw };
                 int     m = std::max( 1, (int)( len / 40.0f ) );
                 for ( int q = 0; q < m; ++q )
@@ -2819,7 +2947,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
                 if ( hashf( ci, 0, s ) > amount * 0.9f ) continue;
                 float   zc = cz + (float)( S - ( (double)i + 0.2 + 0.6 * hashf( ci, 1, s ) ) * cell );
                 float   ang = ( hashf( ci, 2, s ) - 0.5f ) * 0.6f;
-                Vector2 dir = { std::cos( ang ), std::sin( ang ) }, nrm = { -dir.y, dir.x };
+                Vector2 dir = { exact::cos( ang ), exact::sin( ang ) }, nrm = { -dir.y, dir.x };
                 Vector2 a = { cx - dir.x * wide * 1.2f, zc - dir.y * wide * 1.2f };
                 Vector2 b = { cx + dir.x * wide * 1.2f, zc + dir.y * wide * 1.2f };
                 float   alpha = 0.82f * aMul;
@@ -2834,7 +2962,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
                 if ( hashf( ci, 3, s ) < 0.65f )
                 {
                     float sp = 34.0f + 26.0f * hashf( ci, 4, s ), rw = 6.0f + 4.0f * hashf( ci, 5, s );
-                    float step = sp * 1.15f, total = std::hypot( b.x - a.x, b.y - a.y );
+                    float step = sp * 1.15f, total = exact::hypot( b.x - a.x, b.y - a.y );
                     for ( float t = 0; t + step <= total; t += step )
                     {
                         Vector2 p0 = { a.x + dir.x * t - nrm.x * sp * 0.5f, a.y + dir.y * t - nrm.y * sp * 0.5f };
@@ -2852,7 +2980,7 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
                     float bw = 14.0f + 10.0f * hashf( ci, 6, s );
                     rail( 0, bw );
                     // Ribs across the beam now and then.
-                    float total = std::hypot( b.x - a.x, b.y - a.y ), gap = 60.0f + 40.0f * hashf( ci, 7, s );
+                    float total = exact::hypot( b.x - a.x, b.y - a.y ), gap = 60.0f + 40.0f * hashf( ci, 7, s );
                     for ( float t = gap * 0.5f; t < total; t += gap )
                     {
                         Vector2 m = { a.x + dir.x * t, a.y + dir.y * t };
@@ -2912,14 +3040,14 @@ void Terrain::drawFore( double scroll, float time, const ForeFrame &f )
                     {
                         int   ci = (int)i * 4 + sheet;
                         float h1 = hashf( ci, j * 4, s ), h2 = hashf( ci, j * 4 + 1, s ), h3 = hashf( ci, j * 4 + 2, s );
-                        float sway = F.m_kind == ForeE::SNOW ? std::sin( time * 1.3f + h3 * 6.2832f ) * 12.0f : 0.0f;
+                        float sway = F.m_kind == ForeE::SNOW ? exact::sin( time * 1.3f + h3 * 6.2832f ) * 12.0f : 0.0f;
                         float x = cx + across( h1 * 2 - 1, wide, time * p.m_wind * ( 0.8f + 0.4f * h3 ) ) + sway;
                         float z = cz + (float)( S - ( (double)i + h2 ) * cell );
                         if ( std::fabs( z - cz ) > high ) continue;
                         float   size = lerpf( p.m_sMin, p.m_sMax, h3 );
                         Vector2 v = { p.m_wind, m_foreSpeed + p.m_fall };
-                        float   speed = std::hypot( v.x, v.y ), len = std::max( size, speed * p.m_blur * 0.5f );
-                        float   ang = speed > 1 ? std::atan2( v.y, v.x ) : 0.0f;
+                        float   speed = exact::hypot( v.x, v.y ), len = std::max( size, speed * p.m_blur * 0.5f );
+                        float   ang = speed > 1 ? exact::atan2( v.y, v.x ) : 0.0f;
                         float   a = p.m_alpha * aMul * ( 0.6f + 0.4f * h1 );
                         quad( x, z, h, len, size, ang, tint( F.m_color, F.m_kind == ForeE::DUST ? lum : 0.6f + 0.4f * lum, a ) );
                     }

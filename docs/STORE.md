@@ -2,7 +2,7 @@
 
 Texts for an itch.io page and a Steam page, English first, then German. Before posting, check the values marked
 **(check)** against the finished release: the storage is the unpacked size of the release archive, the hardware
-figures are estimates until the benchmark mode has been run on a weak machine and on the Deck. Valve rates Steam Deck
+figures are estimates until the benchmark mode has been run on a weak machine (the Deck's are measured). Valve rates Steam Deck
 compatibility itself; the Deck notes below describe what the game does, in the order of Valve's four criteria.
 
 ---
@@ -45,10 +45,12 @@ Free and open source under the AGPL-3.0, in English and German, for Windows, Lin
 ### Features
 
 - A campaign of five episodes and an epilogue, 72 missions, with forks, secret missions and an ending.
-- A ground full of things to wreck, 26–30 kinds on every world: buildings, rigs, domes, spires, guns, launch pads.
+- About two hundred grounds that give way to one another in flight, with landmarks, weather and great ships below.
+- A ground full of things to wreck, 26–30 kinds on every ground: buildings, rigs, domes, spires, guns, launch pads.
 - A workshop: 10 hulls, 24 front and 14 rear guns with eleven power levels, 22 sidekicks, generators, shields and
   specials.
 - Log crystals, blueprints for rare gear, hidden beacons.
+- Expedition: a run across fourteen stations with one ship, a card after every flight, different every time.
 - The campaign for two, an arcade mode for one or two, a boss rush with the fourteen great bosses.
 - A daily survival run, New Game+, practice for every boss and mission you have reached.
 - Seven difficulties.
@@ -72,7 +74,7 @@ Free and open source under the AGPL-3.0, in English and German, for Windows, Lin
 | Processor | x86-64, two cores at 2 GHz **(check)** | four cores **(check)** |
 | Memory | 4 GB RAM **(check)** | 8 GB RAM |
 | Graphics | OpenGL 3.3: Intel HD Graphics 5000, GeForce GTX 600, Radeon HD 7000 or newer **(check)** | GeForce GTX 1050, Radeon RX 560, Intel Iris Xe or newer **(check)** |
-| Storage | 250 MB (the game 115 MB, its saves and replays) | 250 MB |
+| Storage | 300 MB (the game 170 MB, its saves and replays) | 300 MB |
 | Input | keyboard, mouse or gamepad | a gamepad |
 
 The program is not code-signed: Windows' SmartScreen may warn once ("More info", "Run anyway"). On Linux it links its
@@ -88,7 +90,8 @@ C++ runtime statically and loads OpenGL and X11 (or XWayland) at run time.
 - **Display:** recognises the Deck and starts in full screen at 1280 x 800 (16:10), with the text a size larger; the
   text size can be changed in the options.
 - **System support:** runs natively on SteamOS through XWayland; a graphics quality setting, a benchmark mode and
-  frame-rate limits (30, 40, 60) for battery life **(check the frame rate at each quality on a Deck)**.
+  frame-rate limits (30, 40, 60) for battery life. Measured on a Deck
+  (23.12.2026, `--bench grounds`): every ground above 120 frames a second in Balanced, above 85 in Quality.
 
 ### Controls
 
@@ -160,10 +163,12 @@ Frei und quelloffen unter der AGPL-3.0, auf Deutsch und Englisch, für Windows, 
 ### Merkmale
 
 - Eine Kampagne aus fünf Episoden und einem Nachspiel, 72 Missionen, mit Abzweigungen, Geheimmissionen und einem Ende.
-- Ein Boden voller Ziele, 26–30 Arten je Welt: Gebäude, Bohrinseln, Kuppeln, Kristallnadeln, Geschütze, Startrampen.
+- Rund zweihundert Böden, die im Flug ineinander übergehen, mit Wahrzeichen, Wetter und großen Schiffen darunter.
+- Ein Boden voller Ziele, 26–30 Arten je Boden: Gebäude, Bohrinseln, Kuppeln, Kristallnadeln, Geschütze, Startrampen.
 - Eine Werkstatt: 10 Rümpfe, 24 Front- und 14 Heckkanonen mit elf Leistungsstufen, 22 Begleiter, Generatoren, Schilde
   und Spezialwaffen.
 - Logkristalle, Baupläne für seltene Ausrüstung, versteckte Peilsignale.
+- Expedition: ein Lauf über vierzehn Stationen mit einem Schiff, nach jedem Flug eine Karte, jedes Mal anders.
 - Die Kampagne zu zweit, Arcade für einen oder zwei, die Bossjagd mit den vierzehn großen Bossen.
 - Tägliches Überleben, New Game+, Training für jeden erreichten Boss und jede erreichte Mission.
 - Sieben Schwierigkeitsgrade.
@@ -187,7 +192,7 @@ Frei und quelloffen unter der AGPL-3.0, auf Deutsch und Englisch, für Windows, 
 | Prozessor | x86-64, zwei Kerne mit 2 GHz **(prüfen)** | vier Kerne **(prüfen)** |
 | Arbeitsspeicher | 4 GB **(prüfen)** | 8 GB |
 | Grafik | OpenGL 3.3: Intel HD Graphics 5000, GeForce GTX 600, Radeon HD 7000 oder neuer **(prüfen)** | GeForce GTX 1050, Radeon RX 560, Intel Iris Xe oder neuer **(prüfen)** |
-| Speicherplatz | 250 MB (das Spiel 115 MB, Spielstände und Wiederholungen) | 250 MB |
+| Speicherplatz | 300 MB (das Spiel 170 MB, Spielstände und Wiederholungen) | 300 MB |
 | Eingabe | Tastatur, Maus oder Gamepad | ein Gamepad |
 
 Das Programm ist nicht signiert: SmartScreen warnt unter Umständen einmal ("Weitere Informationen", "Trotzdem
@@ -203,7 +208,8 @@ ausführen"). Unter Linux bringt es seine C++-Laufzeit mit und lädt OpenGL und 
 - **Anzeige:** erkennt das Deck und startet im Vollbild mit 1280 x 800 (16:10), die Schrift eine Stufe größer; die
   Textgröße lässt sich in den Optionen ändern.
 - **Systemunterstützung:** läuft nativ unter SteamOS über XWayland; Grafikqualität in Stufen, ein Benchmark und
-  Bildratengrenzen (30, 40, 60) für den Akku **(die Bildrate je Stufe auf einem Deck prüfen)**.
+  Bildratengrenzen (30, 40, 60) für den Akku. Auf einem Deck
+  gemessen (23.12.2026, `--bench grounds`): jeder Boden über 120 Bilder je Sekunde in Ausgewogen, über 85 in Qualität.
 
 ### Steuerung
 

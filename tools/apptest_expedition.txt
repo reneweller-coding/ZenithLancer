@@ -1,0 +1,58 @@
+# The expedition, screen by screen: the day's run begun and a stretch flown, a card taken, the run put aside and gone on
+# with, a new one over it (asked first), a stretch given up, the end and the score list
+# (ZenithLancer --apptest tools/apptest_expedition.txt with ZENITH_HOME set to an empty test folder).
+expect:title
+accept
+expect:main
+down down down down down accept        # Expedition
+expect:expedition
+accept                  # the day's (nothing waits yet: the first line is closed)
+expect:pilots
+accept                  # the first ship
+expect:route
+down up                 # the ways on
+accept                  # the first stretch
+until:play:20
+safe                    # out of reach: the autopilot flies it to its end
+until:cards:900
+wait wait wait
+right right left        # the cards
+accept                  # one of them
+expect:route
+back                    # put aside
+expect:main
+down down down down down accept        # Expedition
+expect:expedition
+accept                  # the one that waits
+expect:route
+back
+expect:main
+down down down down down accept        # Expedition
+expect:expedition
+down down               # a free one
+right                   # (nothing)
+down right              # two pilots
+right                   # ... and one again
+up accept               # a free one: one still waits
+expect:expedition
+up accept               # yes, a new one
+expect:difficulty
+accept                  # Normal
+expect:pilots
+accept
+expect:route
+accept
+until:play:20
+wait wait wait
+pause                   # the pause menu
+down down accept        # give up?
+expect:play
+accept                  # yes
+expect:runend
+wait wait wait wait wait wait wait
+accept
+until:name:50
+accept
+until:scores:50
+back
+expect:main

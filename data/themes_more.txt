@@ -1,0 +1,3178 @@
+# The missions' own grounds: every mission flies over places of its own (docs/DATA.md, Themes). "like" takes over
+# everything of the theme it names, above all its houses, its foreground and its fleets; a key named here replaces it.
+
+# -------------------- Episode 1: Zenith Station, Pyra and its foundries --------------------
+
+theme hangar_docks
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  style slips
+  ground #1e222a #2a2f38 #3c434e #5a6370
+  glow #ffb050 0.4
+  props #6a6458
+
+theme station_spine
+  like station
+  style plating
+  relief 70
+  ground #20262c #2a3238 #38424a #50606a
+  glow #40c8ff 0.4
+  channels 0
+  fore girder 0.5 #4e5664
+  fore dust 0.3 #a8b4c8 450
+
+theme dock_ring
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  style decks
+  turn 0
+  ground #1c2028 #2a303a #3e4652 #5e6876
+  glow #60d8ff 0.4
+  fore girder 0.8 #3e4652 820
+
+theme slag_ring
+  like asteroid
+  rocks 0.7
+  scene rings
+  form 0.5 0.8
+  ground #4a3a30 #6a5444 #8a6e58 #b09070
+  glow #ffffff 0.3 #b08868
+  nebula #4a2414 #2a2030 0.35
+  planet #c8a070 0 0 0 0
+
+theme pyra_clouds
+  like asteroid
+  settle loose
+  sky #1c0602
+  fog #3a0c04 0.0010
+  sun -0.2 -0.95 -0.2
+  suncolor #ffd8a0 1.2
+  ambient #7a3a20 #2a0802
+  space 0
+  style clouds
+  fluid none
+  form 0.6 0.5 0.7
+  relief 60
+  ground #2a120a #6a3418 #9a5a30 #cc8c58
+  glow #ff6a20 0.35
+  trees 0 #3a5a2a
+  groundlight 0.45
+  fore cloud 0.6 #a86840 500
+  fore smoke 0.3 #3a1c12 420
+
+theme pyra_plains
+  like desert
+  settle loose
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #6e6458 #221a14
+  style regolith
+  form 0.8 0.3 0.6
+  relief 60
+  ground #241c1a #3c2e28 #58443a #7c6656
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.44
+  fore smoke 0.45 #3a2c24 420
+  fore dust 0.4 #8a6a50 650
+
+theme slag_plates
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  sky #121010
+  fog #2a1812 0.0012
+  sun -0.45 -0.8 -0.35
+  suncolor #e8d8c8 1.1
+  ambient #6a5a54 #2a1008
+  style slag
+  fluid none
+  form 0.5 0.8 0.8
+  relief 70
+  ground #181214 #2e2628 #4c4248 #84787c
+  glow #ff5a18 0.35
+  trees 0 #3a5a2a
+
+theme slag_sea
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  style rock
+  turn 0
+  relief 110
+  water 0.2 #ff4a0a 0.9
+
+theme slag_columns
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  style columns
+  fluid lava
+  form 0.9 0.7
+  relief 60
+  ground #14100e #2a2220 #443834 #6e5e54
+  water 0.12 #ff4a0a 0.9
+  trees 0 #3a2c22
+  fore smoke 0.7 #2e1e18 420
+  fore rock 0.3 #2a2220 950
+
+theme ash_dunes
+  like desert
+  sky #121010
+  fog #4a4340 0.0011
+  sun -0.45 -0.8 -0.35
+  suncolor #e8d8c8 1.1
+  ambient #706864 #241c18
+  style sand
+  relief 60
+  ground #3a3432 #544a46 #6e625c #948880
+  dunes 2.4
+  mesas 0
+  rivers 0
+  fore dust 0.8 #a09890 600
+  fore smoke 0.3 #4a4340 420
+
+theme ash_pass
+  like desert
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style canyon
+  form 0.6 0.5
+  relief 120
+  ground #3a221a #6a3e2c #94603e #c09064
+  rivers 0
+  trees 0 #4a4a2a
+  city 0
+  groundlight 0.44
+  fore dust 0.5 #a07858 600
+  fore rock 0.35 #6a3e2c 950
+
+theme sun_fields
+  like desert
+  structures every=79 group=3 gd_mirrorflower gd_trellis gd_seedbath gd_greenhouse gd_domes3 gd_orbs gd_obelisk gd_spinarms gd_watertank gd_house gd_sails gd_membrane gd_stalks gd_supply gd_weather gd_mast gd_greatcrystal gd_tower
+  structures every=47 group=4 gd_potrow gd_shard gd_pebble gd_lamp gd_panel gd_crates gd_fuelcells gd_dish
+  structures every=420 group=2 gd_flak gd_rockets gd_launchpad
+  landmark lm_sunfield lm_ringgate
+  settle loose
+  sky #18140e
+  fog #54443a 0.0008
+  sun -0.75 -0.5 -0.35
+  suncolor #ffe0b0 1.35
+  ambient #7c7470 #28201c
+  style solar
+  form 0.4 0.7 0.9
+  ground #4a3a2c #6c563e #8c7454 #b4a284
+  glow #ffb050 0.4 #60a0ff
+  rivers 0
+  trees 0 #5a5a34
+  city 0
+  groundlight 0.42
+  fore dust 0.35 #c09a6a 600
+
+theme casting_arcs
+  like foundry
+  settle loose
+  style arcs
+  fluid lava
+  form 0.4 0.7 0.9
+  relief 40
+  plates 0
+  ground #1a1410 #33281f #4e3e30 #7c6650
+  water -0.62 #ff5a10 0.9
+  glow #ff8a30 0.5 #ffd080
+  channels 0
+  trees 0 #3a5a2a
+  city 0
+
+theme casting_hall
+  like foundry
+  style foundry
+  relief 55
+  channels 0.6
+
+theme great_crucible
+  like foundry
+  style crucible
+  ground #1c1210 #2c1e1a #44302a #6a5044
+  water -0.6 #ff5a10 0.9
+  glow #ff7a30 0.55
+  fore smoke 0.7 #2a1a14 420
+
+theme ore_flats
+  like desert
+  settle loose
+  sky #1c140c
+  fog #6a5034 0.0007
+  sun -0.55 -0.7 -0.3
+  suncolor #fff0d0 1.4
+  ambient #8a7a68 #3a2a1a
+  style saltpan
+  form 0.4 0.3
+  turn 18
+  relief 40
+  ground #4c3c30 #74604c #9c8468 #c4b094
+  water -9 #6a3a2a
+  glow #b04838 0.35 #a07848
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.4
+
+theme kessa_sling
+  like desert
+  settle loose
+  sky #18140e
+  fog #54443a 0.0008
+  sun -0.75 -0.5 -0.35
+  suncolor #ffe0b0 1.35
+  ambient #7c7470 #28201c
+  style railyard
+  fluid none
+  form 0.7 0.7 0.9
+  ground #2a221c #46382c #665442 #94806a
+  glow #ff9040 0.4 #5080b0
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.46
+
+theme ore_quarry
+  like desert
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #6e6458 #221a14
+  style quarry
+  form 0.3
+  relief 130
+  ground #3c281e #684632 #8a6446 #b48c66
+  water -1.12 #7a3a18
+  glow #ff9040 0.3
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.44
+
+theme port_field
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  settle loose
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #6e6458 #221a14
+  style airfield
+  fluid none
+  form 0.7 0.9 0.4
+  plates 0
+  ground #262a2c #3e4446 #585e60 #8a908e
+  glow #ffb030 0.35
+  trees 0 #5a5e46
+  groundlight 0.5
+  fore smoke 0.35 #3a3630 420
+  fore girder 0.3 #4e5664
+
+theme directorate_blocks
+  like station
+  structures every=71 group=3 dt_eagle dt_eye dt_obelisk dt_ziggurat dt_watchtower dt_radar dt_parade dt_warehouse dt_helipad dt_habitat dt_antennas dt_lattice_tower dt_tank dt_shuttle dt_domes3 dt_silos3 dt_uplink dt_relaypylon
+  structures every=43 group=4 dt_barrier dt_lamp dt_drone dt_crates dt_dish dt_fuelcells dt_drums dt_panel
+  structures every=380 group=2 dt_flak dt_rockets dt_launchpad
+  landmark lm_memorial lm_airbase lm_drydock
+  settle loose
+  sky #0c1014
+  fog #3a444c 0.0012
+  sun -0.3 -0.9 -0.3
+  suncolor #d0d8e0 1.05
+  ambient #6a7480 #1a1e22
+  style quarters
+  fluid none
+  form 0.6 0.9 0.6
+  plates 0
+  ground #26282e #40444c #60656c #949a9e
+  water -9 #1a4a5a
+  glow #ffc060 0.3
+  trees 0 #44543a
+  windows 0.7
+  props #6a6e74
+  groundlight 0.5
+  fore smoke 0.3 #3a3630 420
+
+theme obedience_berth
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style hull
+  ground #2a2c34 #3e424c #585e6a #808894
+  glow #ff6040 0.35
+  paint 0.3
+
+theme magma_isles
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle town
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #7a5a48 #2a1008
+  style island
+  relief 100
+  scale 0.003
+  ground #241a16 #1c1614 #2e2622 #54443a
+  water 0.3 #ff5210 0.9
+  trees 0 #2a1c14
+  fore smoke 0.5 #2e1e18 420
+  fore dust 0.5 #7a4a30 650
+
+theme cooling_basins
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  style basins
+  form 0.5 0.6 0.9
+  ground #1c1a1a #34302e #504a46 #80766e
+  water -9 #8a2c08
+  glow #ff8a30 0.4 #ffc060
+  trees 0 #3a3426
+  groundlight 0.5
+
+theme sinter_springs
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle colony
+  style springs
+  fluid water
+  form 0.75 0.9
+  relief 40
+  ground #2a1a14 #4e3428 #74523e #a07c5e
+  water -9 #c04408
+  glow #ff7a20 0.5 #ffb040
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore smoke 0.7 #5a4438 420
+
+theme outer_tanks
+  like foundry
+  settle loose
+  sky #0c1014
+  fog #3a444c 0.0012
+  sun -0.3 -0.9 -0.3
+  suncolor #d0d8e0 1.05
+  ambient #6a7480 #1a1e22
+  style tankfarm
+  fluid none
+  form 0.6 0.6 0.9
+  plates 0
+  ground #22242a #3c3e44 #5e6066 #90928f
+  glow #ff9030 0.5
+  channels 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.5
+  fore smoke 0.7 #2c2c30 420
+
+theme flare_works
+  like foundry
+  settle loose
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style pipes
+  fluid none
+  form 0.7 0.8 0.8
+  plates 0
+  ground #1e1a20 #342e36 #524850 #827480
+  glow #ff7020 0.6 #ffd070
+  channels 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.52
+  fore smoke 0.7 #2c2026 420
+  fore girder 0.5 #4a3c34 800
+
+theme clinker_ridge
+  like foundry
+  settle loose
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style scrap
+  relief 60
+  ground #16161c #2a2a32 #44444e #6c6c78
+  glow #ff6a20 0.55
+  groundlight 0.54
+  fore rock 0.4 #2a2a32 950
+  fore smoke 0.4 #22222a 420
+
+theme forge_heart
+  like foundry
+  settle loose
+  style core
+  relief 45
+  ground #1c1210 #2e2018 #463022 #6c4e38
+  water -0.6 #ff6a18 0.9
+  glow #ffa040 0.6
+
+theme ingot_rows
+  like foundry
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style stacks
+  relief 40
+  ground #1c1e24 #32343c #50525c #7c7e88
+  glow #ff9030 0.7
+  paint 0.1
+  fore smoke 0.5 #2a2428 420
+  fore girder 0.6 #44464e 800
+
+theme converter_lids
+  like foundry
+  settle loose
+  suncolor #ffb090 1.15
+  ambient #62302c #200806
+  style vaults
+  relief 55
+  ground #1c0e0e #34191a #522a2a #7c4642
+  glow #ff5020 0.7
+  props #5a3634
+
+theme vulcan_shaft
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  style gorge
+  fluid lava
+  form 0 0.4 0.9
+  relief 120
+  ground #1c1412 #34261f #503c30 #7c6250
+  water 0.12 #ff4a0a 0.9
+  glow #ffa040 0.5
+  trees 0 #3a5a2a
+  fore rock 0.6 #34261f 950
+  fore smoke 0.3 #2e1e18 420
+
+theme black_glass
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  suncolor #d8dcf0 1.1
+  ambient #4a4a5c #200c08
+  style shards
+  fluid none
+  form 0.5 0.6
+  relief 70
+  ground #08090e #161a24 #303846 #7c8698
+  glow #ff5020 0.5
+  trees 0 #3a5a2a
+
+theme sealed_smelter
+  like lava
+  structures every=82 group=3 lv_steamtap lv_watertank lv_causeway lv_tank lv_forgeisle lv_heatwall lv_warehouse lv_silos3 lv_minehead lv_habitat lv_radar lv_shuttle lv_domes3 lv_conveyor lv_lattice_tower lv_oreheap lv_gastanks lv_watchtower
+  structures every=50 group=4 lv_shardfence lv_drums lv_pallet lv_barrier lv_valve lv_lamp lv_crates lv_shard
+  structures every=440 group=2 lv_flak lv_rockets lv_launchpad
+  settle loose
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style ruins
+  fluid none
+  form 0.3
+  relief 50
+  ground #1a1818 #302e2e #4c4a4a #78747a
+  glow #ff7a30 0.4
+  trees 0 #3a5a2a
+  groundlight 0.54
+  fore smoke 0.5 #22242a 420
+  fore dust 0.4 #6a6a74 650
+
+theme glass_dunes
+  like desert
+  structures every=79 group=3 gd_mirrorflower gd_trellis gd_seedbath gd_greenhouse gd_domes3 gd_orbs gd_obelisk gd_spinarms gd_watertank gd_house gd_sails gd_membrane gd_stalks gd_supply gd_weather gd_mast gd_greatcrystal gd_tower
+  structures every=47 group=4 gd_potrow gd_shard gd_pebble gd_lamp gd_panel gd_crates gd_fuelcells gd_dish
+  structures every=420 group=2 gd_flak gd_rockets gd_launchpad
+  landmark lm_sunfield lm_ringgate
+  settle loose
+  sky #141420
+  fog #5a4a5c 0.0009
+  sun 0.75 -0.5 -0.3
+  suncolor #ffd0b0 1.25
+  ambient #7a7a98 #221c28
+  style glass
+  form 0.5 0.6 0.7
+  relief 60
+  ground #5a4030 #7c5c44 #9c7a58 #c4a47c
+  water -9 #0e3a40
+  glow #60e8d0 0.5 #ff70c0
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.42
+  fore dust 0.4 #d0b090 600
+
+theme crystal_beds
+  like desert
+  structures every=79 group=3 gd_mirrorflower gd_trellis gd_seedbath gd_greenhouse gd_domes3 gd_orbs gd_obelisk gd_spinarms gd_watertank gd_house gd_sails gd_membrane gd_stalks gd_supply gd_weather gd_mast gd_greatcrystal gd_tower
+  structures every=47 group=4 gd_potrow gd_shard gd_pebble gd_lamp gd_panel gd_crates gd_fuelcells gd_dish
+  structures every=420 group=2 gd_flak gd_rockets gd_launchpad
+  landmark lm_sunfield lm_ringgate
+  settle loose
+  sky #141420
+  fog #5a4a5c 0.0009
+  sun 0.75 -0.5 -0.3
+  suncolor #ffd0b0 1.25
+  ambient #7a7a98 #221c28
+  style needles
+  fluid none
+  form 0.6 0.6
+  relief 60
+  ground #3c2440 #6a4470 #9a78a0 #d0b4d4
+  glow #ff70d0 0.5 #60e8d0
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.4
+  fore dust 0.35 #d8a8d0 550
+
+theme gardeners_grove
+  like desert
+  structures every=79 group=3 gd_mirrorflower gd_trellis gd_seedbath gd_greenhouse gd_domes3 gd_orbs gd_obelisk gd_spinarms gd_watertank gd_house gd_sails gd_membrane gd_stalks gd_supply gd_weather gd_mast gd_greatcrystal gd_tower
+  structures every=47 group=4 gd_potrow gd_shard gd_pebble gd_lamp gd_panel gd_crates gd_fuelcells gd_dish
+  structures every=420 group=2 gd_flak gd_rockets gd_launchpad
+  landmark lm_sunfield lm_ringgate
+  settle loose
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style geodes
+  form 0.8 0.8
+  relief 50
+  ground #3a2a26 #5c443c #806658 #b09a88
+  glow #ff60c0 0.6 #60e8d0
+  rivers 0
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.44
+  fore dust 0.35 #d8a8d0 550
+
+# -------------------- Episode 2: Thalassa, the ocean world --------------------
+
+theme surf_bays
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_reefcrown lm_platform
+  style island
+  relief 90
+  scale 0.003
+
+theme tide_flats
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_reefcrown lm_platform
+  settle colony
+  style mudflat
+  fluid water
+  form 0.7 1
+  relief 40
+  ground #3a3028 #5a4c3c #7a6a52 #b0a080
+  water -0.42 #1c3c44 0
+  trees 0 #4a6a34
+  city 0
+  groundlight 0.46
+  fore mist 0.3 #c8d8e4 300
+  fore cloud 0.3 #ffffff 520
+
+theme fishing_grounds
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_reefcrown lm_platform
+  settle fleet
+  sky #041012
+  fog #0c3034 0.0012
+  sun -0.5 -0.75 -0.35
+  suncolor #d8fff4 1.1
+  ambient #4a7c7c #0c2024
+  style kelp
+  fluid water
+  form 0.8 0.6
+  turn 20
+  relief 90
+  ground #4a4030 #7a6c4c #a08c60 #c8bc98
+  water 0 #083a44 0
+  glow #ff8040 0.4
+  trees 0.4 #4a5a1e
+  city 0
+  fore cloud 0.35 #ffffff 520
+
+theme corvina_pontoons
+  like city
+  settle loose
+  sky #141420
+  fog #5a4a5c 0.0009
+  sun 0.75 -0.5 -0.3
+  suncolor #ffd0b0 1.25
+  ambient #7a7a98 #221c28
+  style pontoon
+  fluid water
+  form 0.75 0.7 0.9
+  relief 20
+  ground #343a40 #525a62 #747c82 #a8b0b4
+  water 0 #0c3450
+  glow #ff9050 0.35 #50a0c0
+  rivers 0
+  trees 0 #3a6a3a
+  city 0
+  groundlight 0.46
+
+theme corvina_basins
+  like city
+  settle loose
+  sky #141420
+  fog #5a4a5c 0.0009
+  sun 0.75 -0.5 -0.3
+  suncolor #ffd0b0 1.25
+  ambient #7a7a98 #221c28
+  style basins
+  form 0.6 0.1 0.9
+  ground #2a3034 #485258 #6a767c #a4aeb0
+  water -9 #14506a
+  glow #ffb060 0.35 #60c0e0
+  rivers 0
+  trees 0 #3e6e3e
+  city 0
+  groundlight 0.48
+
+theme corvina_oldtown
+  like city
+  structures every=64 group=3 mk_court mk_bazaar mk_washlines mk_stalls mk_house mk_tower mk_warehouse mk_watertank mk_habitat mk_gatetower mk_silos3 mk_mast mk_watchtower mk_obelisk mk_antennas mk_train mk_greenhouse mk_turbine mk_supply
+  structures every=38 group=4 mk_barrow mk_crates mk_drums mk_lamp mk_barrier mk_panel mk_dish mk_pallet
+  structures every=340 group=2 mk_flak mk_rockets mk_launchpad
+  settle loose
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style oldtown
+  fluid none
+  form 0.5 0.8
+  ground #2a2624 #5a3a2c #7a5240 #a89480
+  glow #ffb060 0.35 #6a8a9a
+  rivers 0
+  trees 0 #3a5a2e
+  city 0
+  windows 0.8
+  groundlight 0.48
+
+theme storm_belt
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  style island
+  relief 120
+  water 0.34 #071c30 0
+  waves 1.8
+
+theme storm_cliffs
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_wreck lm_launchpad
+  settle loose
+  style columns
+  fluid water
+  form 0.9 0.8
+  relief 60
+  ground #181c20 #2c3238 #4a5058 #7a8088
+  water -9 #0a2a38 0
+  trees 0 #34503a
+  groundlight 0.52
+
+theme lumen_harbour
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  settle loose
+  style port
+  fluid water
+  form 0.8 0.8 0.9
+  relief 20
+  ground #282c32 #424a52 #606a74 #9aa2a8
+  water 0 #0a2436
+  glow #ffb050 0.5 #60c0ff
+  trees 0 #2e5a40
+  clouds #8a96a6 0.4
+  groundlight 0.5
+  fore rain 0.4 #a8bcd8 600
+  fore mist 0.4 #6a7a8a 300
+
+theme weed_sea
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_reefcrown lm_platform
+  settle loose
+  sky #0a1420
+  fog #34506c 0.0008
+  sun -0.5 -0.75 -0.35
+  suncolor #fff6e8 1.35
+  ambient #7890b0 #1a2838
+  style lilies
+  fluid water
+  form 0.5 0.2 0.3
+  relief 30
+  ground #3a3a1e #545426 #707034 #96925a
+  water 0 #0c3a4a 0
+  glow #ffd070 0.3 #a0f0ff
+  trees 0 #5e6a24
+  city 0
+  groundlight 0.46
+
+theme mother_reef
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_reefcrown lm_platform
+  settle fleet
+  style reef
+  fluid water
+  form 0.7 0.6 0.5
+  relief 70
+  ground #4a3058 #7a4a78 #b088a0 #d8c0cc
+  water 0 #0a3c68 0
+  glow #ff60d0 0.45
+  trees 0 #2a6a5a
+  city 0
+  fore cloud 0.3 #ffffff 520
+
+theme tide_basins
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_wreck lm_launchpad
+  settle colony
+  sky #0a1420
+  fog #34506c 0.0008
+  sun -0.5 -0.75 -0.35
+  suncolor #fff6e8 1.35
+  ambient #7890b0 #1a2838
+  style saltpan
+  form 0.6 0.8
+  turn 18
+  relief 40
+  ground #34342c #545648 #7c7e68 #aeac90
+  water -9 #1a6a74
+  glow #3a9a8a 0.4 #c0704a
+  trees 0 #3a5a2a
+  city 0
+  groundlight 0.42
+  fore mist 0.3 #c8d8e4 300
+  fore cloud 0.35 #ffffff 520
+
+theme nerissa_docks
+  like ocean
+  structures every=112 group=3 sa_rotunda sa_cratepile sa_habitat sa_stairwell sa_fallencolumn sa_supply sa_warehouse sa_gastanks sa_shuttle sa_domes3 sa_obelisk sa_watchtower sa_radar sa_shelfstreet sa_tank sa_lattice_tower sa_orbs
+  structures every=68 group=4 sa_drums sa_lamp sa_book sa_crates sa_barrier sa_fuelcells
+  structures every=600 group=2 sa_flak sa_rockets sa_launchpad
+  landmark lm_drydock lm_greatindex
+  settle loose
+  sky #0a1420
+  fog #34506c 0.0008
+  sun -0.5 -0.75 -0.35
+  suncolor #fff6e8 1.35
+  ambient #7890b0 #1a2838
+  style slips
+  fluid none
+  relief 40
+  ground #26302e #3c4846 #586462 #869290
+  glow #ffb050 0.4
+  trees 0 #2a5228
+  props #8a9490
+  groundlight 0.5
+  fore girder 0.5 #4a5654 800
+  fore mist 0.3 #c8d8e4 300
+
+theme organ_pipes
+  like ocean
+  structures every=112 group=3 rf_nethouse rf_clamgarden rf_habitat rf_tubeorgan rf_shell rf_pustules rf_supply rf_gastanks rf_membrane rf_domes3 rf_stalks rf_radar rf_watchtower rf_fanhall rf_tank rf_rootknot rf_weather
+  structures every=68 group=4 rf_seafloat rf_drums rf_fungus rf_pebble rf_lamp rf_spore
+  structures every=600 group=2 rf_flak rf_rockets rf_launchpad
+  landmark lm_deeporgan lm_wreck
+  settle loose
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style pipes
+  fluid none
+  form 0.8 0.7 0.8
+  ground #1c2c30 #30484c #4c6a6c #86a2a0
+  glow #ff60d0 0.45 #60e0ff
+  trees 0 #3a5a2a
+  city 0
+  props #7a9490
+  clouds #ffffff 0
+  groundlight 0.58
+  fore girder 0.4 #30484c 800
+
+theme thalassa_day
+  like space
+  scene limb
+  form 0 0 0.6
+  glow #ffb060 0.3 #4a7a40
+  nebula #12304a #1a2a50 0.35
+  planet #1c5a8a 0 0 0 0
+
+theme thalassa_night
+  like space
+  scene limb
+  form 1 0.66 0.6
+  glow #ffb060 0.35 #4a7a40
+  nebula #1a1a40 #0e2a4a 0.4
+  planet #4a4a6a 0 0 0 0
+
+theme north_floes
+  like ice
+  settle fleet
+  style floes
+  fluid water
+  form 0.5 0.5
+  relief 20
+  ground #2a5470 #5c90ac #98b2c6 #ccd8e2
+  water 0 #06182a 0
+  trees 0 #3a5a2a
+  groundlight 0.38
+
+theme north_pack
+  like ice
+  style packice
+  fluid none
+  form 0.5 0.6 0.9
+  relief 40
+  ground #1c3a54 #3c6484 #84a0b8 #bccede
+  glow #40e0ff 0.5
+  trees 0 #3a5a2a
+  groundlight 0.34
+  fore snow 0.7 #eef4ff 600
+
+theme frozen_leads
+  like ice
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style ice
+  relief 90
+  leads 0.5
+  groundlight 0.36
+  fore snow 0.8 #dce6f4 600
+  fore mist 0.3 #a0b4cc 300
+
+theme hundred_markets
+  like city
+  structures every=64 group=3 mk_court mk_bazaar mk_washlines mk_stalls mk_house mk_tower mk_warehouse mk_watertank mk_habitat mk_gatetower mk_silos3 mk_mast mk_watchtower mk_obelisk mk_antennas mk_train mk_greenhouse mk_turbine mk_supply
+  structures every=38 group=4 mk_barrow mk_crates mk_drums mk_lamp mk_barrier mk_panel mk_dish mk_pallet
+  structures every=340 group=2 mk_flak mk_rockets mk_launchpad
+  settle loose
+  sky #18140e
+  fog #54443a 0.0008
+  sun -0.75 -0.5 -0.35
+  suncolor #ffe0b0 1.35
+  ambient #7c7470 #28201c
+  style bazaar
+  fluid none
+  form 0.4 0.9 0.8
+  ground #2a2420 #4c4238 #74685a #a89880
+  water -9 #1a4a6a
+  glow #ff7040 0.35 #40b0a0
+  rivers 0
+  trees 0 #3a6a3a
+  city 0
+  groundlight 0.46
+
+theme marisol_towers
+  like city
+  settle loose
+  sky #18140e
+  fog #54443a 0.0008
+  sun -0.75 -0.5 -0.35
+  suncolor #ffe0b0 1.35
+  ambient #7c7470 #28201c
+  style towers
+  fluid none
+  form 0.6 0.6 0.5
+  ground #22262e #3a4048 #565e6a #949ea8
+  water -9 #1a4a6a
+  glow #60c0ff 0.3
+  rivers 0
+  trees 0 #2e5a34
+  city 0
+  groundlight 0.48
+
+theme marisol_squares
+  like city
+  structures every=64 group=3 mk_court mk_bazaar mk_washlines mk_stalls mk_house mk_tower mk_warehouse mk_watertank mk_habitat mk_gatetower mk_silos3 mk_mast mk_watchtower mk_obelisk mk_antennas mk_train mk_greenhouse mk_turbine mk_supply
+  structures every=38 group=4 mk_barrow mk_crates mk_drums mk_lamp mk_barrier mk_panel mk_dish mk_pallet
+  structures every=340 group=2 mk_flak mk_rockets mk_launchpad
+  settle loose
+  sky #160c10
+  fog #4c2c30 0.0010
+  sun -0.85 -0.4 -0.2
+  suncolor #ffb070 1.3
+  ambient #7a5a68 #1e1014
+  style weave
+  relief 30
+  ground #342c2a #4c4240 #6a5e58 #968a80
+  glow #ffb070 0.45
+  props #6a5e58
+  groundlight 0.48
+
+theme polar_needles
+  like storm
+  structures every=105 group=3 pl_sledgetrain pl_radome pl_drillrig pl_weather pl_radar pl_watchtower pl_domecamp pl_habitat pl_warehouse pl_silos3 pl_turbine pl_helipad pl_tank pl_shuttle pl_lattice_tower pl_antennas pl_supply
+  structures every=63 group=4 pl_flagline pl_drums pl_crates pl_lamp pl_barrier pl_fuelcells
+  structures every=560 group=2 pl_flak pl_rockets pl_launchpad
+  landmark lm_airbase lm_wreck lm_launchpad
+  settle loose
+  sky #04060c
+  fog #101826 0.0012
+  sun -0.5 -0.7 -0.5
+  suncolor #90a4d4 0.75
+  ambient #3a4668 #080a12
+  style needles
+  fluid none
+  form 0.6 0.6
+  relief 60
+  ground #0e2238 #264a6a #587c9a #9ab4c8
+  trees 0 #3a5a2a
+  clouds #6a7c94 0.4
+  lightning 0
+  groundlight 0.46
+  fore snow 0.8 #c8d8ec 600
+  fore cloud 0.3 #6a7a90 480
+
+theme polar_tundra
+  like storm
+  structures every=105 group=3 pl_sledgetrain pl_radome pl_drillrig pl_weather pl_radar pl_watchtower pl_domecamp pl_habitat pl_warehouse pl_silos3 pl_turbine pl_helipad pl_tank pl_shuttle pl_lattice_tower pl_antennas pl_supply
+  structures every=63 group=4 pl_flagline pl_drums pl_crates pl_lamp pl_barrier pl_fuelcells
+  structures every=560 group=2 pl_flak pl_rockets pl_launchpad
+  landmark lm_airbase lm_wreck lm_launchpad
+  settle colony
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style tundra
+  fluid none
+  form 0.4 0.6
+  relief 50
+  ground #1c2028 #343c44 #4c565c #8c98a4
+  water -9 #0c2234
+  trees 0 #3a4a40
+  clouds #6a7c94 0.3
+  lightning 0
+  groundlight 0.46
+  fore snow 0.7 #c8d8ec 600
+
+theme northwatch_dock
+  like storm
+  structures every=105 group=3 pl_sledgetrain pl_radome pl_drillrig pl_weather pl_radar pl_watchtower pl_domecamp pl_habitat pl_warehouse pl_silos3 pl_turbine pl_helipad pl_tank pl_shuttle pl_lattice_tower pl_antennas pl_supply
+  structures every=63 group=4 pl_flagline pl_drums pl_crates pl_lamp pl_barrier pl_fuelcells
+  structures every=560 group=2 pl_flak pl_rockets pl_launchpad
+  landmark lm_airbase lm_wreck lm_launchpad
+  settle loose
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style decks
+  fluid none
+  relief 40
+  ground #1a222a #2a3640 #40505c #64788a
+  glow #ffb050 0.5
+  clouds #6a7c94 0.25
+  lightning 0
+  groundlight 0.5
+  fore snow 0.6 #c8d8ec 600
+  fore girder 0.5 #40505c 800
+
+theme surge_sea
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  settle fleet
+  style swell
+  fluid water
+  form 0.7 0.7
+  relief 20
+  water 0 #0c2c3c 0
+  glow #40c0ff 0.2 #2a8a80
+  trees 0 #3a5a2a
+  clouds #8a96a6 0.5
+  groundlight 0.5
+
+theme corvina_surge
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  settle town
+  style city
+  relief 25
+  scale 0.002
+  ridge 0
+  ground #262a30 #32383e #42484e #5e656c
+  water -0.4 #0a2238 0
+  waves 1.2
+  glow #ffd890 0.2
+  rivers 1.4
+  trees 0 #2a4a2a
+  city 0.8
+  windows 0.9
+  props #5a6474
+  clouds #8a96a6 0.6
+  groundlight 0.48
+
+theme surge_night
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  settle fleet
+  sky #04060c
+  fog #101826 0.0012
+  sun -0.5 -0.7 -0.5
+  suncolor #90a4d4 0.75
+  ambient #3a4668 #080a12
+  style swell
+  fluid water
+  form 1 1
+  relief 20
+  water 0 #08202c 0
+  glow #60d0ff 0.3 #3aa090
+  trees 0 #3a5a2a
+  clouds #6a7890 0.5
+  lightning 1
+  groundlight 0.56
+  fore rain 0.9 #a8bcd8 600
+  fore cloud 0.5 #56627a 480
+
+theme sunken_archive
+  like ocean
+  structures every=112 group=3 sa_rotunda sa_cratepile sa_habitat sa_stairwell sa_fallencolumn sa_supply sa_warehouse sa_gastanks sa_shuttle sa_domes3 sa_obelisk sa_watchtower sa_radar sa_shelfstreet sa_tank sa_lattice_tower sa_orbs
+  structures every=68 group=4 sa_drums sa_lamp sa_book sa_crates sa_barrier sa_fuelcells
+  structures every=600 group=2 sa_flak sa_rockets sa_launchpad
+  landmark lm_greatindex lm_platform
+  settle fleet
+  sky #041012
+  fog #0c3034 0.0012
+  sun -0.5 -0.75 -0.35
+  suncolor #d8fff4 1.1
+  ambient #4a7c7c #0c2024
+  style drowned
+  fluid water
+  form 0.4 0.5
+  relief 40
+  ground #4a4a44 #6e6a5c #8e866e #bcb498
+  water 0 #0a3c54
+  glow #ff8060 0.3 #e0c060
+  trees 0 #2a5a3a
+  city 0
+  fore mist 0.35 #a8d0d0 300
+
+theme reading_rooms
+  like ocean
+  structures every=112 group=3 sa_rotunda sa_cratepile sa_habitat sa_stairwell sa_fallencolumn sa_supply sa_warehouse sa_gastanks sa_shuttle sa_domes3 sa_obelisk sa_watchtower sa_radar sa_shelfstreet sa_tank sa_lattice_tower sa_orbs
+  structures every=68 group=4 sa_drums sa_lamp sa_book sa_crates sa_barrier sa_fuelcells
+  structures every=600 group=2 sa_flak sa_rockets sa_launchpad
+  landmark lm_greatindex lm_wreck
+  settle loose
+  sky #041012
+  fog #0c3034 0.0012
+  sun -0.5 -0.75 -0.35
+  suncolor #d8fff4 1.1
+  ambient #4a7c7c #0c2024
+  style stacks
+  fluid none
+  relief 45
+  ground #2c3c3a #46605a #648078 #96aca0
+  glow #ff70d0 0.4
+  trees 0 #2a5a3a
+  paint 0.2
+  props #8aa098
+  groundlight 0.46
+
+theme ilse_wall
+  like storm
+  settle loose
+  style clouds
+  fluid none
+  form 0.4 1 0.9
+  relief 60
+  ground #141a22 #2c3642 #4c5866 #7e8c9c
+  glow #a0c0ff 0.3
+  trees 0 #3a5a2a
+  clouds #8a96a6 0.3
+  lightning 1
+  groundlight 0.55
+  structures every=600
+
+theme ilse_eye
+  like storm
+  structures every=105 group=3 sm_breakwater sm_rodfield sm_diver sm_radar sm_lattice_tower sm_supply sm_windkeel sm_habitat sm_warehouse sm_gastanks sm_weather sm_turbine sm_helipad sm_shuttle sm_domes3 sm_watertank sm_antennas
+  structures every=63 group=4 sm_chainblock sm_lamp sm_crates sm_drums sm_barrier sm_dish
+  structures every=560 group=2 sm_flak sm_rockets sm_launchpad
+  landmark lm_stormcrown lm_platform
+  settle fleet
+  sky #0a1420
+  fog #34506c 0.0008
+  sun -0.5 -0.75 -0.35
+  suncolor #fff6e8 1.35
+  ambient #7890b0 #1a2838
+  style swell
+  fluid water
+  form 0.2 0.15
+  relief 20
+  water 0 #0e4c60 0
+  glow #60e0ff 0.25 #40a0a0
+  trees 0 #3a5a2a
+  clouds #ffffff 0.15
+  lightning 0
+  groundlight 0.5
+  fore cloud 0.3 #ffffff 520
+
+# -------------------- Episode 3: Shatter's Edge, the asteroid belt --------------------
+
+theme borer_rubble
+  like asteroid
+  rocks 0.9
+
+theme eaten_rock
+  like asteroid
+  settle loose
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  space 0
+  style regolith
+  form 0.8 0.2 0.4
+  relief 60
+  ground #2c2826 #48423c #686058 #9a9084
+  glow #ff50d0 0.3
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore rock 0.5 #6a5e52
+  fore dust 0.35 #9a8e80 500
+
+theme iron_ring
+  like asteroid
+  rocks 0.6
+  scene rings
+  form 0.6 0.5
+  glow #ffe0c0 0.3 #8a7868
+  nebula #3a2a20 #1a2a40 0.4
+  planet #c8a070 0 0 0 0
+
+theme heap_seven_pit
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  style quarry
+  form 0.3
+  relief 130
+  plates 0
+  ground #2a2624 #48403a #6a5e54 #968878
+  water -1.12 #3a3228
+  glow #ffb040 0.35
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore girder 0.4 #4e4a44
+  fore dust 0.4 #9a8e80 500
+  fore rock 0.3 #48403a
+
+theme heap_seven_ore
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style scrap
+  relief 50
+  ground #241e1c #3a322c #544a40 #7e7060
+  glow #ffb040 0.4
+  fore girder 0.6 #54483c
+  fore dust 0.35 #9a8e80 500
+
+theme heap_seven_mill
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style core
+  fluid lava
+  relief 45
+  ground #1c1e22 #2c3034 #44484c #6c7276
+  water -0.6 #a03a08 0.5
+  glow #ffb040 0.5
+
+theme hunting_grounds
+  like space
+  scene galaxy
+  form 0.6 0.7 0.8
+  glow #ff80a0 0.3
+  nebula #1a1a40 #3a1a3a 0.4
+  planet #c8a070 0 0 0 0
+
+theme tracker_comet
+  like space
+  scene comet
+  form 0.5 0.8
+  glow #60a0ff 0.3 #ffd0a0
+  nebula #102a4a #1a1a3a 0.4
+  planet #c8a070 0 0 0 0
+
+theme snatcher_pillars
+  like nebula
+  rocks 0.15
+  scene pillars
+  form 0.6 0.9
+  glow #ffa060 0.3
+  nebula #3a1a3a #1e5a72 0.7
+
+theme odile_shaft
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle loose
+  sky #0e0806
+  fog #2a120a 0.0014
+  sun -0.35 -0.85 -0.35
+  suncolor #ffc890 1.2
+  ambient #5a4038 #1a0c08
+  style gorge
+  form 0 0.5 0.9
+  relief 120
+  plates 0
+  ground #1c1816 #36302a #544a40 #847666
+  glow #ffc060 0.5
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore girder 0.4 #4a4238
+  fore rock 0.6 #36302a 950
+  fore dust 0.3 #9a8e80 500
+
+theme odile_geodes
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle loose
+  sky #0e0806
+  fog #2a120a 0.0014
+  sun -0.35 -0.85 -0.35
+  suncolor #ffc890 1.2
+  ambient #5a4038 #1a0c08
+  style geodes
+  form 0.8 0.7
+  relief 50
+  plates 0
+  ground #1c1a16 #38332a #5a5244 #948872
+  glow #40d8c8 0.6 #ffb050
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore rock 0.6 #38332a 950
+  fore dust 0.3 #9a9080 500
+
+theme ore_bunker
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle loose
+  sky #0e0806
+  fog #2a120a 0.0014
+  sun -0.35 -0.85 -0.35
+  suncolor #ffc890 1.2
+  ambient #5a4038 #1a0c08
+  style tankfarm
+  form 0.8 0.8 0.9
+  plates 0
+  ground #22201e #3c3834 #5a544c #8a8274
+  glow #ff9030 0.45
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme borer_web
+  like asteroid
+  rocks 0.7
+  scene web
+  form 0.5 0.8 0.5
+  glow #ff60d0 0.3 #60e0ff
+  nebula #2a1a4a #4a3a5a 0.45
+  planet #c8a070 0 0 0 0
+
+theme hollow_rock
+  like asteroid
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  space 0
+  style rock
+  relief 110
+  scale 0.0038
+  ridge 0.8
+  ground #262220 #403a36 #605850 #90867a
+  craters 0.7
+  crystals 0.5 #ff60d0 #60e0ff
+  groundlight 0.46
+  fore rock 0.7 #605850
+  fore dust 0.35 #9a8e80 500
+
+theme queens_burrow
+  like asteroid
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  space 0
+  style comb
+  fluid none
+  form 0.6 0.4 0.7
+  relief 70
+  ground #1c1612 #3a2e26 #5c4c3e #8c7c6a
+  glow #ff60d0 0.6
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore rock 0.5 #3a2e26
+  fore dust 0.35 #a09080 500
+
+theme ash_veil
+  like nebula
+  rocks 0.35
+  ground #3a3638 #585254 #787072 #a09a98
+  nebula #3a3436 #5a5450 0.85
+  stars 0.5
+  fore mist 0.6 #6a6462 350
+  fore dust 0.5 #8a8480 550
+
+theme veil_thunder
+  like nebula
+  rocks 0
+  scene thunder
+  form 0.7 0.8
+  glow #a0a0ff 0.3
+  nebula #2a2438 #4a4458 0.65
+  stars 0.5
+  fore mist 0.5 #5a5468 350
+
+theme observatory_sky
+  like nebula
+  rocks 0.1
+  scene cluster
+  form 0.8 0.7
+  glow #a0c8ff 0.3
+  nebula #3a2a50 #5a4a70 0.4
+  fore rock 0.2 #605070
+  fore dust 0.35 #a098b8 550
+
+theme aster_field
+  like space
+  scene graves
+  form 0.8 0.6
+  glow #ff9040 0.3
+  nebula #1a2438 #2a1a2a 0.4
+  planet #c8a070 0 0 0 0
+  fore rock 0.3 #3a3e48
+
+theme aster_line
+  like space
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  space 0
+  style wrecks
+  size 0.72
+  relief 45
+  ground #1c2026 #2a3038 #40464e #666e76
+  glow #ff8a30 0.4
+  props #5a626c
+  groundlight 0.5
+  fore rock 0.4 #40464e
+  fore dust 0.35 #8c98b4 600
+
+theme aster_flagship
+  like space
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  space 0
+  style hull
+  relief 40
+  ground #262c34 #3a424c #545e6a #7c8692
+  glow #ff60d0 0.35
+  paint 0.3
+  props #5a626c
+  groundlight 0.48
+  fore girder 0.6 #545e6a
+  fore dust 0.3 #8c98b4 600
+
+theme crystal_vein
+  like lattice
+  settle loose
+  style gorge
+  form 1 0.5 0.9
+  relief 110
+  ground #100c1a #241c36 #403460 #8a78b8
+  glow #c060ff 0.5 #60e0ff
+  trees 0 #3a5a2a
+  fore rock 0.4 #241c36 950
+  fore dust 0.3 #8a7aa8 450
+
+theme singing_chamber
+  like lattice
+  structures every=75 group=3 bs_listener bs_mindstone bs_obelisk bs_carillon bs_orbs bs_spinarms bs_gate bs_lattice_tower bs_radar bs_domes3 bs_membrane bs_antennas bs_shell bs_supply bs_tank bs_watchtower bs_mast bs_sails
+  structures every=45 group=4 bs_shard bs_pebble bs_lamp bs_fuelcells bs_dish bs_crates bs_barrier
+  structures every=400 group=2 bs_emitter bs_flak bs_launchpad
+  landmark lm_stonebell lm_colossus lm_ringgate
+  settle loose
+  sky #0c1420
+  fog #2a3a4c 0.0009
+  sun -0.5 -0.7 -0.4
+  suncolor #f0f8ff 1.3
+  ambient #90a8c8 #2a3448
+  style needles
+  fluid none
+  form 0.6 0.7
+  relief 60
+  ground #142434 #30506a #6a8ca4 #a8c4d4
+  glow #ff60d0 0.6 #60e0ff
+  trees 0 #3a5a2a
+  groundlight 0.4
+  fore dust 0.4 #a0c0d8 450
+
+theme bellstone_gate
+  like lattice
+  structures every=75 group=3 bs_listener bs_mindstone bs_obelisk bs_carillon bs_orbs bs_spinarms bs_gate bs_lattice_tower bs_radar bs_domes3 bs_membrane bs_antennas bs_shell bs_supply bs_tank bs_watchtower bs_mast bs_sails
+  structures every=45 group=4 bs_shard bs_pebble bs_lamp bs_fuelcells bs_dish bs_crates bs_barrier
+  structures every=400 group=2 bs_emitter bs_flak bs_launchpad
+  landmark lm_stonebell lm_colossus lm_ringgate
+  settle loose
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style vaults
+  relief 50
+  ground #161820 #2a2e3a #444a5a #6e768a
+  glow #60e0ff 0.55
+  props #3a3050
+  groundlight 0.54
+
+theme kalla_ring
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  settle loose
+  style arcs
+  form 0.5 0.6 0.9
+  relief 40
+  plates 0
+  ground #22242a #3a3e46 #5a606a #8c94a0
+  glow #ffb040 0.45 #60c0ff
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme kalla_clamps
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style pods
+  form 0.7 0.1 0.9
+  plates 0
+  ground #20262c #38424a #586670 #8a9aa4
+  glow #ffb040 0.4 #ff6040
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme kalla_lanes
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  settle loose
+  style railyard
+  fluid none
+  form 0.8 0.4 0.9
+  plates 0
+  ground #202226 #363a40 #545a62 #868e96
+  glow #ffb040 0.4 #60a0ff
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme bellstone_tunnels
+  like cave
+  structures every=98 group=3 cv_basketcrane cv_bellstone cv_dripwell cv_house cv_domes3 cv_stalls cv_watertank cv_tower cv_mast cv_watchtower cv_oreheap cv_conveyor cv_supply cv_tank cv_stalks cv_rootknot cv_ropebridge cv_uplink
+  structures every=58 group=4 cv_crates cv_drums cv_lamp cv_pallet cv_barrier cv_fungus cv_pebble cv_panel
+  structures every=520 group=2 cv_flak cv_rockets cv_launchpad
+  landmark lm_dripcrown lm_mushrooms lm_stonebell
+  suncolor #a8a8c8 0.8
+  style rock
+  glow #ff50d0 0.3
+  walls 150 860
+  crystals 0.8 #ff70d8 #60e0ff
+
+theme bellstone_lattice
+  like lattice
+  structures every=75 group=3 bs_listener bs_mindstone bs_obelisk bs_carillon bs_orbs bs_spinarms bs_gate bs_lattice_tower bs_radar bs_domes3 bs_membrane bs_antennas bs_shell bs_supply bs_tank bs_watchtower bs_mast bs_sails
+  structures every=45 group=4 bs_shard bs_pebble bs_lamp bs_fuelcells bs_dish bs_crates bs_barrier
+  structures every=400 group=2 bs_emitter bs_flak bs_launchpad
+  landmark lm_stonebell lm_colossus lm_ringgate
+  style lattice
+  relief 55
+
+theme quarry_mind
+  like lattice
+  structures every=75 group=3 bs_listener bs_mindstone bs_obelisk bs_carillon bs_orbs bs_spinarms bs_gate bs_lattice_tower bs_radar bs_domes3 bs_membrane bs_antennas bs_shell bs_supply bs_tank bs_watchtower bs_mast bs_sails
+  structures every=45 group=4 bs_shard bs_pebble bs_lamp bs_fuelcells bs_dish bs_crates bs_barrier
+  structures every=400 group=2 bs_emitter bs_flak bs_launchpad
+  landmark lm_stonebell lm_colossus lm_ringgate
+  settle loose
+  style circuit
+  form 0.5 0.4 0.9
+  ground #100e1c #1e1c34 #363458 #7a78a8
+  glow #ff50d0 0.45 #60e0ff
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme crystal_garden
+  like nebula
+  rocks 0.2
+  scene bergs
+  form 0.8 0.8
+  glow #ff70e0 0.35
+  nebula #4a1a5a #1a4a6a 0.5
+
+theme great_crystals
+  like nebula
+  settle loose
+  sky #0e060e
+  fog #2a0e26 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe0f0 1.1
+  ambient #6a4a6a #1a0a18
+  space 0
+  style shards
+  fluid none
+  form 0.6 0.9
+  relief 80
+  ground #24101e #502844 #8c5478 #c89cb8
+  glow #ff70b0 0.55 #60e0ff
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore mist 0.4 #7a3a6a 350
+  fore dust 0.35 #e0a0c8 550
+
+theme ark_dust
+  like space
+  scene binary
+  form 0.4 0.8
+  glow #ff6a30 0.3 #80b8ff
+  nebula #3a2414 #1a2a4a 0.45
+  planet #c8a070 0 0 0 0
+  fore dust 0.5 #a89878 650
+
+theme ark_sleepers
+  like space
+  settle loose
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  space 0
+  style pods
+  form 0.8 0.3 0.6
+  relief 40
+  ground #2c2a26 #48443c #6a6456 #9c9480
+  glow #ffc060 0.4 #60e0ff
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore dust 0.6 #a89878 600
+  fore girder 0.4 #6a6456
+
+theme tracker_vortex
+  like space
+  scene vortex
+  form 0.5 0.8 0.3
+  glow #ffb060 0.3 #80a0ff
+  nebula #3a2414 #1a2a4a 0.35
+  planet #c8a070 0 0 0 0
+
+# -------------------- Episode 4: Sylvara, the jungle moon --------------------
+
+theme canopy_roof
+  like jungle
+  style jungle
+  relief 90
+  rivers 0.6
+  trees 0.85 #2a5e24
+
+theme swarm_nest
+  like jungle
+  structures every=82 group=3 my_shelftower my_puffring my_moreltown my_house my_stalks my_tendrils my_deadtrunk my_pustules my_rootknot my_shell my_membrane my_greenhouse my_watchtower my_watertank my_stalls my_domes3 my_supply
+  structures every=50 group=4 my_fungus my_spore my_pebble my_lamp my_crates my_drums my_barrier my_shard
+  structures every=440 group=2 my_flak my_rockets my_launchpad
+  landmark lm_mushrooms lm_worldtree
+  settle colony
+  sky #0a120a
+  fog #1e3a24 0.0013
+  sun -0.45 -0.75 -0.45
+  suncolor #f0ffd8 1.25
+  ambient #6a8a68 #142014
+  style folds
+  fluid none
+  form 0.5 0.7 0.7
+  ground #180e1a #3c2038 #643a56 #987088
+  glow #70ff80 0.45 #c060ff
+  rivers 0
+  trees 0 #3a5a2a
+  mist #000000 0
+  groundlight 0.5
+  fore mist 0.5 #6a5a7c 300
+  fore smoke 0.3 #2a1230 420
+
+theme blink_clearing
+  like jungle
+  structures every=82 group=3 my_shelftower my_puffring my_moreltown my_house my_stalks my_tendrils my_deadtrunk my_pustules my_rootknot my_shell my_membrane my_greenhouse my_watchtower my_watertank my_stalls my_domes3 my_supply
+  structures every=50 group=4 my_fungus my_spore my_pebble my_lamp my_crates my_drums my_barrier my_shard
+  structures every=440 group=2 my_flak my_rockets my_launchpad
+  landmark lm_mushrooms lm_worldtree
+  settle colony
+  style tundra
+  fluid none
+  form 0.5 0.8
+  relief 50
+  ground #26301a #405028 #5c6c36 #90986a
+  water -9 #143c40
+  glow #a0ffb0 0.3
+  rivers 0
+  trees 0 #4a7a2e
+  mist #000000 0
+  groundlight 0.48
+
+theme spore_caps
+  like jungle
+  structures every=82 group=3 my_shelftower my_puffring my_moreltown my_house my_stalks my_tendrils my_deadtrunk my_pustules my_rootknot my_shell my_membrane my_greenhouse my_watchtower my_watertank my_stalls my_domes3 my_supply
+  structures every=50 group=4 my_fungus my_spore my_pebble my_lamp my_crates my_drums my_barrier my_shard
+  structures every=440 group=2 my_flak my_rockets my_launchpad
+  landmark lm_mushrooms lm_worldtree
+  settle colony
+  style caps
+  fluid none
+  form 0.6 0.5 0.7
+  ground #14180e #2c3420 #5e5a40 #b0a684
+  glow #ffb060 0.4
+  rivers 0
+  trees 0 #7a4a3a
+  mist #6a6040 0.3
+  groundlight 0.48
+  fore dust 0.6 #d8c070 550
+  fore mist 0.3 #9a9a6c 300
+
+theme burning_wood
+  like jungle
+  settle loose
+  sky #120604
+  fog #2a0a06 0.0014
+  sun -0.4 -0.8 -0.3
+  suncolor #ffd2a0 1.25
+  ambient #6a4a40 #2a1008
+  style needles
+  fluid none
+  form 0.7 0.7
+  relief 60
+  ground #1c100a #2e1e16 #443228 #6a5446
+  glow #ff6a18 0.8 #ffb040
+  rivers 0
+  trees 0 #3a5a2a
+  clouds #2a1612 0.3
+  mist #000000 0
+  groundlight 0.5
+  fore smoke 0.85 #2a1c16 420
+  fore dust 0.5 #ff8a40 600
+
+theme silver_flats
+  like jungle
+  settle colony
+  sky #06080e
+  fog #1a2434 0.0010
+  sun 0.5 -0.7 -0.5
+  suncolor #b8c8f0 0.95
+  ambient #46567a #0c1018
+  style mudflat
+  fluid water
+  form 0.8 1
+  relief 40
+  ground #20241e #383e34 #565e50 #8c9484
+  water -0.42 #5a7a80 0
+  rivers 0
+  trees 0 #3c5a38
+  mist #000000 0
+  groundlight 0.48
+  fore mist 0.5 #8aa09a 300
+
+theme silverstream
+  like river
+  structures every=90 group=3 rv_weir rv_raft rv_reeds rv_house rv_greenhouse rv_stalls rv_watermill rv_watchtower rv_watertank rv_domes3 rv_pad rv_tower rv_sails rv_supply rv_mast rv_silos3 rv_turbine
+  structures every=54 group=4 rv_canoe rv_crates rv_drums rv_lamp rv_barrier rv_panel rv_pebble rv_fuelcells
+  structures every=480 group=2 rv_flak rv_rockets rv_launchpad
+  style canyon
+  fluid water
+  form 0.7 0.35
+  relief 110
+  ground #26301e #40522c #62743c #929a68
+  water -0.86 #1c5a5e 0.3
+  glow #80ffe0 0.2
+  rivers 0
+  trees 0 #3a6a2a
+  mist #000000 0
+  groundlight 0.5
+
+theme glow_lilies
+  like river
+  structures every=90 group=3 rv_weir rv_raft rv_reeds rv_house rv_greenhouse rv_stalls rv_watermill rv_watchtower rv_watertank rv_domes3 rv_pad rv_tower rv_sails rv_supply rv_mast rv_silos3 rv_turbine
+  structures every=54 group=4 rv_canoe rv_crates rv_drums rv_lamp rv_barrier rv_panel rv_pebble rv_fuelcells
+  structures every=480 group=2 rv_flak rv_rockets rv_launchpad
+  settle colony
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #c8e8d0 0.95
+  ambient #305a48 #06120e
+  style lilies
+  fluid water
+  form 0.6 0.5 0.9
+  relief 40
+  ground #22301c #38502c #506c3a #7a8c58
+  water 0 #0c3836 0
+  glow #ff90c0 0.45 #a0f0ff
+  rivers 0
+  trees 0 #2e6a34
+  mist #000000 0
+  groundlight 0.5
+
+theme crystal_dams
+  like river
+  structures every=90 group=3 rv_weir rv_raft rv_reeds rv_house rv_greenhouse rv_stalls rv_watermill rv_watchtower rv_watertank rv_domes3 rv_pad rv_tower rv_sails rv_supply rv_mast rv_silos3 rv_turbine
+  structures every=54 group=4 rv_canoe rv_crates rv_drums rv_lamp rv_barrier rv_panel rv_pebble rv_fuelcells
+  structures every=480 group=2 rv_flak rv_rockets rv_launchpad
+  settle colony
+  sky #041012
+  fog #0c3034 0.0012
+  sun -0.5 -0.75 -0.35
+  suncolor #d8fff4 1.1
+  ambient #4a7c7c #0c2024
+  style springs
+  fluid water
+  form 0.75 0.9
+  relief 40
+  ground #2a3430 #4c5c54 #70847a #a4b8ac
+  water -9 #1a6a80
+  glow #60e8d0 0.45 #ff70d0
+  rivers 0
+  trees 0 #3a5a2a
+  mist #000000 0
+  groundlight 0.46
+
+theme new_maren
+  like hive
+  structures every=82 group=3 nm_cellar nm_streetcomb nm_resinpump nm_burstchapel nm_house nm_stalls nm_watertank nm_membrane nm_pustules nm_tendrils nm_rootknot nm_shell nm_train nm_watchtower nm_orbs nm_stalks
+  structures every=50 group=4 nm_spore nm_fungus nm_shard nm_lamp nm_crates nm_barrier nm_pebble
+  structures every=440 group=2 nm_sporegun nm_emitter nm_hatchery
+  landmark lm_combdome lm_broodtower lm_memorial
+  settle loose
+  sky #0e060e
+  fog #2a0e26 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe0f0 1.1
+  ambient #6a4a6a #1a0a18
+  style oldtown
+  fluid none
+  form 0.5 0
+  ground #221c20 #3e302e #5a4640 #867468
+  glow #a0ff60 0.3 #6a8a9a
+  trees 0 #4a5a34
+  windows 0.1
+  groundlight 0.48
+
+theme honeycomb_streets
+  like hive
+  structures every=82 group=3 nm_cellar nm_streetcomb nm_resinpump nm_burstchapel nm_house nm_stalls nm_watertank nm_membrane nm_pustules nm_tendrils nm_rootknot nm_shell nm_train nm_watchtower nm_orbs nm_stalks
+  structures every=50 group=4 nm_spore nm_fungus nm_shard nm_lamp nm_crates nm_barrier nm_pebble
+  structures every=440 group=2 nm_sporegun nm_emitter nm_hatchery
+  landmark lm_combdome lm_broodtower lm_memorial
+  settle loose
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #6e6458 #221a14
+  style comb
+  fluid none
+  form 0.5 0.4 0.8
+  ground #1c1008 #523416 #7e5826 #b48c48
+  glow #a0ff60 0.45
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme maren_cellars
+  like hive
+  structures every=82 group=3 nm_cellar nm_streetcomb nm_resinpump nm_burstchapel nm_house nm_stalls nm_watertank nm_membrane nm_pustules nm_tendrils nm_rootknot nm_shell nm_train nm_watchtower nm_orbs nm_stalks
+  structures every=50 group=4 nm_spore nm_fungus nm_shard nm_lamp nm_crates nm_barrier nm_pebble
+  structures every=440 group=2 nm_sporegun nm_emitter nm_hatchery
+  landmark lm_combdome lm_broodtower lm_memorial
+  style hive
+  relief 85
+  water -0.05 #3ad068 0.6
+
+theme kalmar_barracks
+  like city
+  structures every=64 group=3 kb_revetment kb_towerstrip kb_helipad kb_radar kb_fuelpit kb_drillyard kb_warehouse kb_watchtower kb_habitat kb_shuttle kb_silos3 kb_antennas kb_lattice_tower kb_tank kb_watertank kb_domes3 kb_uplink kb_cratepile kb_train
+  structures every=38 group=4 kb_kerbs kb_barrier kb_drums kb_crates kb_drone kb_lamp kb_fuelcells kb_dish
+  structures every=340 group=2 kb_flak kb_rockets kb_launchpad
+  landmark lm_airbase lm_launchpad lm_memorial
+  settle loose
+  sky #0a120a
+  fog #1e3a24 0.0013
+  sun -0.45 -0.75 -0.45
+  suncolor #f0ffd8 1.25
+  ambient #6a8a68 #142014
+  style quarters
+  fluid none
+  form 0.6 0.7 0.3
+  ground #262a24 #40463a #5c6452 #8c9480
+  water -9 #1a4a5a
+  glow #ffc060 0.35
+  rivers 0
+  trees 0 #3a5a34
+  city 0
+  windows 0.6
+  props #5e6654
+  groundlight 0.5
+  fore mist 0.3 #6a8068 320
+  fore smoke 0.3 #2e332a 420
+
+theme kalmar_airfield
+  like city
+  structures every=64 group=3 kb_revetment kb_towerstrip kb_helipad kb_radar kb_fuelpit kb_drillyard kb_warehouse kb_watchtower kb_habitat kb_shuttle kb_silos3 kb_antennas kb_lattice_tower kb_tank kb_watertank kb_domes3 kb_uplink kb_cratepile kb_train
+  structures every=38 group=4 kb_kerbs kb_barrier kb_drums kb_crates kb_drone kb_lamp kb_fuelcells kb_dish
+  structures every=340 group=2 kb_flak kb_rockets kb_launchpad
+  landmark lm_airbase lm_launchpad lm_memorial
+  settle loose
+  sky #0a120a
+  fog #1e3a24 0.0013
+  sun -0.45 -0.75 -0.45
+  suncolor #f0ffd8 1.25
+  ambient #6a8a68 #142014
+  style airfield
+  fluid none
+  form 0.7 0.9 0.4
+  ground #2c3026 #485042 #666e5a #a0a690
+  glow #ffb030 0.35
+  rivers 0
+  trees 0 #46602e
+  city 0
+  groundlight 0.5
+  fore smoke 0.35 #2e332a 420
+
+theme kalmar_fuel
+  like city
+  structures every=64 group=3 kb_revetment kb_towerstrip kb_helipad kb_radar kb_fuelpit kb_drillyard kb_warehouse kb_watchtower kb_habitat kb_shuttle kb_silos3 kb_antennas kb_lattice_tower kb_tank kb_watertank kb_domes3 kb_uplink kb_cratepile kb_train
+  structures every=38 group=4 kb_kerbs kb_barrier kb_drums kb_crates kb_drone kb_lamp kb_fuelcells kb_dish
+  structures every=340 group=2 kb_flak kb_rockets kb_launchpad
+  landmark lm_airbase lm_launchpad lm_memorial
+  settle loose
+  sky #0a120a
+  fog #1e3a24 0.0013
+  sun -0.45 -0.75 -0.45
+  suncolor #f0ffd8 1.25
+  ambient #6a8a68 #142014
+  style tankfarm
+  fluid none
+  form 0.6 0.7 0.9
+  ground #22261e #3a4034 #58604e #8a927c
+  glow #ff8030 0.5
+  rivers 0
+  trees 0 #3a5a34
+  city 0
+  groundlight 0.5
+  fore smoke 0.5 #2e2a24 420
+
+theme sylvara_limb
+  like space
+  scene limb
+  form 0 0 0.6
+  glow #ffb060 0.3 #3a8a30
+  nebula #12402a #1a2a50 0.35
+  planet #1a4a4c 0 0 0 0
+
+theme vael_rings
+  like space
+  rocks 0.25
+  scene rings
+  form 0.5 0.8
+  ground #4a4038 #6a5a4a #8a7660 #b09a80
+  glow #ffffff 0.3 #c8b090
+  nebula #3a2414 #142030 0.35
+  planet #c8a070 0 0 0 0
+
+theme glowing_threads
+  like hive
+  settle colony
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #b0d8c8 0.95
+  ambient #305a48 #06120e
+  style mould
+  fluid none
+  form 0.6 0.9
+  ground #10161a #26343a #465a5e #7c948c
+  glow #60ffc0 0.5 #8060d0
+  trees 0 #4a6a5a
+  groundlight 0.52
+
+theme root_weave
+  like hive
+  settle colony
+  sky #0a120a
+  fog #1e3a24 0.0013
+  sun -0.45 -0.75 -0.45
+  suncolor #f0ffd8 1.25
+  ambient #6a8a68 #142014
+  style weave
+  fluid none
+  relief 45
+  ground #181410 #32281c #4e402c #7a6848
+  glow #80ffb0 0.55
+  trees 0 #3a5a2a
+  props #3e3222
+  groundlight 0.5
+
+theme amber_drill
+  like hive
+  settle loose
+  sky #14100c
+  fog #4a3c2e 0.0014
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe2b8 1.1
+  ambient #6e6458 #221a14
+  style geodes
+  fluid none
+  form 0.8 0.8
+  relief 50
+  ground #1c1410 #38281c #5a422e #8c6e50
+  glow #ffb030 0.6 #70ff90
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore dust 0.5 #e0a040 550
+  fore smoke 0.4 #2a1c10 420
+
+theme dictate_debris
+  like space
+  scene graves
+  form 0.7 0.7
+  glow #ffb030 0.35
+  nebula #3a2a10 #12304a 0.45
+  planet #c8a070 0 0 0 0
+  fore rock 0.4 #4a4438
+
+theme fealty_stars
+  like space
+  scene cluster
+  form 0.6 0.7
+  glow #ffd0a0 0.3
+  nebula #1a3a3a #3a2a4a 0.4
+  planet #c8a070 0 0 0 0
+
+theme old_forest
+  like jungle
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #b8e0c0 1.0
+  ambient #305a48 #06120e
+  style jungle
+  relief 110
+  scale 0.0022
+  ridge 0.3
+  ground #1c2418 #28361e #364626 #525c40
+  water -0.6 #0a1e14 0
+  rivers 0
+  trees 1 #1c4a30
+  mist #3a5a4c 0.6 -0.05
+  fore mist 0.6 #4a6a5c 300
+  fore rock 0.25 #28361e 950
+
+theme thorn_wood
+  like jungle
+  settle loose
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #c8e0b0 1.05
+  ambient #305a48 #06120e
+  style tangle
+  fluid none
+  form 0 1 0.3 0.7
+  relief 40
+  ground #0a0e0a #2a2c1c #46462c #8a8a5c
+  glow #ffb040 0.45
+  rivers 0
+  trees 0 #3a5a2a
+  mist #000000 0
+  groundlight 0.52
+  fore mist 0.5 #4a6a5c 300
+  fore rock 0.3 #2a2c1c 950
+
+theme spore_orbit
+  like nebula
+  rocks 0
+  scene wind
+  form 0.8 0.7
+  glow #80ffa0 0.3 #ffe0a0
+  nebula #12402a #1a4a3a 0.5
+  fore dust 0.6 #a0e0a0 550
+
+theme dictate_vortex
+  like space
+  scene vortex
+  form 0.6 0.7 0.7
+  glow #ffb030 0.35 #ff6a30
+  nebula #3a2a10 #2a1430 0.45
+  planet #c8a070 0 0 0 0
+  fore dust 0.4 #e0b060 600
+
+theme choir_cave
+  like cave
+  structures every=98 group=3 cv_basketcrane cv_bellstone cv_dripwell cv_house cv_domes3 cv_stalls cv_watertank cv_tower cv_mast cv_watchtower cv_oreheap cv_conveyor cv_supply cv_tank cv_stalks cv_rootknot cv_ropebridge cv_uplink
+  structures every=58 group=4 cv_crates cv_drums cv_lamp cv_pallet cv_barrier cv_fungus cv_pebble cv_panel
+  structures every=520 group=2 cv_flak cv_rockets cv_launchpad
+  landmark lm_dripcrown lm_mushrooms lm_stonebell
+  style rock
+  glow #60ffb0 0.35
+  walls 170 840
+  crystals 1 #60ffb0 #ffd070
+
+theme mycelium_city
+  like cave
+  structures every=98 group=3 cv_basketcrane cv_bellstone cv_dripwell cv_house cv_domes3 cv_stalls cv_watertank cv_tower cv_mast cv_watchtower cv_oreheap cv_conveyor cv_supply cv_tank cv_stalks cv_rootknot cv_ropebridge cv_uplink
+  structures every=58 group=4 cv_crates cv_drums cv_lamp cv_pallet cv_barrier cv_fungus cv_pebble cv_panel
+  structures every=520 group=2 cv_flak cv_rockets cv_launchpad
+  landmark lm_dripcrown lm_mushrooms lm_stonebell
+  settle colony
+  suncolor #a8c8c0 0.9
+  ambient #305a50 #06100e
+  style caps
+  fluid none
+  form 0.8 0.8 1
+  ground #0e1616 #223030 #4a5c54 #98ac94
+  glow #60ffc0 0.6
+  walls 0
+  crystals 0
+  trees 0 #2a5a4a
+  mist #000000 0
+  groundlight 0.56
+
+theme heart_lattice
+  like hive
+  settle colony
+  style lattice
+  fluid none
+  relief 50
+  scale 0.0035
+  ridge 0
+  ground #120e1a #1e1a28 #302a3a #4e4658
+  glow #ff40d0 0.6 #70ffa0
+  trees 0 #3e1a40
+  groundlight 0.5
+
+theme moon_rock
+  like station
+  structures every=71 group=3 mi_spoiltip mi_conveyor mi_oreheap mi_headframe mi_pumpjack mi_watertank mi_ladders mi_crusher mi_train mi_silos3 mi_tank mi_lattice_tower mi_radar mi_warehouse mi_watchtower mi_habitat mi_turbine mi_domes3
+  structures every=43 group=4 mi_props mi_pallet mi_drums mi_barrier mi_valve mi_lamp mi_crates mi_fuelcells
+  structures every=380 group=2 mi_flak mi_rockets mi_launchpad
+  landmark lm_openpit lm_reactor lm_wreck
+  settle town
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #f4f0ff 1.4
+  ambient #505868 #0c0c10
+  style regolith
+  form 0.7 0.5 1
+  relief 60
+  plates 0
+  ground #26262a #42424a #64646c #9a9aa2
+  trees 0 #3a5a2a
+  groundlight 0.46
+  fore rock 0.4 #42424a
+  fore dust 0.25 #a0a0a8 500
+
+theme cold_chamber
+  like station
+  structures every=71 group=3 kd_index kd_obelisk kd_domes3 kd_sleepers kd_tank kd_antennas kd_drawers kd_vaultdoor kd_radar kd_habitat kd_watchtower kd_lattice_tower kd_orbs kd_warehouse kd_supply kd_silos3 kd_helipad kd_conveyor
+  structures every=43 group=4 kd_lidlet kd_fuelcells kd_lamp kd_crates kd_dish kd_shard kd_barrier kd_drone
+  structures every=380 group=2 kd_flak kd_rockets kd_launchpad
+  landmark lm_greatindex lm_memorial lm_reactor
+  settle loose
+  style pods
+  form 0.8 0.8 0.9
+  plates 0
+  ground #1c2428 #344048 #54646e #90a2ac
+  glow #60e0ff 0.45 #ffb030
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore snow 0.3 #d8e8f4 600
+  fore girder 0.4 #4e5664
+
+theme cold_archive
+  like station
+  structures every=71 group=3 kd_index kd_obelisk kd_domes3 kd_sleepers kd_tank kd_antennas kd_drawers kd_vaultdoor kd_radar kd_habitat kd_watchtower kd_lattice_tower kd_orbs kd_warehouse kd_supply kd_silos3 kd_helipad kd_conveyor
+  structures every=43 group=4 kd_lidlet kd_fuelcells kd_lamp kd_crates kd_dish kd_shard kd_barrier kd_drone
+  structures every=380 group=2 kd_flak kd_rockets kd_launchpad
+  landmark lm_greatindex lm_memorial lm_reactor
+  settle loose
+  style stacks
+  relief 45
+  ground #22282e #38424a #54626c #808e98
+  glow #ffb030 0.45
+  paint 0.3
+  fore girder 0.6 #54626c
+  fore snow 0.2 #d8e8f4 600
+
+# -------------------- Episode 5: the Crown over the sun --------------------
+
+theme solar_wind
+  like space
+  scene wind
+  form 0.8 0.7
+  glow #ffa040 0.3 #ffe0a0
+  nebula #4a2a10 #5a3a1a 0.4
+  planet #c8a070 0 0 0 0
+  fore dust 0.5 #ffc880 650
+
+theme lantern_web
+  like space
+  scene web
+  form 0.6 0.7 0.8
+  glow #ffb040 0.35 #ff60d0
+  nebula #4a2a10 #2a1a4a 0.45
+  planet #c8a070 0 0 0 0
+  fore dust 0.4 #ffc880 650
+
+theme first_spar
+  like space
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  space 0
+  style arcs
+  form 0.6 0.6 0.9
+  relief 40
+  ground #1a1410 #3a2c20 #5e4a34 #a08458
+  glow #ffb040 0.5 #ff60d0
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore girder 0.6 #5e4a34
+  fore dust 0.3 #ffc880 650
+
+theme gorge_spires
+  like lattice
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style gorge
+  form 1 0.3 0.9
+  relief 130
+  ground #181008 #3a2814 #62482a #b08c50
+  glow #ffb040 0.5 #ff60d0
+  trees 0 #3a5a2a
+  fore rock 0.4 #3a2814 950
+  fore girder 0.4 #3a2814
+
+theme gorge_nodes
+  like lattice
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style circuit
+  form 0.6 0.6 0.9
+  ground #141018 #28202c #463a48 #86788a
+  glow #ffc040 0.5 #ff60d0
+  trees 0 #3a5a2a
+  groundlight 0.5
+
+theme gorge_choir
+  like lattice
+  structures every=75 group=3 bs_listener bs_mindstone bs_obelisk bs_carillon bs_orbs bs_spinarms bs_gate bs_lattice_tower bs_radar bs_domes3 bs_membrane bs_antennas bs_shell bs_supply bs_tank bs_watchtower bs_mast bs_sails
+  structures every=45 group=4 bs_shard bs_pebble bs_lamp bs_fuelcells bs_dish bs_crates bs_barrier
+  structures every=400 group=2 bs_emitter bs_flak bs_launchpad
+  landmark lm_stonebell lm_colossus lm_ringgate
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style needles
+  fluid none
+  form 0.8 0.5
+  relief 60
+  ground #1c1430 #3e2e5a #74609a #b8a8d4
+  glow #ffc860 0.6 #ff60d0
+  trees 0 #3a5a2a
+  groundlight 0.44
+  fore girder 0.4 #3a2814
+  fore dust 0.3 #ffd890 500
+
+theme plasma_storm
+  like e5_corona
+  style corona
+  relief 60
+  ground #2c0a03 #5e1c08 #92360e #cc7030
+  glow #ff8a30 0.2
+  groundlight 0.58
+
+theme storm_eye
+  like e5_corona
+  settle loose
+  style clouds
+  fluid none
+  form 0.5 0.9 0.8
+  relief 60
+  ground #240804 #5a1a08 #9a3c12 #dc7c34
+  glow #ffc060 0.4
+  trees 0 #3a5a2a
+  clouds #ff5a20 0
+  groundlight 0.5
+  fore smoke 0.5 #3a1008 420
+  fore dust 0.4 #ff9a50 650
+
+theme outer_rings
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style lattice
+  relief 45
+  ground #161018 #241c26 #382e38 #5c4e54
+  glow #ffb040 0.6 #ff50d0
+
+theme ring_mirrors
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style mirrors
+  relief 45
+  ground #1a161c #2a242c #423a42 #6c6064
+  glow #ffc860 0.5
+
+theme ring_hubs
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style core
+  fluid none
+  relief 50
+  ground #16100e #2a201a #443428 #705a42
+  glow #ffb040 0.6
+  fore girder 0.7 #443428
+
+theme ring_forge
+  like e5_corona
+  sky #1c0602
+  fog #3a0c04 0.0010
+  sun -0.2 -0.95 -0.2
+  suncolor #ffd8a0 1.2
+  ambient #7a3a20 #2a0802
+  style crucible
+  fluid lava
+  relief 45
+  scale 0.003
+  ridge 0
+  ground #1e1008 #34200e #543818 #86602c
+  water -0.6 #ff9a30 0.9
+  glow #ffc860 0.6
+  clouds #ff5a20 0
+  groundlight 0.5
+  fore smoke 0.5 #2a1206 420
+  fore girder 0.4 #543818 800
+
+theme ring_slips
+  like e5_corona
+  settle loose
+  sky #1c0602
+  fog #3a0c04 0.0010
+  sun -0.2 -0.95 -0.2
+  suncolor #ffd8a0 1.2
+  ambient #7a3a20 #2a0802
+  style slips
+  fluid none
+  relief 45
+  ridge 0
+  ground #22140a #3a2614 #5a4022 #8c6a3a
+  glow #ffd070 0.55
+  props #7a5a30
+  clouds #ff5a20 0
+  groundlight 0.5
+  fore girder 0.7 #5a4022 800
+  fore dust 0.3 #ffb060 650
+
+theme grown_shipyard
+  like station
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style slips
+  ground #1e1a26 #2e2838 #464056 #6c6480
+  glow #ff60d0 0.5
+  props #5a506a
+  fore girder 0.7 #464056
+
+theme hangar_nine
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style plating
+  relief 60
+  ground #221c22 #302834 #42384a #62566c
+  glow #ff50d0 0.45
+  crystals 0.5 #ff60d0 #ffc060
+  fore girder 0.6 #42384a
+  fore dust 0.3 #d8a8d0 450
+
+theme sunlit_ring
+  like station
+  structures every=71 group=3 dk_radar dk_tank dk_helipad dk_jaws dk_lattice_tower dk_antennas dk_slip dk_turntable dk_conveyor dk_doors dk_gastanks dk_watchtower dk_supply dk_warehouse dk_train dk_shuttle dk_relaypylon dk_cratepile
+  structures every=43 group=4 dk_bollard dk_drums dk_crates dk_lamp dk_barrier dk_fuelcells dk_drone dk_pallet
+  structures every=380 group=2 dk_flak dk_rockets dk_launchpad
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style decks
+  ground #241e18 #3a3026 #564838 #806e56
+  glow #ffc060 0.5
+  fore girder 0.8 #564838 820
+
+theme mirror_dust
+  like nebula
+  nebula #5a3a14 #2a2a5a 0.8
+  stars 0.6
+  fore mist 0.6 #8a6a3a 350
+  fore dust 0.5 #ffd890 550
+
+theme mirror_shards
+  like nebula
+  rocks 0
+  scene bergs
+  form 0.7 0.9
+  glow #ffd890 0.35
+  nebula #4a3418 #2a3a5a 0.45
+  fore dust 0.5 #ffe8c0 550
+
+theme chandelier_sky
+  like nebula
+  rocks 0.1
+  scene galaxy
+  form 0.7 0.6 0.4
+  glow #ffc870 0.35
+  nebula #3a2a1a #1a1a40 0.4
+  fore dust 0.4 #ffd890 600
+
+theme command_ring
+  like station
+  structures every=71 group=3 dt_eagle dt_eye dt_obelisk dt_ziggurat dt_watchtower dt_radar dt_parade dt_warehouse dt_helipad dt_habitat dt_antennas dt_lattice_tower dt_tank dt_shuttle dt_domes3 dt_silos3 dt_uplink dt_relaypylon
+  structures every=43 group=4 dt_barrier dt_lamp dt_drone dt_crates dt_dish dt_fuelcells dt_drums dt_panel
+  structures every=380 group=2 dt_flak dt_rockets dt_launchpad
+  landmark lm_memorial lm_airbase lm_drydock
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style quarters
+  fluid none
+  form 0.7 0.7 0.7
+  plates 0
+  ground #24242a #3c3c46 #5a5a66 #8c8c96
+  water -9 #2a3a5a
+  glow #ff50d0 0.35
+  trees 0 #3a4a3a
+  windows 0.7
+  groundlight 0.5
+
+theme command_court
+  like station
+  structures every=71 group=3 dt_eagle dt_eye dt_obelisk dt_ziggurat dt_watchtower dt_radar dt_parade dt_warehouse dt_helipad dt_habitat dt_antennas dt_lattice_tower dt_tank dt_shuttle dt_domes3 dt_silos3 dt_uplink dt_relaypylon
+  structures every=43 group=4 dt_barrier dt_lamp dt_drone dt_crates dt_dish dt_fuelcells dt_drums dt_panel
+  structures every=380 group=2 dt_flak dt_rockets dt_launchpad
+  landmark lm_memorial lm_airbase lm_drydock
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style court
+  relief 40
+  ground #3a363e #504a54 #6e6670 #989098
+  glow #ffb040 0.45
+  props #7a727c
+  groundlight 0.44
+
+theme last_order
+  like station
+  structures every=71 group=3 dt_eagle dt_eye dt_obelisk dt_ziggurat dt_watchtower dt_radar dt_parade dt_warehouse dt_helipad dt_habitat dt_antennas dt_lattice_tower dt_tank dt_shuttle dt_domes3 dt_silos3 dt_uplink dt_relaypylon
+  structures every=43 group=4 dt_barrier dt_lamp dt_drone dt_crates dt_dish dt_fuelcells dt_drums dt_panel
+  structures every=380 group=2 dt_flak dt_rockets dt_launchpad
+  landmark lm_memorial lm_airbase lm_drydock
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style hull
+  relief 45
+  ground #221e26 #342e3a #4c4454 #726a7c
+  glow #ff4030 0.45
+  paint 0.35
+  fore girder 0.7 #4c4454
+
+theme crown_scales
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style scales
+  form 0.5 0.7 0.8
+  relief 50
+  ground #1a1208 #3e2c14 #6a5026 #b89450
+  glow #ffb040 0.45 #ff60a0
+  trees 0 #3a5a2a
+  groundlight 0.46
+
+theme crown_arcs
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  style weave
+  relief 40
+  ground #1c1a2a #34304c #565078 #8a84ae
+  glow #ffc860 0.65
+  props #4a4668
+
+theme corona_gate
+  like lattice
+  structures every=75 group=3 cr_bows cr_thornring cr_spinarms cr_scalehall cr_orbs cr_obelisk cr_mirrorhub cr_shell cr_membrane cr_lattice_tower cr_radar cr_antennas cr_domes3 cr_uplink cr_sails cr_helipad cr_supply cr_gastanks
+  structures every=45 group=4 cr_shard cr_fuelcells cr_lamp cr_dish cr_pebble cr_drone cr_panel
+  structures every=400 group=2 cr_emitter cr_flak cr_launchpad
+  landmark lm_ringgate lm_sunfield lm_colossus
+  settle loose
+  sky #1c0602
+  fog #3a0c04 0.0010
+  sun -0.2 -0.95 -0.2
+  suncolor #ffd8a0 1.2
+  ambient #7a3a20 #2a0802
+  style columns
+  fluid none
+  form 0.7 0.3
+  relief 70
+  ground #201408 #4a3418 #7c5c2e #bc9654
+  water -9 #0c3444 0
+  glow #ffc040 0.5
+  trees 0 #6a4a20
+  groundlight 0.46
+  fore smoke 0.35 #3a1a08 420
+  fore dust 0.35 #ffb060 600
+
+theme sun_surface
+  like e5_corona
+  settle loose
+  style sunface
+  fluid none
+  form 0.4 0.4
+  ground #240602 #581404 #8c2c08 #e08030
+  glow #ff6a20 0.7
+  trees 0 #3a5a2a
+  clouds #ff5a20 0
+  groundlight 0.5
+
+theme flare_corridor
+  like e5_corona
+  settle loose
+  style sunface
+  fluid none
+  form 0.7 1
+  ground #300802 #701c04 #a83c0a #ffa848
+  glow #ff8a30 1.0
+  trees 0 #3a5a2a
+  clouds #ff5a20 0
+  fore smoke 0.5 #4a1406 420
+  fore dust 0.6 #ff9a40 650
+
+theme golden_spiral
+  like nebula
+  rocks 0
+  scene vortex
+  form 0.4 0.8 0.5
+  glow #ffc860 0.35 #ff80c0
+  nebula #4a3010 #3a1a3a 0.5
+  fore dust 0.5 #ffd070 550
+
+theme first_seed
+  like nebula
+  settle loose
+  sky #06040c
+  fog #140a1e 0.0011
+  sun -0.4 -0.8 -0.4
+  suncolor #ffe8c0 1.25
+  ambient #6a5a78 #140c1a
+  space 0
+  style geodes
+  form 0.9 0.9
+  relief 60
+  ground #221c18 #4a4038 #7e6e5c #c0ac8c
+  glow #ffd070 0.6 #ff60d0
+  trees 0 #3a5a2a
+  groundlight 0.5
+  fore dust 0.6 #ffd070 550
+  fore mist 0.3 #6a5030 350
+
+theme cold_halls
+  like station
+  structures every=71 group=3 kd_index kd_obelisk kd_domes3 kd_sleepers kd_tank kd_antennas kd_drawers kd_vaultdoor kd_radar kd_habitat kd_watchtower kd_lattice_tower kd_orbs kd_warehouse kd_supply kd_silos3 kd_helipad kd_conveyor
+  structures every=43 group=4 kd_lidlet kd_fuelcells kd_lamp kd_crates kd_dish kd_shard kd_barrier kd_drone
+  structures every=380 group=2 kd_flak kd_rockets kd_launchpad
+  landmark lm_greatindex lm_memorial lm_reactor
+  settle loose
+  sky #04060c
+  fog #101826 0.0012
+  sun -0.5 -0.7 -0.5
+  suncolor #b8ccf0 1.0
+  ambient #3a4668 #080a12
+  style pods
+  form 0.8 0.9 0.6
+  plates 0
+  ground #1a2026 #323c44 #525e68 #8a98a4
+  glow #60c0ff 0.45 #ff60d0
+  trees 0 #3a5a2a
+  groundlight 0.52
+  fore snow 0.35 #d8e8f4 600
+  fore girder 0.5 #323c44
+
+theme shelf_canyon
+  like station
+  structures every=71 group=3 kd_index kd_obelisk kd_domes3 kd_sleepers kd_tank kd_antennas kd_drawers kd_vaultdoor kd_radar kd_habitat kd_watchtower kd_lattice_tower kd_orbs kd_warehouse kd_supply kd_silos3 kd_helipad kd_conveyor
+  structures every=43 group=4 kd_lidlet kd_fuelcells kd_lamp kd_crates kd_dish kd_shard kd_barrier kd_drone
+  structures every=380 group=2 kd_flak kd_rockets kd_launchpad
+  landmark lm_greatindex lm_memorial lm_reactor
+  settle loose
+  sky #05070c
+  fog #0a1018 0.0012
+  sun -0.3 -0.85 -0.45
+  suncolor #e8f0ff 1.25
+  ambient #607090 #181c24
+  style stacks
+  relief 50
+  ground #262830 #3a3e48 #565c68 #828a96
+  glow #60c0ff 0.4
+  paint 0.25
+
+theme key_vault
+  like station
+  structures every=71 group=3 kd_index kd_obelisk kd_domes3 kd_sleepers kd_tank kd_antennas kd_drawers kd_vaultdoor kd_radar kd_habitat kd_watchtower kd_lattice_tower kd_orbs kd_warehouse kd_supply kd_silos3 kd_helipad kd_conveyor
+  structures every=43 group=4 kd_lidlet kd_fuelcells kd_lamp kd_crates kd_dish kd_shard kd_barrier kd_drone
+  structures every=380 group=2 kd_flak kd_rockets kd_launchpad
+  landmark lm_greatindex lm_memorial lm_reactor
+  settle loose
+  sky #0a0806
+  fog #1a1410 0.0011
+  sun -0.5 -0.75 -0.4
+  suncolor #ffe4c0 1.2
+  ambient #6a6050 #1a1410
+  style vaults
+  relief 55
+  ground #1e2026 #30333c #4a4e5a #747a88
+  glow #ffb040 0.5
+  fore girder 0.6 #44444e
+
+# -------------------- Episode 6: over the gas giant Vael --------------------
+
+theme vael_limb
+  like e6_rings
+  rocks 0
+  scene limb
+  form 0 1 0.75
+  glow #ffd0a0 0.3 #e0c090
+  nebula #3a2414 #142030 0.3
+  planet #b07a48 0 0 0 0
+  fore dust 0.4 #c8bca8 500
+
+theme amber_band
+  like e6_bands
+  settle loose
+  style clouds
+  fluid none
+  form 0.6 0.4 0.7
+  relief 60
+  ground #2c1810 #6e4020 #a87040 #d8a870
+  glow #d06030 0.3
+  trees 0 #3a5a2a
+  clouds #e0b080 0
+  mist #000000 0
+
+theme sulphur_band
+  like e6_bands
+  style sand
+  scale 0.0013
+  ground #3a3414 #6a6022 #968838 #c8b868
+  dunes 2.6
+  clouds #e8e0a0 0.5
+  mist #a8a048 0.35
+  fore cloud 0.55 #e8e0a0 500
+
+theme cream_band
+  like e6_bands
+  settle loose
+  space 1
+  scene pillars 0.9 0.7
+  form 0.9 0.7
+  glow #ffd8a0 0.45 #ff9050
+  nebula #8a7050 #5a4a3a 0.9
+  stars 0.2
+  groundlight 0.6
+  fore cloud 0.6 #f0e0c8 500
+
+theme building_rings
+  like e6_bands
+  structures every=94 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=56 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=500 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  settle loose
+  style arcs
+  form 0.8 0.6 0.9
+  relief 40
+  ground #241a14 #46342a #6e5644 #a88c70
+  glow #ff50d0 0.4 #60e0ff
+  trees 0 #3a5a2a
+  clouds #e0b080 0
+  mist #b08048 0
+  groundlight 0.5
+  fore cloud 0.6 #e0b080 500
+  fore girder 0.4 #46342a
+
+theme cloud_sea
+  like e6_bands
+  structures every=94 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=56 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=500 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  settle loose
+  style swell
+  fluid water
+  form 0.6 0.9
+  relief 20
+  water 0 #7a4a28 0
+  glow #ffd8a0 0.25 #d8b080
+  trees 0 #3a5a2a
+  clouds #f0d0a0 0.3
+  mist #000000 0
+  groundlight 0.5
+
+theme vael_thunder
+  like e6_bands
+  settle loose
+  space 1
+  scene thunder 0.8 0.9
+  form 0.8 0.9
+  glow #ffd8a0 0.35
+  nebula #3a2414 #5a3a20 0.75
+  stars 0.4
+  fore cloud 0.7 #a87848 500
+
+theme crystal_rain
+  like e6_storm
+  structures every=101 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=61 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=540 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  settle loose
+  space 1
+  scene bergs 0.9 0.6
+  form 0.9 0.6
+  turn 0
+  glow #9fe8ff 0.45
+  nebula #3a2a20 #4a3a34 0.85
+  stars 0.15
+  groundlight 0.6
+  fore rain 0.8 #9fe8ff 600
+  fore cloud 0.6 #806048 480
+
+theme rings_dust
+  like e6_rings
+  rocks 0.5
+  scene rings
+  form 0.8 0.9
+  glow #ffffff 0.35 #d0b898
+  nebula #3a2414 #142030 0.3
+  planet #c8a070 0 0 0 0
+
+theme ark_rings
+  like e6_rings
+
+theme ark_mercy
+  like e6_rings
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #ffe8c8 1.3
+  ambient #505868 #0c0c10
+  space 0
+  style hull
+  relief 45
+  ground #3a342c #544c40 #726858 #9c907c
+  glow #60ffb0 0.4
+  paint 0.3
+  props #7a705e
+  groundlight 0.44
+  fore girder 0.6 #726858
+  fore dust 0.4 #c8bca8 500
+
+theme pod_storm
+  like e6_storm
+  structures every=101 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=61 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=540 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  settle loose
+  style clouds
+  fluid none
+  form 0.5 1 0.9
+  relief 60
+  ground #161218 #342c34 #5a4c50 #8c7a74
+  glow #ffb080 0.35
+  trees 0 #3a5a2a
+  clouds #806048 0.3
+  mist #000000 0
+  groundlight 0.52
+
+theme pod_lightning
+  like e6_storm
+  structures every=101 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=61 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=540 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  space 1
+  scene thunder 1 0.6
+  form 1 0.6
+  glow #b0c0ff 0.4
+  nebula #2a2028 #4a3a38 0.75
+  stars 0.2
+  fore cloud 0.6 #5a4a48 480
+  fore rain 0.5 #a89888 600
+
+theme red_wall
+  like e6_storm
+  settle loose
+  sky #140404
+  fog #3a100a 0.0011
+  sun -0.5 -0.8 -0.3
+  suncolor #ff8a5a 1.1
+  ambient #7a3a2a #200806
+  style folds
+  fluid none
+  form 0 0.3 0.3
+  size 2.6
+  relief 120
+  ground #240a08 #561a10 #8a3a20 #c47448
+  glow #ff8040 0.3
+  trees 0 #3a5a2a
+  clouds #a04a28 0.3
+  lightning 1
+  mist #000000 0
+  groundlight 0.5
+  fore cloud 0.6 #8a3a20 480
+
+theme great_eye
+  like e6_storm
+  settle loose
+  sky #140404
+  fog #3a100a 0.0011
+  sun -0.5 -0.8 -0.3
+  suncolor #ff8a5a 1.1
+  ambient #7a3a2a #200806
+  style clouds
+  fluid none
+  form 0.2 1 1
+  size 1.5
+  relief 60
+  ground #2a0c0a #6a2214 #a84e2c #dc9468
+  glow #ff9060 0.3
+  trees 0 #3a5a2a
+  clouds #a04a28 0.3
+  lightning 1
+  mist #7a3018 0
+  groundlight 0.5
+  fore cloud 0.6 #a04a28 480
+  fore rain 0.4 #c8907a 600
+
+theme sunken_lattice
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  style lattice
+  relief 110
+  crystals 4 #9fe8ff #ffb060
+
+theme floating_choir
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  settle colony
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #a8d0b8 0.8
+  ambient #3a6a5e #0a1412
+  style mould
+  fluid none
+  form 0.6 1
+  ground #0c1a1a #1e3a3a #3e5e5a #7a9a90
+  glow #60ffd0 0.55 #ffb060
+  crystals 0
+  trees 0 #3a6a5a
+  mist #000000 0
+  groundlight 0.5
+  fore mist 0.4 #3a6a60 320
+  fore dust 0.5 #80ffd0 550
+
+theme weaver_storm
+  like e6_storm
+  structures every=101 group=3 wv_spinnery wv_vanes wv_sails wv_weather wv_greatweb wv_bagfleet wv_habitat wv_turbine wv_radar wv_antennas wv_mast wv_orbs wv_shuttle wv_gastanks wv_supply wv_helipad wv_warehouse
+  structures every=61 group=4 wv_drone wv_lamp wv_crates wv_fuelcells wv_spore wv_dish wv_drums
+  structures every=540 group=2 wv_flak wv_rockets wv_launchpad
+  landmark lm_cloudloom lm_aerostat
+  settle loose
+  space 1
+  scene web 0.7 0.9 0.5
+  form 0.7 0.9 0.5
+  glow #9fe8ff 0.45 #c0b0ff
+  nebula #1a1a30 #3a3450 0.8
+  stars 0.15
+  lightning 1
+  groundlight 0.6
+  fore rain 0.7 #9ab0d0 600
+  fore cloud 0.6 #3e384a 480
+
+theme weaver_vanes
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  settle loose
+  sky #0a0614
+  fog #1c1030 0.0013
+  sun -0.4 -0.8 -0.4
+  suncolor #e8d8ff 1.15
+  ambient #5a4a7a #120a1a
+  style circuit
+  form 0.7 0.7 1
+  ground #0e0a10 #1e1820 #383038 #6c6268
+  glow #9fe8ff 0.55 #ffb060
+  crystals 0
+  trees 0 #3a5a2a
+  lightning 0.8
+  mist #000000 0
+  groundlight 0.52
+  fore cloud 0.4 #3e384a 480
+  fore dust 0.3 #9fe8ff 550
+
+theme echo_scales
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  settle loose
+  style scales
+  form 0.6 0.8 0.9
+  relief 50
+  ground #160a06 #38180c #64301a #a86034
+  glow #9fe8ff 0.4 #ff7030
+  crystals 0
+  trees 0 #3a5a2a
+  mist #000000 0
+  groundlight 0.5
+
+theme echo_core
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  settle loose
+  style core
+  fluid lava
+  relief 50
+  ridge 0
+  ground #180a08 #30140c #502414 #80402a
+  water -0.6 #ff4a10 0.7
+  glow #9fe8ff 0.6
+  crystals 0
+  groundlight 0.5
+
+theme ship_graves
+  like e6_rings
+  rocks 0.15
+  scene graves
+  form 0.9 0.7
+  glow #ffb060 0.35
+  nebula #3a2414 #142030 0.35
+  planet #c8a070 0 0 0 0
+
+theme dead_shipyard
+  like e6_rings
+  sky #020204
+  fog #08080c 0.0003
+  sun -0.6 -0.6 -0.5
+  suncolor #ffe0b8 1.3
+  ambient #505868 #0c0c10
+  space 0
+  style wrecks
+  relief 50
+  ground #2a2620 #423c32 #60584a #8a8070
+  glow #ff9a40 0.4
+  props #6a6252
+  groundlight 0.48
+  fore rock 0.5 #60584a
+  fore dust 0.5 #c8bca8 500
+
+theme deep_caps
+  like e6_deep
+  settle colony
+  sky #041012
+  fog #0c3034 0.0012
+  sun -0.5 -0.75 -0.35
+  suncolor #c8e8e0 0.95
+  ambient #4a7c7c #0c2024
+  style caps
+  fluid none
+  form 0.7 0.7 1
+  ground #0e1618 #22383c #4a605e #98b0a4
+  glow #80ffe0 0.6
+  crystals 0
+  trees 0 #5a3a3a
+  mist #000000 0
+  groundlight 0.52
+  fore mist 0.4 #5a4048 320
+  fore dust 0.5 #80ffe0 550
+
+theme choir_roots
+  like e6_deep
+  structures every=82 group=3 ch_mouth ch_ribhall ch_echo ch_shell ch_membrane ch_organ ch_stalks ch_orbs ch_tendrils ch_spinarms ch_obelisk ch_rootknot ch_pustules ch_mast ch_domes3 ch_gastanks
+  structures every=50 group=4 ch_shard ch_spore ch_pebble ch_fungus ch_lamp ch_fuelcells ch_dish
+  structures every=440 group=2 ch_sporegun ch_emitter ch_hatchery
+  landmark lm_deeporgan lm_colossus
+  settle loose
+  sky #020604
+  fog #08201a 0.0016
+  sun -0.4 -0.8 -0.4
+  suncolor #b0d8d8 0.95
+  ambient #34606a #08141a
+  style tangle
+  fluid none
+  form 0 0.2 1 0.6
+  relief 40
+  ground #060c10 #162830 #30505a #6e98a0
+  glow #80ffe0 0.6 #ffb060
+  crystals 0
+  trees 0 #3a5a2a
+  mist #000000 0
+  groundlight 0.52
+  fore mist 0.35 #1a4a50 320

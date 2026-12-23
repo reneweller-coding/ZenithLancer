@@ -70,6 +70,15 @@ Neues Spiel+:       Nach dem Ende der Kampagne geht der Speicherplatz mit aller 
                     Tag dieselben Wellen, der Wochenflug eine Woche lang dieselben und zwei
                     Sonderregeln (Doppelfeuer, Glaskanone, Nur Heck ...). Im Tages- und im
                     Wochenflug fliegt der Geist deines besten Flugs als heller Ring mit.
+Expedition:         Ein Lauf über vierzehn Stationen, jedes Mal anders. Auf der Karte wählst du den
+                    Weg: Flüge von gut einer Minute, heikle Flüge mit besserer Beute, Versorgung
+                    (flicken und einkaufen), Zwischenfälle mit einer Entscheidung, Bosse. Nach jedem
+                    Flug nimmst du eine von drei Karten: Waffen, Schilde, Generatoren, Rümpfe oder
+                    einen Umbau, der für diesen Lauf gilt (fünfundzwanzig gibt es, vom
+                    Traktorstrahl bis zum Zweiten Leben). Die Panzerung bleibt, wie sie ist, und ein
+                    Abschuss beendet den Lauf. Zwischen zwei Stationen lässt er sich beiseitelegen
+                    und später fortsetzen, auch nach einem Neustart. Die Expedition des Tages hat für
+                    alle am selben Tag dieselbe Karte. Auch zu zweit.
 Herausforderung:    Unter Überleben: ein Code aus zehn Zeichen (Seed, Schwierigkeit, Regeln) für
                     Freunde, die genau dieselben Wellen fliegen. Kopieren und Einfügen geht mit
                     Strg+C/Strg+V; die Wiederholung liegt danach im Ordner replays.
@@ -80,10 +89,12 @@ Flugschule:         Neun kurze Lektionen: Fliegen, Feuer, Fokus, Streifschuss, K
 Archiv:             Jeder Gegner, dem du begegnet bist, als Modell mit seinen Werten; das
                     Musikzimmer mit jedem gehörten Stück; Lackierungen für beide Piloten, die
                     Erfolge freischalten.
+Andere Teile:       Wer auf demselben Rechner die Kampagne eines anderen Teils der Reihe beendet hat,
+                    bekommt dafür eine Lackierung und in neuen Kampagnen etwas mehr Startkapital.
 Übung:              Jeder schon geflogene Einsatz, ganz oder nur sein Boss, mit der Ausrüstung
                     der Episode oder eines Speicherplatzes. Nichts davon zählt.
 Wiederholungen:     Jeder Einsatz wird aufgenommen und lässt sich ansehen (Tab / Y: Tempo).
-Erfolge:            57 Erfolge und eine Statistik über alle Spiele.
+Erfolge:            63 Erfolge und eine Statistik über alle Spiele.
 Mods:               Eigene Waffen, Schiffe, Gegner und Einsätze im Ordner mods (siehe
                     docs/MODDING.md im Quelltext oder mods/example). Unter Mods steht der
                     Wellen-Editor: Einsätze aus Gegnern, Formationen und Wegen bauen, sofort
@@ -186,6 +197,15 @@ Survival:          wave after wave until the last life. The daily flight has the
                    for everyone on the same day, the weekly flight the same for a week and two
                    house rules (Double Fire, Glass Cannon, Rear Only ...). In the daily and the
                    weekly flight the ghost of your best flight flies along as a pale ring.
+Expedition:        a run across fourteen stations, different every time. You choose the way on the
+                   map: flights of a little over a minute, rough flights with better loot, supply
+                   stops (repairs and shopping), incidents with a decision, bosses. After every
+                   flight you take one of three cards: guns, shields, generators, hulls or a refit
+                   that lasts for this run (there are twenty-five, from the Tractor Beam to the
+                   Second Life). The armour stays as it is, and being shot down ends the run.
+                   Between two stations it can be put aside and continued later, even after a
+                   restart. The expedition of the day has the same map for everyone on that day.
+                   For two pilots as well.
 Challenge:         under Survival: a ten-character code (seed, difficulty, rules) for friends
                    who fly exactly the same waves. Copy and paste with Ctrl+C/Ctrl+V; the
                    replay is in the replays folder afterwards.
@@ -195,10 +215,12 @@ Flight school:     nine short lessons: flying, fire, focus, grazes, chains, the 
                    special, sidekicks, the workshop. Nothing can happen to you there.
 Archive:           every enemy you have met as a model with its numbers; the music room with
                    every piece you have heard; paints for both pilots, opened by achievements.
+Other parts:       finish the campaign of another part of the series on the same computer and you get
+                   a paint for it, and a little more start money in new campaigns.
 Practice:          any mission flown before, whole or just its boss, with the episode's gear
                    or a save slot's. None of it counts.
 Replays:           every mission is recorded and can be watched (Tab / Y: speed).
-Achievements:      57 achievements and statistics across all games.
+Achievements:      63 achievements and statistics across all games.
 Mods:              your own guns, ships, enemies and missions in the mods folder (see
                    docs/MODDING.md in the source or mods/example). The Mods screen holds the
                    wave editor: build missions from enemies, formations and paths, test-fly
@@ -211,6 +233,8 @@ Aids and graphics (Options)
 Enemy bullets with a strong rim or in colours for red-green and blue-yellow colour
 blindness, game speed 70 to 100 %, auto-bomb, dimmed flashes, voices on or off.
 Foreground (clouds, smoke, girders and rocks over the field): full, low or off.
+"Frame rate": up to 144 or without a limit; motion is smooth at any rate (90 on a
+Steam Deck OLED). The game itself always runs at the same pace.
 "Save battery" (Steam Deck on the go): 30 frames a second, balanced graphics at most.
 Graphics "Smooth", "Balanced" (Steam Deck) or "Quality". To measure:
     ZenithLancer --bench all

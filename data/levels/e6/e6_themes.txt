@@ -2,6 +2,7 @@
 # the deep atmosphere where the echo's crystals glow. (Like e5_corona, they may move into data/themes.txt.)
 
 theme e6_bands
+  settle loose
   structures every=94 group=3 v6_skiff v6_buoy v6_mast v6_aerostat v6_scoop v6_dock v6_tanker v6_weather v6_gastanks v6_turbine v6_helipad v6_radar v6_habitat v6_trawler v6_floatcrane v6_antennas v6_shuttle
   structures every=56 group=4 v6_boat v6_float v6_crates v6_drift v6_drone v6_fuelcells v6_smallbuoy
   structures every=500 group=2 v6_flak v6_rockets v6_launchpad
@@ -23,8 +24,13 @@ theme e6_bands
   groundlight 0.42
   fore cloud 0.55 #e0b080 500
   fore mist 0.3 #b08048 300
+  fleet convoy 0.5 trade fleet
+  fleet patrol 0.35 fleet
+  landmark lm_aerostat lm_cloudloom
+  mood storm dusk haze
 
 theme e6_storm
+  settle loose
   structures every=101 group=3 v6_skiff v6_buoy v6_mast v6_aerostat v6_scoop v6_dock v6_tanker v6_weather v6_gastanks v6_turbine v6_helipad v6_radar v6_habitat v6_trawler v6_floatcrane v6_antennas v6_shuttle
   structures every=61 group=4 v6_boat v6_float v6_crates v6_drift v6_drone v6_fuelcells v6_smallbuoy
   structures every=540 group=2 v6_flak v6_rockets v6_launchpad
@@ -44,6 +50,10 @@ theme e6_storm
   groundlight 0.4
   fore cloud 0.7 #806048 480
   fore rain 0.6 #a89888 600
+  fleet patrol 0.4 fleet
+  fleet battle 0.35 fleet swarm
+  landmark lm_aerostat lm_colossus
+  mood night squall
 
 theme e6_rings
   sky #030306
@@ -61,8 +71,12 @@ theme e6_rings
   bloom 0.9
   fore rock 0.65 #b09a80
   fore dust 0.4 #c8bca8 500
+  fleet convoy 0.5 trade fleet
+  fleet patrol 0.4 fleet
+  mood eclipse veil
 
 theme e6_deep
+  settle colony
   structures every=82 group=3 v6_cluster v6_pod v6_anemone v6_vent v6_spire v6_mound v6_column vd_shell vd_stalks vd_rootknot vd_orbs vd_tendrils vd_pustules vd_membrane vd_spinarms vd_obelisk
   structures every=50 group=4 v6_shard v6_eggs v6_bulb v6_spines vd_fungus vd_spore vd_pebble
   structures every=440 group=2 vd_sporegun vd_emitter vd_hatchery
@@ -85,3 +99,6 @@ theme e6_deep
   fore mist 0.35 #803020 320
   fore dust 0.3 #6ab0c0 550
   fore rock 0.25 #2e1208 950
+  fleet patrol 0.4 swarm
+  landmark lm_colossus lm_deeporgan
+  mood night spores

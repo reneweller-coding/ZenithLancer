@@ -5,8 +5,9 @@ level e5_s1
   title "Der erste Keim"
   title_en "The First Seed"
   episode 5
-  theme nebula
-  music secret
+  theme golden_spiral
+  journey first_seed at=0.52
+  music e5_f
   scroll 60
   length 165
   next e5_05
@@ -18,34 +19,35 @@ level e5_s1
   at 1   text e5_s1_r1
   at 3   wave e5_seedling n=8 form=line x=360 spacing=80 path=sine amp=40 freq=0.4 speed=130
   at 8   obstacle e5_crystal n=3 form=random range=560 gap=1.0 path=drift speed=45
-  at 12  wave e5_petal n=8 form=column x=100 gap=0.3 path=orbit cx=360 cy=260 r=160 dur=5 side=1 mirror=1
+  at 17.5 wave e5_praetor x=450
   at 18  wave e5_prism x=360 path=hover stop=200 wait=6
-  at 22  wave e5_mote n=10 form=grid cols=5 x=360 spacing=80 dy=60 path=straight speed=110 drop=credits value=755
   at 26  pickup cube x=200 item=e5_c27
   at 28  text e5_s1_r2
-  at 30  wave e5_moth n=6 form=column x=150 gap=0.5 path=swoop side=1 cx=360 cy=260 dur=5 mirror=1
-  at 36  wave e5_seedling n=12 form=random range=600 gap=0.3 path=chase turn=60 dur=2
+  at 30.7 wave e5_fork x=530
+  at 37.8 wave e5_sgutter n=9 form=random range=540 gap=0.2
   at 42  wave e5_cantor x=360 path=hover stop=150 wait=9
   at 46  pickup credits x=520 value=670
 
   # a breath in the oldest dust
-  at 50  obstacle e5_crystal n=4 form=random range=600 gap=0.8 path=drift speed=45
+  at 47.4 wave e5_marksman x=190
   at 55  wave e5_petal n=6 form=arc x=360 spacing=40 path=sine amp=50 freq=0.3 speed=130
   at 59  text e5_s1_r3
   at 61  wave e5_streak n=6 form=random range=600 gap=0.45 path=straight speed=420
+  at 64  wave e5_ammotug x=510
   at 65  wave e5_lantern n=2 form=line x=360 spacing=340 path=hover stop=150 wait=8
-  at 71  wave e5_shard n=12 form=random range=640 gap=0.22 path=dive turn=40 speed=280
   at 76  pickup cube x=360 item=e5_c28
   at 78  wave e5_moth n=6 form=column x=100 gap=0.4 path=orbit cx=360 cy=260 r=160 dur=4 side=1
+  at 80.4 wave e5_scribe path=swoop side=1 x=-50 y=60 cx=360 cy=360 dur=4.6
   at 84  wave e5_prism n=3 form=line x=360 spacing=220 path=hover stop=190 wait=6
   at 90  pickup credits x=200 value=755
 
   # the growth thickens round the seed
   at 94  text e5_s1_r4
   at 96  wave e5_seedling n=10 form=column x=360 gap=0.3 path=sine amp=120 freq=0.3 speed=120
+  at 99.1 wave e5_praetor x=360
   at 100 wave e5_cantor n=2 form=line x=360 spacing=330 path=hover stop=160 wait=8
-  at 106 wave e5_petal n=10 form=grid cols=5 x=360 spacing=90 dy=50 path=sine amp=30 freq=0.3 speed=130 drop=credits value=925
-  at 112 obstacle e5_crystal n=3 form=random range=560 gap=1.0 path=drift speed=50
+  at 102.3 wave e5_sgutter n=8 form=v x=360 spacing=58
+  at 112.1 wave e5_fork x=360
   at 116 pickup cube x=520 item=e5_c29
   at 120 wave e5_mote n=12 form=random range=620 gap=0.25 path=dive turn=40 speed=210
 

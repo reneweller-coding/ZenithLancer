@@ -5,8 +5,12 @@ level e4_10
   title "Diktat"
   title_en "Dictate"
   episode 4
-  theme space
-  music e4_b
+  theme spore_orbit
+  journey dictate_vortex at=0.45
+  fleet battle 0.8 fleet fleet
+  fleet patrol 0.4 fleet
+  mood none
+  music e4_f
   scroll 80
   length 200
   arcade 1
@@ -14,9 +18,8 @@ level e4_10
   briefing e4_10_brief
 
   at 1   text e4_10_r1
-  at 3   wave e4_amberdart n=6 form=v x=360 spacing=55 path=straight speed=300
-  at 7   wave e4_amberdart n=5 form=column x=110 gap=0.3 path=swoop side=1 cx=380 cy=300 dur=3.4 mirror=1
   at 12  wave e4_shard n=8 form=random range=620 gap=0.3 path=sine amp=50 freq=0.6
+  at 15.1 wave e4_domebeetle x=530
   at 16  wave e4_amberwarden x=240 path=hover stop=170 wait=6
   at 18  wave e4_dirgunboat x=480 path=hover stop=210 wait=6
   at 22  pickup credits x=360 value=380
@@ -24,35 +27,40 @@ level e4_10
   at 27  wave e4_amberdart n=6 form=random range=600 gap=0.3 path=dive turn=80 diff=3
   at 30  text e4_10_r2
   at 32  wave e4_seedmine n=8 form=random range=640 gap=0.45 path=drift speed=80
+  at 33.1 wave e4_centipede x=490 amp=130 freq=0.14 phase=3.14
   at 35  wave e4_latticeship x=360 path=hover stop=170 wait=7
-  at 39  wave e4_amberdart n=5 form=column x=100 gap=0.3 path=loop stop=230 r=90 mirror=1
   at 45  pickup cube x=420 item=e4_c26
+  at 46  wave e4_sseed n=8 form=column x=360 gap=0.24
   at 47  wave e4_dirfrigate x=360 path=hover stop=140 wait=11
   at 50  wave e4_prism n=4 form=column x=120 gap=0.4 path=arc side=1 turn=60 mirror=1
+  at 50.4 wave e4_burr n=2 form=line x=360 spacing=320
   at 56  wave e4_amberwarden x=220 path=hover stop=170 wait=7
-  at 56  wave e4_amberwarden x=500 path=hover stop=200 wait=7 diff=3
   at 62  pickup credits x=180 value=420
+  at 62.5 wave e4_domebeetle x=470 diff=3
   at 64  text e4_10_r3
   at 66  wave e4_mothwing n=10 form=random range=640 gap=0.25 path=dive turn=40 speed=230
-  at 70  wave e4_amberdart n=6 form=v x=360 spacing=50 path=straight speed=320 repeat=2 every=4
+  at 70.6 wave e4_domebeetle n=2 form=line x=360 spacing=330
   at 78  wave e4_dirgunboat n=2 form=line x=360 spacing=320 path=hover stop=160 wait=7
-  at 82  wave e4_shard n=12 form=random range=640 gap=0.2 path=dive turn=40 speed=210
+  at 84.7 wave e4_centipede x=360
   at 87  pickup cube x=180 item=e4_c27
   at 90  text e4_10_r4
   at 91  scroll 120
-  at 92  wave e4_amberdart n=8 form=random range=640 gap=0.25 path=straight speed=340
   at 96  wave e4_prism n=5 form=v x=360 spacing=55 path=straight speed=340
   at 100 wave e4_seedmine n=6 form=random range=640 gap=0.4 path=drift speed=120
   at 104 scroll 80
+  at 105.1 wave e4_burr n=3 form=random range=520 gap=0.9
   at 106 wave e4_amberwarden x=360 path=hover stop=170 wait=8
   at 108 wave e4_dirjet n=5 form=column x=620 gap=0.3 path=swoop side=-1 cx=340 cy=320 dur=3.4
-  at 112 wave e4_amberdart n=4 form=line x=360 spacing=140 path=dive turn=90 diff=3
   at 116 pickup credits x=540 value=455
+  at 117.8 wave e4_sseed n=5 form=line x=360 spacing=130 mirror=1
   at 118 wave e4_latticeship n=2 form=line x=360 spacing=320 path=hover stop=170 wait=8
+  at 120.7 wave e4_domebeetle x=360
   at 122 wave e4_shard n=10 form=grid cols=5 x=360 spacing=75 dy=55 path=straight speed=140 drop=shield
   at 128 wave e4_dirfrigate x=360 path=hover stop=140 wait=10 diff=3
   at 130 wave e4_amberdart n=6 form=sides x=60 gap=0.3 path=arc side=1 turn=90
+  at 134.4 wave e4_centipede x=450 amp=130 freq=0.14 phase=3.14 diff=3
   at 136 text e4_10_r5
+  at 136.9 wave e4_centipede x=360 phase=3.14
   at 138 wave e4_amberwarden x=240 path=hover stop=170 wait=7
   at 140 wave e4_amberwarden x=480 path=hover stop=210 wait=7
   at 146 wave e4_amberdart n=8 form=random range=640 gap=0.3 path=dive turn=60 speed=260

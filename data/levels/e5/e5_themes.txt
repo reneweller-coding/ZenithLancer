@@ -22,3 +22,7 @@ theme e5_corona
   bloom 1.0
   fore smoke 0.35 #2a0c06 420
   fore dust 0.3 #4a1408 650
+  fleet battle 0.55 fleet swarm
+  fleet patrol 0.4 swarm
+  landmark lm_ringgate lm_colossus
+  mood flare eclipse ashfall

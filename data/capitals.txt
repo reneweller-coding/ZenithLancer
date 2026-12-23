@@ -1,0 +1,61 @@
+# Whose the capital ships are and what they do (docs/DATA.md, "Capital ships"). Written by tools/gen_sights.py (part one's repository).
+
+capital cap_carrier
+  side fleet
+  role war
+  speed 18
+  weight 0.6
+  guns #a8ccff
+  turrets -62,-40,20 -62,90,20 62,-130,20 62,140,20
+
+capital cap_cruiser
+  side fleet
+  role war
+  speed 22
+  guns #a8ccff
+  turrets 0,-122,30 0,-70,32 0,120,34 30,20,20 -30,20,20
+
+capital cap_frigate
+  side fleet
+  role escort
+  speed 26
+  guns #a8ccff
+  turrets 0,-68,16 0,76,20 40,0,8 -40,0,8
+
+capital cap_freighter
+  side trade
+  role cargo
+  speed 16
+
+capital cap_gastanker
+  side trade
+  role cargo
+  speed 17
+  weight 0.8
+
+capital cap_colony
+  side trade
+  role cargo
+  speed 15
+  weight 0.35
+
+capital cap_corsair
+  side raiders
+  role war
+  speed 23
+  guns #ffb070
+  turrets -14,-66,22 28,-20,24 26,96,24 -40,30,16
+
+capital cap_reaver
+  side raiders
+  role escort
+  speed 28
+  guns #ffb070
+  turrets 0,-44,14 30,0,10 -30,0,10
+
+capital cap_weaver
+  side swarm
+  role war escort
+  speed 20
+  guns #ff90e0
+  turrets 0,-120,10 72,-30,8 -72,-30,8 94,34,8 -94,34,8

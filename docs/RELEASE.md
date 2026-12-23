@@ -6,14 +6,14 @@ The app tests, the playing and the pictures use the graphics card: check that no
 ## 1. The work is in
 
 - Every branch of the round is merged into master; `git worktree list` shows no worktree with work still pending.
-- `CHANGELOG.md` ("New in this release"), `README.md` ("New in 1.0.0" in both languages), `docs/STORE.md` and
+- `CHANGELOG.md` ("New in this release"), `README.md` ("New in 2.0.0" in both languages), `docs/STORE.md` and
   `docs/README-player.txt` describe the new modes and options as the game has them: their names in the menus, their
   keys, nothing that did not land.
 
 ## 2. The version
 
 - `CMakeLists.txt`, `project( ZenithLancer VERSION x.y.z ... )`, is the one source: the game shows it, the scripts and
-  the workflows read it. 1.1.0 is set.
+  the workflows read it. 2.0.0 is set.
 - For a later release: raise it, put a section `## [x.y.z] - yyyy-mm-dd` on top of `CHANGELOG.md` (its text becomes
   the release's text), and change the download links in `README.md` (`publish_release.ps1` refuses links to another
   version).
@@ -24,12 +24,18 @@ The app tests, the playing and the pictures use the graphics card: check that no
   hidden window, with their own test folders).
 - `bin\msvc\ZenithLancer.exe --validate`: `OK: 0 errors, 0 warnings`.
 - `bin\msvc\ZenithLancer.exe --langcheck all`: no text without its English.
+- `--motiontest`: `motion: smooth`; `--goldentest tests/golden`: `all the same` (record anew with `--goldenmake`
+  after changes to data/).
 - For the balance, where the round changed it: `--simall --difficulty N --mortal` for each episode.
 
 ## 4. Playing and listening
 
 - **Windows:** one mission in each episode, a boss fight lost once (only the boss again), the workshop (buy, sell, the
   generator's limit), the arcade for two with two pads, the boss rush, a secret mission.
+- **New in 2.0.0:** a mission in each episode for its grounds (the change in flight, the landmark, the weather) and its new
+  enemies, each of which has to show what it is about to do; an expedition to its end, one put aside and taken up after a
+  restart, and one for two; the ship's guns and its damage in the workshop and in flight; radio calls beside the field in
+  a wide and in a narrow window; a screen above 60 Hz; the paint for a campaign finished in another part.
 - **New in 1.0.0:** the campaign for two with two pads; New Game+ from a finished save; practice of a boss and of a
   mission; daily survival (and a new run after midnight); a replay recorded and played back; an achievement unlocked
   and the statistics counting; each accessibility option (bullet contrast, every colour-blind palette, game speed,
@@ -47,9 +53,9 @@ The app tests, the playing and the pictures use the graphics card: check that no
   pitch or silence, and `tools/clap_music.py` ranks each piece against its description.
 - **Languages:** the new screens once in German and once in English (Options > Language).
 - **Steam Deck:** the Linux archive on the Deck, added as a non-Steam game, started in Gaming Mode: full screen at
-  1280 x 800, the Deck's controls, each graphics quality, the benchmark's numbers (for `docs/STORE.md`), suspend and
+  1280 x 800, the Deck's controls, each graphics quality, the benchmark's numbers (`--bench all`, `--bench grounds`), suspend and
   resume. `ZenithLancer --deckcheck` draws every screen at 1280 x 800 with the Deck's text size and names the smallest
-  text (30.10.2026: 14.9 px, the HUD's labels; Valve asks for at least 9 px).
+  text (23.12.2026: 16.6 px, the plan's labels and the HUD's smallest; Valve asks for at least 9 px).
 - **Trailer:** `python tools/gpu_queue.py python tools/make_trailer.py` cuts about a minute from missions flown by the
   autopilot (cards in the game's font, the workshop, the title music) into `dist/trailer/zenith_lancer_trailer.mp4`
   (attach it to the release) and writes the README's GIFs `docs/shots/motion_*.gif`. Single clips:

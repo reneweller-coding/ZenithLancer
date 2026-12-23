@@ -23,6 +23,8 @@ Deck (Linux build, 1280×800, pad).
 - **Bossjagd** – every boss in a row (opens after the campaign).
 - **Überleben** – one long mission under arcade rules whose waves rise through all five episodes until the
   lives are gone; its own seed or the day's (see "Survival").
+- **Expedition** – a run across a map of 14 stations with one ship, a card after every stretch, refits that last for
+  the run; the day's or a free one, for one or two (see "Expedition").
 - **Kampagne für zwei** – the campaign with a second pilot of their own gear and money (the save keeps both;
   `p2.` lines). The workshop serves one pilot at a time (Tab / Y). A pilot shot down comes back after 8 s while the
   other one flies; the mission is lost only when both are down at once. The second pilot joins or leaves in the
@@ -66,7 +68,8 @@ unmultiplied, so the workshop's economy is the same. Score lists made before the
 
 ## Replays, achievements, the play log
 
-Every mission is recorded (`src/Replay.*`, `<user>/replays/*.zlr`, the newest 40 and the best of each score list):
+Every mission is recorded (`src/Replay.*`, `<user>/replays/*.zlr`, the newest 40, 28 stretches of
+expeditions and the best of each score list):
 the set-up and the pilots' inputs, quantized before the World sees them, so a replay plays the same to the bit. A
 boss fought again and an arcade continue are marks in it. Replays of another version or platform may drift.
 Achievements and statistics (`src/Achieve.*`, `data/lang/achievements.txt`) count from the World's statistics at
@@ -78,8 +81,59 @@ each mission's end and a few moments in flight (a boss down without a hit). Ever
 Enemy bullets strong (a wider dark halo) or in one colour for red-green or blue-yellow colour blindness; the game
 speed 70–100 %; auto-bomb (the special fires when the armour is under a quarter and a bullet is close); dimmed
 flashes; voices on or off. Graphics: Smooth (67 % of the pixels, four bloom passes, 2500 particles), Balanced (80 %,
-the Steam Deck's default), Quality (all). `--bench [all]` flies the opening and the boss of each episode's last
-mission and writes the frame rates to `<user>/bench.txt`.
+the Steam Deck's default), Quality (all). `--bench [all]` flies the opening, the change of ground and the boss of each episode's last
+mission and writes the frame rates to `<user>/bench.txt`;
+`--bench grounds` draws every ground of the missions for a second and lists the dearest first.
+
+## The instruments beside the field (`src/AppHud.cpp`)
+
+The field is a strip of 720 × 800; what the pilot reads stands in the panels left and right of it, and the field stays
+free (only the warning before a boss, the mission's title at its start and the flight school's lessons lie over it).
+
+- **What a pilot looks at in a fight lies low, beside the ship; what rarely changes lies high.** Alone: the gear in the
+  upper left corner (hull, guns with their power levels, sidekicks with ammunition or charge, the special's charges),
+  the radio below it; the mission with its progress in the upper right corner, score, chain, credits or lives, shield,
+  armour and energy in the lower right one. For two each pilot has a panel with everything of their own, the first the
+  left, the second the right one; the radio speaks below the first, the mission stands below the second.
+- **A boss** takes the mission's board over: its name (on two lines if it must be) and a gauge in its red. The
+  timeline stands still then, so the progress bar would say nothing.
+- **Signs** (`ui::IconE`) are those of the pickups' tokens: the ring fills the shield, the plus the armour, the arrow up
+  raises the front gun, the arrow down the rear one, the star is the special.
+- **Low armour** (under 30 %): the armour's row lights up, the board's frame pulses, and the field's edges glow from
+  outside – seen in the corner of the eye. For two only the edge of the pilot in danger. The glow is red, or the
+  colour chosen for the enemies' bullets (the aids for colour blindness); with dimmed flashes it swells slowly.
+- **The radio**: the speaker's face as large as the text leaves room for, name and text below, sliding in from the
+  screen's edge, the picture opening from its middle line. The text is broken into lines as a whole and then typed. It
+  takes the chosen text size and goes smaller only where the panel is full, never below 15 pixels on 800 lines
+  (`ui::smallest`); the longest call has 268 letters. A call stays for as long as it takes to read
+  (`App::callTime`), or while its voice speaks.
+- **Boards** are written by functions that run twice, measuring and drawing (`Board`), so every text size fits: the
+  board's texts shrink together when it would grow too high.
+- **Narrow windows**: under 200 units (of 1080) beside the field a thin strip over its top shows score and gauges, the
+  boss under it, and the radio is a see-through strip at the top. Panels too narrow to read in (4:3) keep the boards and
+  leave the radio at the field's top.
+
+Pictures of it: `--shot FILE --level NAME --at S [--pilots 2] [--call KEY] [--armour SHARE] [--size WxH]`.
+
+## Between two steps (`src/Motion.*`)
+
+The game steps 60 times a second, whatever the screen does. Drawn is the way between the last two steps, at the moment of
+the picture (`m_acc / Dt`): `Motion::keep` notes where everything is before each step, `Motion::at` gives a copy of the
+World in which pilots, sidekicks, enemies, shots, lasers, bonds, pickups, the ground's plans, the scroll position and the
+boss bar stand on their way. The renderer draws that copy and knows nothing of it. The picture is behind the game by one
+step at most.
+
+- Enemies are known again by their id; shots, lasers and pickups by a number `Motion` gives them (`m_tag`; the game never
+  reads it).
+- Nothing is blended over a jump: a blinker's leap (and its parts'), a pilot's return, anything farther than 60 units in
+  a step (the fastest shots make 25), a World put back to a checkpoint or flown ahead (its clock did not go on by one
+  step). What was born stands where it appeared; a shot fired comes out of its muzzle, a ruin lies where the ground was.
+- The World's events are played once a step as before. Sparks, smoke and burned places move by the time the picture
+  went on – at game speed 70 % and in fast replays too –, exhaust comes in sixty puffs a second at any frame rate.
+- `--motiontest` flies missions with pictures of 144, 120, 90, 60 and 50 a second and uneven ones, and checks that
+  everything is on its way, that steady flight goes on evenly from picture to picture (its pace deviates by under 3 %;
+  without the blending by about 90 %), that buildings ride with the ground, and that the World ends the same to the bit
+  as one nobody looked at.
 
 ## Voices, portraits, music layers
 
@@ -100,6 +154,26 @@ fire and damage above Normal grow in over the first two episodes, while the gear
 episode 1, 85 % in episode 2 (`World::begin`). The autopilot (mortal, the episode's middle gear) wins 58–59 of 60 on
 Unmöglich, 43 on Selbstmord and 16 on Zenit (30.10.2026).
 
+## The ground under way
+
+Variety is what the ground is for: no two missions of an episode share one, and most missions fly over two or three
+that tell where the radio says they are (data/themes_more.txt, `journey` in the levels; docs/DATA.md, Themes).
+
+- **Surfaces.** The older ones are branches of one shader (src/Terrain.cpp, src/TerrainMade.cpp). The fifty newer ones
+  are entries of a table (`SurfaceKind`, src/TerrainMore.h): a height function on the processor, the text of `land()`
+  for the shader, the small things standing on it. One program is compiled for each surface and fluid and shared by all
+  themes that use it; colours, `form`, `turn` and `size` are uniforms. Scenes of deep space work the same (`SkyScene`).
+- **Two grounds at once** (src/TerrainShift.h/.cpp). While a border is on screen, Terrain holds the next ground as a
+  second Terrain and draws both, each only on its side: `GroundBorder::distance( x, g )` is one function in C++ and in
+  GLSL, so the simulation (`World::depthAt`, houses on land, ships on water), the relief and the picture agree. Heights
+  meet within 80 units on either side; light, fog, clouds and foreground follow the share of the view the next ground
+  has. When the border has left the screen the old ground goes.
+- **No hitch.** All grounds of a mission are compiled at its first picture (`Terrain::warm`, called by
+  `Renderer::followGround`), pictures and programs are kept and shared, chunks of the next ground are built by the
+  worker before the border comes into view.
+- **In the simulation** the journey is an event (`shift`), so replays and co-op stay in step; the structures' sets
+  change at the border, and each side is settled in its own way (src/Settle.cpp).
+
 ## The ground's structures
 
 Tyrian's ground was full of things to wreck, up to 25 kinds on a level; this one has 26–30 per world, 333 in all
@@ -111,6 +185,14 @@ Tyrian's ground was full of things to wreck, up to 25 kinds on a level; this one
 - 5–7 small things between them: drums, crates, lamps, carts, boats, barriers, power cells, parked drones, fungi.
 - 3 guns and pads: flak nests and rocket batteries (spore cannons and crystal throwers on the living worlds) that
   shoot back, and launch pads (hatcheries) from which a flier of the episode rises into the fight, three at most.
+
+Every world builds its own way (tools/gen_architecture.py with tools/arch/): recolours of one silo read as recycling, so a
+world is described by how it makes a wall, a roof, a tank, a mast, and each function by several ways of putting these
+together. Grounds that are a place of their own have their own people on top of that: 20 peoples on 103 grounds, 558
+buildings of the 891 in all, and no two of all are the same parts in other numbers and colours. They keep the strength, size and worth of what they stand
+in for, so the balance is the old one. Roofs are held dark and lamps small (`calm()`): shots and pickups fly above
+them. Where a ground is open to space (ring bands, open decks) nothing is built (Terrain::openAt). 25 landmarks, so that
+the two or three grounds of a mission each have a different one.
 
 The game scatters them as the ground scrolls, with their own random numbers, and builds up the first picture of a
 mission at once. Shots fly on through them; the kill ratio, the medals, the chain, the music's intensity and the
@@ -126,6 +208,44 @@ The simulation of all missions (the autopilot, Normal; Veteran without lives) wi
 without it: Normal is still won everywhere; credits +5–28 %; the damage taken rises (the guns, the pads' fliers, and
 the autopilot flies to every pickup), most in episode 1; Veteran without lives loses 4 missions instead of 2; the
 autopilot's share of the scripted enemies drops by 7–12 points (more targets to choose from).
+
+## Enemies with a habit of their own (`data/enemies/foes.txt`, `src/Foes.cpp`)
+
+Most enemies were told apart by their path and their gun. These each do something no other does, or in a way of its
+own, and are told apart by it before they fire: 40 kinds in this part, no model used
+twice and none of them a recolour. The keys are in docs/DATA.md, "What an enemy can do". Rules they were made by:
+
+- **A tell, then an answer.** A shutter flashes before the bay opens; a ring closes before the shell strikes; the
+  sight has to hold its line; the boil shows where the diver comes up; the false pickup flickers. Each can be
+  answered with the ship alone, without a certain gun: shoot into it, fly in, fly round, shake, cross its line.
+- **Alone first.** Where a kind first comes in the campaign it comes alone, with some seconds of quiet about it, in
+  its easiest form. Later it comes in pairs and beside others.
+- **Instead, not on top.** `tools/compose_foes.py` put them into the missions: it takes away as much of the most
+  frequent old waves near them as they are worth, never a wave that carries something to pick up, and leaves no hole
+  in the sky. It works from the missions as they were before (`--base DIR`, a copy of
+  data/ without them), so it can be run again after a change.
+- **Where the ground suits.** Submarines come over water, borers out of earth and ice, convoys over ground even enough
+  to drive on, false houses where houses stand: the script reads the mission's `journey` and the themes' `style`, and a
+  first appearance waits for its ground, if need be until the next mission.
+- **Brought along is not counted.** Wagons, segments, launched and called ones are not in the kill ratio.
+- **The autopilot knows them:** it flies under the dome, shakes off what clings, leaves the search light and the
+  places about to be struck, shoots a worm at its tail and past a mirror's edge, and lets the false pickups be.
+
+The autopilot through all 72 missions, before and after (one seed; the pay is the sum of the missions):
+
+| flight | won | credits | damage taken |
+|---|---|---|---|
+| Normal, gear kept | 72 → 72 | 2,138,033 → 2,143,446 | 987 → 1,075 |
+| Hard, `--mortal` | 71 → 72 | 2,407,523 → 2,278,680 | 3,609 → 4,320 |
+
+| episode | new kinds (* a mini-boss) |
+|---|---|
+| 1 | Ember Shoal (a shoal); Cart Chain (worm); Slag Burrower (dives); Ore Truck (on the road, flees when hit); Escort Halftrack (on the road, flees when hit); Casting Carrier (a bay that opens); The Rolling Mill * (lays) |
+| 2 | Spray Hopper (off the walls); Hunter Submarine (dives); Barrage Balloon (moored to a winch); Chain Layer (lays); Mirror Crab (throws shots back); The Trawler * (lays) |
+| 3 | Flicker Shard (blinks); Pilfer Mite (steals); Decoy Pod (a mimic); Lens Weaver (bends shots); Snare Twins (tethered); The Scrap Magnet * (pulls) |
+| 4 | Seed Pendulum (swings); Chain Centipede (worm); Burr (clings, blast); Dome Beetle (a dome); Fire Bomber (fire bombs); Lurking Hut (a mimic); The Joinery * (joins to one ship) |
+| 5 | Guttering Spark (fades); Light Scribe (a burning track); Sun Marksman (a sight); Static Fork (jams); Praetor (with guards); Ammunition Tug (shy, drives the others, blast); The Mirror Queen * (throws shots back) |
+| 6 | Crystal Hail (plunges, blast); Deep Diver (dives); Thunder Mortar (mortar); Sounder (echo); Weather Eye (a search light); Breach Wedge (plunges, blast); The Storm Cell * (a bay that opens) |
 
 ## The world
 
@@ -261,7 +381,62 @@ music. The same seed gives the same mission; the daily seed (the local date, has
   last is the greatest, to the music `final`. A boss with its parts holds 800 + 150 a minute hit points at most
   (`hp=` on the boss event). After it a shield and an armour pickup.
 - **Grounds.** After every boss a new ground: a mission of the episode the next cycle lies in, a ground not flown
-  yet, with its music and scroll speed.
+  yet, with its music and scroll speed; halfway through a cycle it goes over into a second one. No flash, always a border.
 - **Balance** (`--sim survival --mortal --seed N`, the autopilot as the Lancer): on Normal the run ends after
   13–19 minutes (16 on average over 15 seeds), the first death after 7–14; on Leicht after ~20, on Schwer after
   9–25, on Unmöglich after ~8.
+
+## Expedition (`src/Expedition.cpp`, `src/Perks.cpp`, the screens in `src/AppExpedition.cpp`)
+
+A run through 14 columns of places (`expeditionMap`), the way chosen a column at a time among two or three: about ten
+stretches of 64–76 s, bosses in columns 5 and 10 and one of the campaign's greatest in column 14, a quarter of an hour
+in flight. No clock runs anywhere outside a stretch. The World plays it in a mode of its own (`ModeE::EXPEDITION`): the
+campaign's money and drops, no lives, no boss retry, the refits.
+
+- **Places.** *Flight*; *rough flight* (0.4 tiers on, denser, +20 % hit points; rarer cards and a bounty of a quarter
+  of the stop's price); *supply stop* (15 % armour for nothing, then repairs and goods for the run's credits; there is
+  always one within reach before a boss); *incident* (ten of them: a few lines, two or three choices, every effect and
+  every risk said before the choice); *boss*. An incident may put the swarm on the pilot's trail: the next flight is
+  then a rough one.
+- **Stretches** (`stretch` in `src/Survival.cpp`) are made like the survival flight, from the same pool of the
+  campaign's waves, grounds and bosses, with a tier from 1.0 to 5.4 and a *press* (how many waves at once, how close)
+  in place of the minutes flown. No ground and no boss twice in a run while there are others (`castStretches`).
+  A boss that holds out for more than a minute and a half burns out (`World::wearBosses`): the gear is what the cards
+  gave, and nobody shall stand before a boss for ever.
+- **Cards** (`expeditionCards`): one of gear, one refit, one of either, in three rarities (*Serie*, *Sonderbau*,
+  *Prototyp*) – by the place flown and a little by how far the run is. Gear comes from the Catalog by tier: the gun
+  fitted, one to three levels up; another gun at the level that beats the one fitted by 8, 22 or 36 %; the next better
+  shield, generator, hull; a sidekick for the empty or lesser side. None of them may be taken for credits instead.
+- **Refits** (*Umbauten*, `Perks.h`): 25, nine stock (up to three times each), twelve custom, four prototypes. They are
+  code and not a data file: a refit *is* a rule of the simulation, a line of data could name one but not make one; they
+  name no item, so the core shared by the parts carries them everywhere; and a new data file would change the
+  data's checksum and with it every replay. Sim.cpp asks `Player::perk()`; without refits every number is the same to
+  the bit (the golden replays). What a kill sets off (arcs, blasts) happens after the step's hits and sets off nothing
+  itself. A refit is only offered to a ship it is of use to (`PerkNeedE`: the coolant loop, say, only as a card and only
+  where guns and shield want more than the generator gives). `--refits` compares the autopilot's flights with each of them.
+- **Two pilots**: each their own gear, refits, armour and cards, one purse; everything holds 90 % more and comes denser.
+  A pilot shot down comes back after 8 s with a third of the armour while the other flies.
+- **Difficulty**: an expedition has one ship and no second try, so it takes 45 % of what a difficulty adds to Normal.
+- **Seeds**: the map, the stretches, the cards, the goods and the incidents' luck come from the run's seed and the
+  choices made, each from a stream of its own. The day's run takes the date's seed (another one than the survival
+  flight's) on Normal. A replay keeps the stretch as "seed column place alert pilots" with refits and armour in its
+  header and makes the mission again.
+- **Putting a run aside**: `<user>/expedition.txt` is written after every decision and every stretch, never in flight:
+  a run cut off in flight goes on from the map before it. It goes when the run ends. A file that is cut short, or
+  names gear or places the data does not have, is not offered.
+- **Score**: the flights' points; who arrives gets the credits left as points and a fifth on top. Lists of their own
+  (`expedition_`, `expedition2_`, `expday_`), the day's best in the profile (`expday`).
+- **Balance** (`--expedition SEED --runs N --mortal`: the autopilot as the first arcade pilot, a simple rule for the map
+  and the cards, 120 runs each, 23.12.2026): it arrives in 100 % of the runs on Kadett, 92 % on Leicht, 50 % on Normal,
+  20 % on Schwer, 8 % on Unmöglich, 1 % on Selbstmord and never on Zenit; two autopilots arrive in 62 % on Normal. A
+  run that arrives is 13 minutes in the air. On Normal most are lost in columns 11 to 13. The other ships lie between
+  48 and 83 % (each begins with its gun at the first ship's strength). The enemies of parts II and III shoot less, so
+  their waves come denser (`PartPress`): 50 and 58 % on Normal, 15 % on Unmöglich.
+
+## The other parts of the series (`src/Series.cpp`)
+
+The parts' player folders lie side by side. At its start each part reads the others' `profile.txt` (or the copy
+beside it) and `feats.txt`: an open boss rush or a `campaign_diff` counter means a campaign finished there. Nothing is
+ever written into another part's folder; what is missing or damaged says nothing. Each part finished opens its paint
+in the archive (`part:N` in `paints()`) and adds a fifth of the episode's start money to new campaigns, which the slot
+screen and the choice of the episode say. The profile remembers it (`parts`), so it stays when the other part goes.

@@ -78,6 +78,8 @@ struct Profile
     bool                                         m_school = false;     ///< the flight school finished
     int                                          m_scoring = 0;        ///< the scoring the lists were made under (2: chains)
     std::map<std::string, long long>             m_challenges;         ///< each challenge code's best score
+    std::map<std::string, long long>             m_expDays;            ///< the day's expedition: the best score of a day
+    std::set<int>                                m_parts;              ///< other parts of the series finished here (Series.h)
     std::map<std::string, int>                   m_medals;             ///< each mission's best medal (1 bronze, 2 silver, 3 gold)
 
     void load( const std::string &path );
@@ -121,6 +123,7 @@ struct Campaign
     long long                m_score2 = 0;      ///< ... score
     int                      m_plus = 0;        ///< New Game+: the rounds finished before this one
     bool                     m_intro = false;   ///< the episode's intro is still to be shown (the epilogue after the credits)
+    int                      m_prices = 2;      ///< the workshop's prices it was saved under (1: up to version 1.2)
 
     void load( const std::string &path );
     bool save( const std::string &path ) const;

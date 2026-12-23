@@ -1,0 +1,282 @@
+{
+ "name": "ZenithLancer worlds",
+ "style": "instrumental video game soundtrack, no vocals, clear memorable melody, modern full production, seamless loop",
+ "key": "A minor",
+ "bpm": 130,
+ "timesig": "4",
+ "takes": 2,
+ "format": "flac",
+ "seed": 88101,
+ "cues": [
+  {
+   "id": "e1_c",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 122,
+   "key": "D minor",
+   "timesig": "4",
+   "style": "gritty desert rock with slide guitar, stomping live drums, handclaps, a lonely whistle-like synth lead, dust and heat"
+  },
+  {
+   "id": "e1_d",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 128,
+   "key": "G minor",
+   "timesig": "4",
+   "style": "funky breakbeat with slap bass, wah guitar, brass stabs and a cheeky organ, a smugglers' run over canyons"
+  },
+  {
+   "id": "e1_e",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 100,
+   "key": "E minor",
+   "timesig": "4",
+   "style": "slow heavy industrial march, clanking chains, hammered anvils, distorted cello, molten sub bass"
+  },
+  {
+   "id": "e1_f",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 150,
+   "key": "A minor",
+   "timesig": "4",
+   "style": "fast surf-tinged spy music on electric guitar with twang, racing drums, vibraphone, cool and dangerous"
+  },
+  {
+   "id": "e2_c",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 118,
+   "key": "C major",
+   "timesig": "4",
+   "style": "bright island groove with steel pans, marimba, warm round bass, breezy synth flute, sunlight on waves"
+  },
+  {
+   "id": "e2_d",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 172,
+   "key": "F minor",
+   "timesig": "4",
+   "style": "liquid drum and bass, deep reese bass, airy pads, sparkling electric piano, a wide yearning lead"
+  },
+  {
+   "id": "e2_e",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 96,
+   "key": "D minor",
+   "timesig": "6",
+   "style": "rolling sea shanty rhythm in six on concertina-like synth, fiddle, frame drum and low brass, stormy and proud"
+  },
+  {
+   "id": "e2_f",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 132,
+   "key": "B minor",
+   "timesig": "4",
+   "style": "dark dub techno with rain, distant thunder, echoing chords, a pulse like a ship's sonar"
+  },
+  {
+   "id": "e3_c",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 90,
+   "key": "E minor",
+   "timesig": "4",
+   "style": "spacious trip hop with vinyl crackle, brushed drums, glassy bells, mournful trumpet over a dark string bed"
+  },
+  {
+   "id": "e3_d",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 140,
+   "key": "C minor",
+   "timesig": "4",
+   "style": "driving progressive rock with odd accents, hammond organ, distorted bass, soaring guitar melody in deep space"
+  },
+  {
+   "id": "e3_e",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 124,
+   "key": "F minor",
+   "timesig": "4",
+   "style": "minimal techno built from metal clicks, relay sounds and radio noise, a slowly opening acid line"
+  },
+  {
+   "id": "e3_f",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 160,
+   "key": "G minor",
+   "timesig": "4",
+   "style": "frantic breakcore light with crisp chopped drums, music box melody, warm synth bass, playful and tense"
+  },
+  {
+   "id": "e4_c",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 112,
+   "key": "A minor",
+   "timesig": "4",
+   "style": "tribal percussion with kalimba, bamboo flutes, log drums, shakers and a warm analog bass, green and alive"
+  },
+  {
+   "id": "e4_d",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 136,
+   "key": "D minor",
+   "timesig": "4",
+   "style": "unsettling acid electronica, squelching bass, insect-like clicks, swarming strings, off-beat drums"
+  },
+  {
+   "id": "e4_e",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 104,
+   "key": "G major",
+   "timesig": "4",
+   "style": "neon city funk with talkbox-like synth lead, rhodes, crisp disco drums, night drive over lights"
+  },
+  {
+   "id": "e4_f",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 146,
+   "key": "C sharp minor",
+   "timesig": "4",
+   "style": "epic hybrid orchestral action, spiccato strings, taiko drums, french horns, a rising heroic theme"
+  },
+  {
+   "id": "e5_c",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 126,
+   "key": "E major",
+   "timesig": "4",
+   "style": "blazing euphoric trance with sunlit supersaws, choir-like pads, gospel chords, unstoppable forward drive"
+  },
+  {
+   "id": "e5_d",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 108,
+   "key": "B flat minor",
+   "timesig": "4",
+   "style": "cold crystalline electronica, glass harmonica, precise clicks, a mathematical counterpoint of plucks"
+  },
+  {
+   "id": "e5_e",
+   "type": "loop",
+   "bars": 32,
+   "bpm": 152,
+   "key": "D minor",
+   "timesig": "4",
+   "style": "speed metal gallop with twin guitar harmonies, double kick drums and church organ, defiant"
+  },
+  {
+   "id": "e5_f",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 84,
+   "key": "F major",
+   "timesig": "3",
+   "style": "solemn waltz for strings and celesta that grows into brass and timpani, grand and sad"
+  },
+  {
+   "id": "e6_c",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 116,
+   "key": "A flat major",
+   "timesig": "4",
+   "style": "dreamy synthwave with gated drums, soft saxophone lead, golden clouds, wide and wistful"
+  },
+  {
+   "id": "e6_d",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 144,
+   "key": "E minor",
+   "timesig": "4",
+   "style": "stormy electro with thunderous toms, crackling arpeggios, howling theremin-like lead"
+  },
+  {
+   "id": "e6_e",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 98,
+   "key": "C minor",
+   "timesig": "4",
+   "style": "slow ring-like piano ostinato, deep sub pulses, harp glissandi, strings that open like a sunrise"
+  },
+  {
+   "id": "e6_f",
+   "type": "loop",
+   "bars": 24,
+   "bpm": 134,
+   "key": "B minor",
+   "timesig": "4",
+   "style": "deep mysterious progressive house, resonant singing bowls, crystal chimes, a searching melody from far below"
+  },
+  {
+   "id": "e1_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 158,
+   "key": "D minor",
+   "timesig": "4",
+   "style": "boss fight, ferocious big beat with detuned guitars, siren synth, pounding drums"
+  },
+  {
+   "id": "e2_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 150,
+   "key": "F minor",
+   "timesig": "4",
+   "style": "boss fight, deep sea monster theme with low brass, whale-like synth calls, thundering taiko, fast strings"
+  },
+  {
+   "id": "e3_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 166,
+   "key": "E minor",
+   "timesig": "4",
+   "style": "boss fight, neurofunk drum and bass with growling bass and mechanical screeches"
+  },
+  {
+   "id": "e4_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 148,
+   "key": "G minor",
+   "timesig": "4",
+   "style": "boss fight, hive queen theme, buzzing dissonant strings, tribal drums, distorted acid bass"
+  },
+  {
+   "id": "e5_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 160,
+   "key": "C minor",
+   "timesig": "4",
+   "style": "boss fight, baroque organ toccata over hard techno drums, blinding and merciless"
+  },
+  {
+   "id": "e6_boss2",
+   "type": "loop",
+   "bars": 16,
+   "bpm": 142,
+   "key": "A minor",
+   "timesig": "4",
+   "style": "boss fight, storm god theme with choir-like synths, war drums, electric cello, lightning arpeggios"
+  }
+ ]
+}

@@ -63,6 +63,9 @@ struct ReplayHeader
     Loadout                 m_load[2];                 ///< each pilot's gear (World::addPlayer)
     int                     m_lives[2] = { 0, 0 };     ///< each pilot's lives as World::addPlayer takes them
     long long               m_score[2] = { 0, 0 };     ///< each pilot's score at the start
+    std::string             m_stretch;                 ///< an expedition's stretch (Expedition.h stretchText; "" none)
+    PerkSet                 m_perks[2] = {};           ///< ... each pilot's refits (World::setRefits)
+    float                   m_armor[2] = { 1, 1 };     ///< ... and the armour left (0..1)
     std::string             m_date;                    ///< local time "YYYY-MM-DD hh:mm:ss" (begin fills it if empty)
     std::string             m_lang;                    ///< the language it was played in ("de", "en")
     ReplayEndE              m_end = ReplayEndE::OPEN;  ///< the result
@@ -83,9 +86,16 @@ struct ReplayHeader
 PlayerInput quantize( const PlayerInput &in );
 
 /**
+ * @brief A gear as text, in parseLoadout's words (replays and an expedition's file).
+ * @param[in] o  the gear
+ * @return "ship=...,front=...:3,rear=-:1,..."
+ */
+std::string loadoutText( const Loadout &o );
+
+/**
  * @brief A mode's name in a replay.
  * @param[in] mode  the mode
- * @return "campaign", "arcade", "bossrush" or "preview"
+ * @return "campaign", "arcade", "bossrush", "preview" or "expedition"
  */
 const char *modeName( ModeE mode );
 
@@ -246,9 +256,11 @@ std::vector<ReplayHeader> listReplays( const std::string &dir );
  *        do not count.
  * @param[in] dir   the folder
  * @param[in] keep  how many of the others stay
+ * @param[in] only  only this mission's replays are looked at ("" all)
+ * @param[in] but   ... and not this one's ("" none left out)
  * @return how many were deleted
  */
-int pruneReplays( const std::string &dir, int keep );
+int pruneReplays( const std::string &dir, int keep, const std::string &only = "", const std::string &but = "" );
 
 /**
  * @brief Checks the file itself (for --replaytest): random input of two pilots (stick, mouse, buttons, short and

@@ -6,11 +6,13 @@
 #include "Data.h"
 
 #include "Lang.h"
+#include "Terrain.h"
 
 #include <algorithm>
 #include <cstdio>
 #include <filesystem>
 #include <fstream>
+#include <functional>
 #include <set>
 #include <sstream>
 
@@ -155,19 +157,21 @@ const std::set<std::string> ShotKeys = { "lv",    "mode",   "n",      "dx",     
                                          "dmg",   "size",   "pierce", "life",   "home",   "amp",   "freq",
                                          "radius", "color", "sprite", "every",  "x",      "y",     "accel",
                                          "range", "chain",  "width",  "bounce", "drag",   "spin",  "jitter",
-                                         "delay", "length", "trail",  "split",  "slow",   "push", "phase" };
+                                         "delay", "length", "trail",  "split",  "slow",   "push", "phase",
+                                         "absorb", "span", "ripen", "return" };
 const std::set<std::string> FireKeys = { "every", "delay", "speed", "n",     "spread", "dir",  "bullet", "color",
                                          "burst", "gap",   "rot",   "accel", "from",   "until", "x",     "z",
                                          "mirror", "cap",  "spawn", "turn",  "dur",    "warn", "width",  "size",
                                          "damage", "life", "diff",  "aim",   "arc",    "sweep", "parts", "path",
                                          "side",  "amp",   "freq",  "stop",  "wait",   "cx",   "cy",     "r",
-                                         "pts",   "exit",  "phase" };
+                                         "pts",   "exit",  "phase", "splinters" };
 const std::set<std::string> WaveKeys = { "n",     "form",  "x",     "y",     "spacing", "gap",   "path", "side",
                                          "mirror", "speed", "amp",  "freq",  "stop",    "wait",  "dir",  "turn",
                                          "cx",    "cy",    "r",     "pts",   "dur",     "rows",  "cols", "dx",
                                          "dy",    "spread", "repeat", "every", "diff",   "range", "leave", "accel",
                                          "delay", "hp",    "drop",  "value", "item",    "exit",  "face", "phase",
-                                         "item2", "chance", "loop",  "orbit", "seed",   "hold",  "clear", "bonus" };
+                                         "item2", "chance", "loop",  "orbit", "seed",   "hold",  "clear", "bonus",
+                                         "hops" };
 
 }   // namespace
 
@@ -376,6 +380,24 @@ void loadoutLine( Loadout &o, const Line &l )
     else if ( l.m_key == "special" ) o.m_special = l.arg( 0 );
 }
 
+/** @brief A model's skin as the data name it, checked. */
+std::string skinOf( const std::string &s, const std::string &where, std::vector<std::string> &warnings )
+{
+    if ( s != "built" && s != "grown" && s != "crystal" && s != "rock" ) warnings.push_back( where + ": unknown skin " + s );
+    return s;
+}
+
+/** @brief A "mount" line with its place as the key: "mount front x=5 z=-10". */
+Line mountOf( const Line &l, std::vector<std::string> &warnings )
+{
+    Line m = l;
+    m.m_key = l.arg( 0 );
+    if ( m.m_key != "front" && m.m_key != "centre" && m.m_key != "rear" && m.m_key != "side" && m.m_key != "gen" && m.m_key != "shield" &&
+         m.m_key != "special" )
+        warnings.push_back( l.where() + ": unknown mount " + m.m_key );
+    return m;
+}
+
 void unknown( const Block &b, const Line &l, std::vector<std::string> &errors )
 {
     errors.push_back( l.where() + ": \"" + l.m_key + "\" is not known in a " + b.m_type );
@@ -383,13 +405,22 @@ void unknown( const Block &b, const Line &l, std::vector<std::string> &errors )
 
 }   // namespace
 
+bool fitsPattern( const std::string &name, const std::string &pattern )
+{
+    size_t star = pattern.find( '*' );
+    if ( star == std::string::npos ) return name == pattern;
+    size_t tail = pattern.size() - star - 1;
+    return name.size() + 1 >= pattern.size() && name.compare( 0, star, pattern, 0, star ) == 0 &&
+           name.compare( name.size() - tail, tail, pattern, star + 1, tail ) == 0;
+}
+
 bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods )
 {
     m_dir = dir;
     const std::vector<std::string> types = { "model",  "enemy",     "front",  "rear",   "sidekick", "ship",
                                              "generator", "shield", "special", "level", "episode",  "cube",
                                              "briefing", "radio",   "intro",   "ending", "bio",     "difficulty", "debrief",
-                                             "pilot",   "theme" };
+                                             "pilot",   "theme",    "capital", "mood",    "skin",    "mounts" };
     std::vector<std::string> files, enFiles;
     std::error_code          e;
     if ( !fs::is_directory( dir, e ) )
@@ -399,6 +430,7 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
     }
     // The game's data, then each mod's on top: a mod's entry of the same name replaces the game's.
     std::vector<Block> blocks;
+    std::map<std::string, std::vector<Line>> mounts;   // data/looks: where the hulls' guns sit
     size_t             own = 0;   // the blocks before this are the game's own (twice defined there is an error)
     std::vector<std::string> dirs = { dir };
     dirs.insert( dirs.end(), mods.begin(), mods.end() );
@@ -423,6 +455,8 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
         for ( const std::string &f : here )
         {
             std::string rel = fs::relative( f, d, e ).generic_string() + "\n";
+            // How things look changes no replay.
+            if ( rel.rfind( "looks/", 0 ) == 0 ) continue;
             for ( char c : rel ) hash = ( hash ^ (unsigned char)c ) * 1099511628211ull;
             std::ifstream in( f, std::ios::binary );
             for ( char c; in.get( c ); )
@@ -468,9 +502,28 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                 }
                 else if ( l.m_key == "scale" )
                     m.m_scale = l.argNum( 0, 1.0f );
+                else if ( l.m_key == "skin" )
+                    m.m_skin = skinOf( l.arg( 0 ), l.where(), m_warnings );
+                else if ( l.m_key == "mount" )
+                    m.m_mounts.push_back( mountOf( l, m_warnings ) );
                 else
                     unknown( b, l, m_errors );
             }
+        }
+        else if ( b.m_type == "skin" )
+        {
+            std::string skin = skinOf( b.m_name, where, m_warnings );
+            for ( const Line &l : b.m_lines )
+                if ( l.m_key == "of" )
+                    for ( const std::string &n : l.m_args ) m_skins.push_back( { n, skin } );
+                else
+                    unknown( b, l, m_errors );
+        }
+        else if ( b.m_type == "mounts" )
+        {
+            for ( const Line &l : b.m_lines )
+                if ( l.m_key == "mount" ) mounts[b.m_name].push_back( mountOf( l, m_warnings ) );
+                else unknown( b, l, m_errors );
         }
         else if ( b.m_type == "enemy" )
         {
@@ -530,10 +583,41 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                 else if ( k == "invulnerable" ) d.m_invulnerable = l.argNum( 0, 1 ) != 0;
                 else if ( k == "life" ) d.m_life = l.argNum( 0, 40.0f );
                 else if ( k == "scenery" ) d.m_scenery = l.argNum( 0, 1 ) != 0;
+                else if ( k == "afloat" ) d.m_afloat = l.argNum( 0, 1 ) != 0;
                 else if ( k == "swarm" ) d.m_swarm = l.argNum( 0, 1 ) != 0;
                 else if ( k == "worth" ) d.m_worth = l.argNum( 0, 1.0f );
                 else if ( k == "ruin" ) d.m_ruin = l.arg( 0 );
-                else unknown( b, l, m_errors );
+                else if ( k == "site" ) d.m_site = l.arg( 0, "bare" );
+                else if ( k == "act" ) d.m_acts.push_back( l );
+                else if ( k == "tether" ) d.m_tether = l.argNum( 0, 20.0f );
+                else if ( k == "flock" )
+                {
+                    d.m_flock = l.arg( 0 );
+                    d.m_flockN = (int)l.argNum( 1, 4 );
+                    d.m_flockR = l.num( "r", 50.0f );
+                }
+                else if ( k == "split" )
+                {
+                    d.m_split = l.arg( 0 );
+                    d.m_splitN = (int)l.argNum( 1, 2 );
+                }
+                else if ( k == "guard" ) d.m_guard = l.argNum( 0, 120.0f );
+                else if ( k == "mend" )
+                {
+                    d.m_mend = l.argNum( 0, 10.0f );
+                    d.m_mendRange = l.argNum( 1, 160.0f );
+                }
+                else if ( k == "phase" )
+                {
+                    d.m_phaseOn = l.argNum( 0, 2.0f );
+                    d.m_phaseOff = l.argNum( 1, 1.5f );
+                }
+                else if ( k == "pull" )
+                {
+                    d.m_pull = l.argNum( 0, 60.0f );
+                    d.m_pullRange = l.argNum( 1, 260.0f );
+                }
+                else if ( !d.m_foe.read( l ) ) unknown( b, l, m_errors );
             }
             if ( d.m_kind == EnemyKindE::GROUND && d.m_path.m_key == "straight" && d.m_path.m_args.empty() )
                 d.m_path.m_key = "ground";
@@ -674,11 +758,13 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
             uint32_t h = 2166136261u;
             for ( char c : b.m_name ) h = ( h ^ (unsigned char)c ) * 16777619u;
             lv.m_seed = h;
+            std::vector<Line> journey;
             for ( const Line &l : b.m_lines )
             {
                 const std::string &k = l.m_key;
                 if ( k == "title" ) lv.m_title = l.arg( 0 );
                 else if ( k == "title_en" ) lv.m_titleEn = l.arg( 0 );
+                else if ( k == "journey" ) journey.push_back( l );
                 else if ( k == "episode" ) lv.m_episode = (int)l.argNum( 0, 1 );
                 else if ( k == "theme" ) lv.m_theme = l.arg( 0 );
                 else if ( k == "music" ) lv.m_music = l.arg( 0 );
@@ -700,6 +786,9 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                     lv.m_mapY = l.argNum( 1, 0.5f );
                 }
                 else if ( k == "seed" ) lv.m_seed = (uint32_t)l.argNum( 0, 1 );
+                else if ( k == "fleet" ) lv.m_fleets.push_back( l );
+                else if ( k == "landmark" ) lv.m_landmark = l.arg( 0 );
+                else if ( k == "mood" ) lv.m_mood = l.arg( 0 );
                 else if ( k == "at" )
                 {
                     LevelEvent ev;
@@ -715,7 +804,7 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                     ev.m_p.m_args.erase( ev.m_p.m_args.begin(), ev.m_p.m_args.begin() + 2 );
                     static const std::set<std::string> evTypes = { "wave",  "ground", "boss", "pickup", "text",
                                                                    "scroll", "music", "warn", "end",    "clear",
-                                                                   "obstacle", "theme" };
+                                                                   "obstacle", "theme", "shift" };
                     if ( !evTypes.count( ev.m_type ) )
                     {
                         m_errors.push_back( l.where() + ": unknown event " + ev.m_type );
@@ -737,6 +826,18 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                     }
                 }
                 else unknown( b, l, m_errors );
+            }
+            // "journey THEME at=0.35": at that share of the mission the next ground comes into view (more than 1: seconds).
+            // The event is earlier: the border begins beyond what is in view and built up already.
+            for ( const Line &l : journey )
+            {
+                LevelEvent ev;
+                float      at = l.num( "at", 0.5f );
+                ev.m_t = std::max( 1.0f, ( at <= 1.0f ? at * lv.m_length : at ) - 330.0f / std::max( 20.0f, lv.m_scroll ) );
+                ev.m_type = "shift";
+                ev.m_p = l;
+                ev.m_p.m_key = ev.m_type;
+                lv.m_events.push_back( ev );
             }
             std::stable_sort( lv.m_events.begin(), lv.m_events.end(),
                               []( const LevelEvent &a, const LevelEvent &c ) { return a.m_t < c.m_t; } );
@@ -788,6 +889,7 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
                 if ( l.m_key == "title" ) s.m_title = l.arg( 0 );
                 else if ( l.m_key == "from" ) s.m_from = l.arg( 0 );
                 else if ( l.m_key == "portrait" ) s.m_portrait = l.arg( 0 );
+                else if ( l.m_key == "film" ) s.m_film = l.arg( 0 );
                 else unknown( b, l, m_errors );
             }
         }
@@ -834,8 +936,48 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
         }
         else if ( b.m_type == "theme" )
             m_themes.push_back( b );
+        else if ( b.m_type == "mood" )
+        {
+            dup( m_moods.count( b.m_name ) > 0 );
+            m_moods[b.m_name] = b;
+        }
+        else if ( b.m_type == "capital" )
+        {
+            dup( m_capitals.count( b.m_name ) > 0 );
+            CapitalDef &c = m_capitals[b.m_name];
+            c = {};
+            c.m_name = b.m_name;
+            c.m_where = where;
+            for ( const Line &l : b.m_lines )
+            {
+                const std::string &k = l.m_key;
+                if ( k == "side" ) c.m_side = l.arg( 0 );
+                else if ( k == "role" ) c.m_roles = l.m_args;
+                else if ( k == "speed" ) c.m_speed = l.argNum( 0, c.m_speed );
+                else if ( k == "weight" ) c.m_weight = l.argNum( 0, 1.0f );
+                else if ( k == "guns" ) c.m_guns = parseColor( l.arg( 0 ), c.m_guns );
+                else if ( k == "cable" ) c.m_cable = parseColor( l.arg( 0 ), c.m_cable );
+                else if ( k == "turrets" )
+                    for ( const std::string &t : l.m_args )
+                    {
+                        Vector3 v = { 0, 0, 0 };   // "x,z" or "x,z,y"
+                        if ( sscanf( t.c_str(), "%f,%f,%f", &v.x, &v.z, &v.y ) >= 2 ) c.m_turrets.push_back( v );
+                    }
+                else unknown( b, l, m_errors );
+            }
+        }
     }
+    inheritThemes();
     if ( m_difficulties.empty() ) m_difficulties.push_back( { "normal", "Normal" } );
+    // The looks are kept apart from the models: a model's own line counts more, a later pattern more than an earlier.
+    for ( auto &[n, m] : m_models )
+    {
+        if ( m.m_parts.empty() ) m_warnings.push_back( m.m_where + ": model \"" + n + "\" has no parts: nothing would be seen" );
+        for ( auto it = m_skins.rbegin(); it != m_skins.rend() && m.m_skin.empty(); ++it )
+            if ( fitsPattern( n, it->first ) ) m.m_skin = it->second;
+        auto mt = mounts.find( n );
+        if ( mt != mounts.end() && m.m_mounts.empty() ) m.m_mounts = mt->second;
+    }
     // The English stories: the same names as the German ones.
     std::sort( enFiles.begin(), enFiles.end() );
     std::vector<Block> enBlocks;
@@ -859,6 +1001,7 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
             if ( l.m_key == "title" ) s.m_title = l.arg( 0 );
             else if ( l.m_key == "from" ) s.m_from = l.arg( 0 );
             else if ( l.m_key == "portrait" ) s.m_portrait = l.arg( 0 );
+            else if ( l.m_key == "film" ) s.m_film = l.arg( 0 );
             else unknown( b, l, m_errors );
         }
         if ( !m_story.count( b.m_name ) )
@@ -866,6 +1009,56 @@ bool Catalog::load( const std::string &dir, const std::vector<std::string> &mods
     }
     check();
     return m_errors.empty();
+}
+
+void Catalog::inheritThemes()
+{
+    // "like NAME": every line of that theme whose key this one does not name itself. A theme may be like one that is
+    // like another; m_themeKin keeps the first of the line.
+    std::map<std::string, int> state;   // 1: being worked on, 2: done
+    std::function<void( Block & )> take = [&]( Block &b ) {
+        if ( state[b.m_name] == 2 ) return;
+        state[b.m_name] = 1;
+        m_themeKin[b.m_name] = b.m_name;
+        std::string base;
+        for ( const Line &l : b.m_lines )
+            if ( l.m_key == "like" ) base = l.arg( 0 );
+        if ( !base.empty() )
+        {
+            Block *f = nullptr;
+            for ( Block &o : m_themes )
+                if ( o.m_name == base ) f = &o;
+            if ( !f || state[base] == 1 )
+                m_errors.push_back( b.m_head.where() + ": like \"" + base + "\"" + ( f ? " goes in a circle" : " is no theme" ) );
+            else
+            {
+                take( *f );
+                std::set<std::string> own;
+                for ( const Line &l : b.m_lines ) own.insert( l.m_key );
+                std::vector<Line> lines;
+                for ( const Line &l : f->m_lines )
+                    if ( !own.count( l.m_key ) ) lines.push_back( l );
+                b.m_lines.insert( b.m_lines.end(), lines.begin(), lines.end() );
+                m_themeKin[b.m_name] = m_themeKin[base];
+            }
+        }
+        state[b.m_name] = 2;
+    };
+    for ( Block &b : m_themes ) take( b );
+}
+
+const std::string &LevelDef::groundAt( float t ) const
+{
+    const std::string *g = &m_theme;
+    for ( const LevelEvent &ev : m_events )
+        if ( ( ev.m_type == "theme" || ev.m_type == "shift" ) && ev.m_t <= t && !ev.m_p.arg( 0 ).empty() ) g = &ev.m_p.m_args[0];
+    return *g;
+}
+
+const std::string &Catalog::themeKin( const std::string &n ) const
+{
+    auto it = m_themeKin.find( n );
+    return it != m_themeKin.end() ? it->second : n;
 }
 
 void Catalog::check()
@@ -891,11 +1084,68 @@ void Catalog::check()
                     need( it != m_enemies.end() && it->second.m_kind == EnemyKindE::GROUND && it->second.m_scenery, l.where(),
                           "structure " + n + " is no ground enemy with scenery 1" );
                 }
+    // The surfaces and scenes by name.
+    for ( const Block &b : m_themes )
+        for ( const Line &l : b.m_lines )
+        {
+            if ( l.m_key == "style" ) need( Terrain::knowsStyle( l.arg( 0 ) ), l.where(), "style \"" + l.arg( 0 ) + "\" is no surface" );
+            if ( l.m_key == "scene" ) need( Terrain::knowsScene( l.arg( 0 ) ), l.where(), "scene \"" + l.arg( 0 ) + "\" is no scene of space" );
+        }
     // The foreground's kinds (Terrain::drawFore).
     static const std::set<std::string> foreKinds = { "cloud", "smoke", "mist", "girder", "rock", "dust", "rain", "snow" };
     for ( const Block &b : m_themes )
         for ( const Line &l : b.m_lines )
             if ( l.m_key == "fore" ) need( foreKinds.count( l.arg( 0 ) ) > 0, l.where(), "fore \"" + l.arg( 0 ) + "\" is no kind of foreground" );
+    // The capital ships: the sides the themes and missions name must have ships for what they are sent to do.
+    static const std::set<std::string> roles = { "war", "escort", "cargo", "tow", "load" };
+    static const std::set<std::string> fleetKinds = { "none", "patrol", "convoy", "tow", "battle" };
+    for ( const auto &[n, c] : m_capitals )
+    {
+        need( m_models.count( n ) > 0, c.m_where, "capital " + n + " has no model of its name" );
+        need( !c.m_roles.empty(), c.m_where, "capital " + n + " has no role" );
+        for ( const std::string &r : c.m_roles ) need( roles.count( r ) > 0, c.m_where, "role \"" + r + "\" is none of war escort cargo tow load" );
+        need( !c.m_side.empty(), c.m_where, "capital " + n + " has no side" );
+    }
+    auto fleetLine = [&]( const Line &l ) {
+        std::string kind = l.arg( 0 );
+        need( fleetKinds.count( kind ) > 0, l.where(), "fleet \"" + kind + "\" is none of none patrol convoy tow battle" );
+        auto has = [&]( const std::string &side, std::initializer_list<const char *> any ) {
+            for ( const auto &[n, c] : m_capitals )
+                for ( const char *r : any )
+                    if ( c.m_side == side && c.does( r ) ) return true;
+            return false;
+        };
+        if ( kind == "none" || !fleetKinds.count( kind ) ) return;
+        need( has( l.arg( 2 ), { "war", "escort", "cargo", "tow" } ), l.where(), "fleet: side \"" + l.arg( 2 ) + "\" has no capital ships" );
+        if ( kind == "convoy" ) need( has( l.arg( 2 ), { "cargo" } ), l.where(), "fleet convoy: side \"" + l.arg( 2 ) + "\" has no cargo ship" );
+        if ( kind == "tow" ) need( has( l.arg( 2 ), { "tow" } ) && has( l.arg( 2 ), { "load" } ), l.where(), "fleet tow: side \"" + l.arg( 2 ) + "\" needs a tow and a load" );
+        if ( kind == "patrol" ) need( has( l.arg( 2 ), { "war", "escort" } ), l.where(), "fleet patrol: side \"" + l.arg( 2 ) + "\" has no warship" );
+        if ( kind == "battle" )
+            for ( size_t i : { 2, 3 } ) need( has( l.arg( i ), { "war", "escort" } ), l.where(), "fleet battle: side \"" + l.arg( i ) + "\" has no warship" );
+    };
+    auto sight = [&]( const std::string &n, const Line &l ) {
+        auto it = m_enemies.find( n );
+        need( it != m_enemies.end() && it->second.m_kind == EnemyKindE::GROUND && it->second.m_scenery && it->second.m_invulnerable &&
+                  !it->second.m_solid && !it->second.m_site.empty(),
+              l.where(), "landmark " + n + " is no ground enemy with scenery 1, invulnerable 1, solid 0 and a site" );
+    };
+    for ( const Block &b : m_themes )
+        for ( const Line &l : b.m_lines )
+        {
+            if ( l.m_key == "fleet" ) fleetLine( l );
+            else if ( l.m_key == "landmark" )
+                for ( const std::string &n : l.m_args ) sight( n, l );
+            else if ( l.m_key == "mood" )
+                for ( const std::string &n : l.m_args ) need( m_moods.count( n ) > 0, l.where(), "mood " + n + " unknown" );
+        }
+    for ( const auto &[n, lv] : m_levels )
+    {
+        for ( const Line &l : lv.m_fleets ) fleetLine( l );
+        Line at;
+        at.m_file = lv.m_file;
+        if ( !lv.m_landmark.empty() && lv.m_landmark != "none" ) sight( lv.m_landmark, at );
+        if ( !lv.m_mood.empty() ) need( lv.m_mood == "none" || m_moods.count( lv.m_mood ) > 0, lv.m_where, "mood " + lv.m_mood + " unknown" );
+    }
     auto wantModel = [&]( const std::string &m, const std::string &where ) {
         if ( !m.empty() && !m_models.count( m ) ) m_warnings.push_back( where + ": model \"" + m + "\" is missing" );
     };
@@ -904,10 +1154,13 @@ void Catalog::check()
         wantModel( d.m_model, d.m_where );
         for ( const PartRef &p : d.m_parts ) need( m_enemies.count( p.m_enemy ) > 0, d.m_where, "part " + p.m_enemy + " unknown" );
         if ( !d.m_ruin.empty() ) need( m_enemies.count( d.m_ruin ) > 0, d.m_where, "ruin " + d.m_ruin + " unknown" );
+        if ( !d.m_flock.empty() ) need( m_enemies.count( d.m_flock ) > 0, d.m_where, "flock " + d.m_flock + " unknown" );
+        if ( !d.m_split.empty() ) need( m_enemies.count( d.m_split ) > 0, d.m_where, "split " + d.m_split + " unknown" );
+        for ( const std::string &t : d.m_foe.names() ) need( m_enemies.count( t ) > 0, d.m_where, "enemy " + t + " unknown" );
         for ( const FireDef &f : d.m_fire )
         {
             // spawn=a|b|c: the one of the mission's episode (World picks it), each must exist.
-            if ( f.m_pattern == "spawn" )
+            if ( f.m_pattern == "spawn" || f.m_pattern == "bomb" )
                 for ( size_t a = 0; a <= f.m_spawn.size(); )
                 {
                     size_t      b = std::min( f.m_spawn.find( '|', a ), f.m_spawn.size() );
@@ -927,7 +1180,10 @@ void Catalog::check()
         {
             if ( ev.m_type == "wave" || ev.m_type == "ground" || ev.m_type == "boss" || ev.m_type == "obstacle" )
                 need( m_enemies.count( ev.m_p.arg( 0 ) ) > 0, ev.m_p.where(), "enemy \"" + ev.m_p.arg( 0 ) + "\" unknown" );
-            if ( ev.m_type == "theme" && !theme( ev.m_p.arg( 0 ) ) )
+            if ( ev.m_type == "shift" )
+                need( ev.m_p.str( "border" ).empty() || GroundBorder::kindOf( ev.m_p.str( "border" ) ) != GroundBorder::KindE::NONE, ev.m_p.where(),
+                      "border \"" + ev.m_p.str( "border" ) + "\" is none of ragged, coast, river, wall, melt" );
+            if ( ( ev.m_type == "theme" || ev.m_type == "shift" ) && !theme( ev.m_p.arg( 0 ) ) )
                 m_warnings.push_back( ev.m_p.where() + ": theme \"" + ev.m_p.arg( 0 ) + "\" is missing" );
             if ( ev.m_type == "text" && !m_story.count( ev.m_p.arg( 0 ) ) )
                 m_warnings.push_back( ev.m_p.where() + ": story \"" + ev.m_p.arg( 0 ) + "\" is missing" );
@@ -999,10 +1255,20 @@ const Block *Catalog::theme( const std::string &n ) const
     return nullptr;
 }
 
+const Block *Catalog::mood( const std::string &n ) const { return find( m_moods, n ); }
+
 int upgradePrice( const WeaponDef &w, int lv )
 {
-    // Each level costs more than the one before: level 2 about 0.6 of the gun, level 11 about 3.8 times it.
-    return (int)std::lround( w.m_price * ( 0.25f + 0.35f * lv ) / 10.0f ) * 10;
+    // Each level costs more than the one before. All ten together cost 700 * price^0.6: a cheap gun is no longer done
+    // after an episode, and a dear one can be brought up at all, so there is something to look forward to in each.
+    return (int)std::lround( 32.2f * exact::pow( (float)std::max( 1, w.m_price ), 0.6f ) * ( 0.25f + 0.35f * lv ) / 10.0f ) * 10;
+}
+
+int oldWeaponValue( const WeaponDef &w, int lv )
+{
+    int v = w.m_price;
+    for ( int i = 1; i < lv; ++i ) v += (int)std::lround( w.m_price * ( 0.25f + 0.35f * i ) / 10.0f ) * 10;
+    return v;
 }
 
 int weaponValue( const WeaponDef &w, int lv )

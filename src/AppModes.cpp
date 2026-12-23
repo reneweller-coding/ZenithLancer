@@ -81,14 +81,14 @@ void App::startPractice( bool boss )
     checkFeats();
 }
 
-void App::toBoss()
+void App::toBoss( float until )
 {
-    // The mission flown ahead by the autopilot (who cannot die) until its boss comes, then handed over whole.
+    // The mission flown ahead by the autopilot (who cannot die) until its boss comes (or that time), then handed over whole.
     const LevelDef *lv = m_world.m_level;
     if ( !lv ) return;
     m_world.m_immortal = true;
     std::string theme;
-    for ( int i = 0; i < 60 * 60 * 15 && m_world.boss() < 0 && !m_world.finished(); ++i )
+    for ( int i = 0; i < 60 * 60 * 15 && m_world.boss() < 0 && m_world.m_time < until && !m_world.finished(); ++i )
     {
         PlayerInput in[2] = { autopilot( m_world, 0 ), {} };
         m_world.step( in );
@@ -121,7 +121,7 @@ void App::toBoss()
     bool own = false;
     for ( const LevelEvent &ev : lv->m_events )
         if ( ev.m_type == "music" ) own = true;
-    if ( !own ) m_audio.music( lv->m_episode >= 1 && lv->m_episode <= 6 ? "e" + std::to_string( lv->m_episode ) + "_boss" : "boss" );
+    if ( !own && m_hasBossSave ) m_audio.music( bossMusic( lv->m_episode, endsEpisode() ) );
 }
 
 void App::practice( float dt )
@@ -243,7 +243,7 @@ void App::logMission( const char *result )
     strftime( stamp, sizeof( stamp ), "%Y-%m-%d %H:%M", localtime( &now ) );
     const Stats &st = m_world.m_stats;
     const char  *mode = m_practice ? "practice" : m_survival ? ( m_weekly ? "weekly" : m_daily ? "daily" : "survival" )
-                      : m_mode == ModeE::ARCADE ? "arcade" : m_mode == ModeE::BOSSRUSH ? "bossrush" : "campaign";
+                      : m_mode == ModeE::EXPEDITION ? "expedition" : m_mode == ModeE::ARCADE ? "arcade" : m_mode == ModeE::BOSSRUSH ? "bossrush" : "campaign";
     const Loadout &o = m_world.m_players[0].m_load;
     f << stamp << " v=" << ZENITH_VERSION << " mode=" << mode << " mission=" << m_world.m_level->m_name
       << " diff=" << m_cat.difficulty( m_world.m_diffIndex ).m_name << " plus=" << m_world.m_plus << " pilots=" << m_players
@@ -252,6 +252,8 @@ void App::logMission( const char *result )
       << " chain=" << st.m_bestChain << " grazes=" << st.m_grazes << " rules=" << m_world.m_rules
       << " speed=" << m_set.m_speed << " gear=" << o.m_ship << "," << o.m_front << ":" << o.m_frontLv << ","
       << ( o.m_rear.empty() ? "-" : o.m_rear ) << ":" << o.m_rearLv << "," << o.m_gen << "," << o.m_shield;
+    if ( m_mode == ModeE::EXPEDITION )
+        f << " run=" << m_exp.m_seed << " place=" << m_exp.column() + 1 << " refits=" << perkText( m_world.m_players[0].m_perks );
     if ( !st.m_deathNotes.empty() )
     {
         f << " deathsat=";
@@ -434,7 +436,7 @@ void App::startSurvival()
     m_carry[0] = m_cat.m_arcadeShips[(size_t)m_pilot[0]].m_loadout;
     if ( m_rules & (int)RuleE::REAR )
     {
-        if ( m_carry[0].m_rear.empty() || !m_cat.weapon( m_carry[0].m_rear ) ) m_carry[0].m_rear = "tailgun";
+        if ( m_carry[0].m_rear.empty() || !m_cat.weapon( m_carry[0].m_rear ) ) m_carry[0].m_rear = part::BestRear;
         m_carry[0].m_rearLv = std::max( m_carry[0].m_rearLv, m_carry[0].m_frontLv );
     }
     m_lives[0] = m_rules & (int)RuleE::ONELIFE ? 1 : 3;
@@ -641,7 +643,9 @@ void App::saveReplay( bool won )
         if ( p.m_active ) score += p.m_score;
     m_rec.finish( won, score, m_world.m_clock );
     m_rec.save( m_recPath );
-    pruneReplays( userDir() + "replays", 40 );
+    // A run's stretches are many and short: they have places of their own and push no mission out.
+    pruneReplays( userDir() + "replays", 40, "", "expedition" );
+    pruneReplays( userDir() + "replays", 2 * ExpColumns, "expedition" );
 }
 
 void App::startReplay( const ReplayHeader &h )
@@ -650,6 +654,7 @@ void App::startReplay( const ReplayHeader &h )
     // The generated missions are made again from what the replay says.
     if ( h.m_mission == "bossrush" ) m_cat.m_levels["bossrush"] = bossRush( m_cat );
     if ( h.m_mission == "survival" ) m_cat.m_levels["survival"] = survival( m_cat, h.m_seed );
+    if ( h.m_mission == "expedition" ) m_cat.m_levels["expedition"] = expeditionLevel( m_cat, h.m_stretch );
     const LevelDef *lv = m_cat.level( h.m_mission );
     if ( !lv || !startWorld( m_world, m_cat, h ) ) return;
     m_mode = h.m_mode;
@@ -663,6 +668,7 @@ void App::startReplay( const ReplayHeader &h )
     m_rec.clear();
     m_view.setTheme( m_cat, lv->m_theme, lv->m_seed );
     m_view.reset();
+    m_motion.reset();
     m_audio.music( lv->m_music );
     m_acc = 0;
     m_paused = false;
@@ -707,7 +713,7 @@ void App::replays( float dt )
     }
     auto title = [&]( const ReplayHeader &h ) {
         const LevelDef *lv = m_cat.level( h.m_mission );
-        std::string     name = h.m_mission == "survival" ? std::string( T( "Überleben" ) ) : h.m_mission == "bossrush" ? std::string( T( "Bossjagd" ) )
+        std::string     name = h.m_mission == "expedition" ? std::string( T( "Expedition" ) ) : h.m_mission == "survival" ? std::string( T( "Überleben" ) ) : h.m_mission == "bossrush" ? std::string( T( "Bossjagd" ) )
                              : lv ? L( lv->m_title, lv->m_titleEn ) : h.m_mission;
         return h.m_date.substr( 0, 16 ) + "   " + name;
     };
@@ -727,8 +733,8 @@ void App::replays( float dt )
         ui::text( b, x + 220 * k, y, 24, col );
         y += 38 * k;
     };
-    const char *modes[] = { "Kampagne", "Arcade", "Bossjagd", "Werkstatt" };
-    fact( T( "Spielart" ), h.m_mission == "survival" ? std::string( T( "Überleben" ) ) : std::string( T( modes[std::clamp( (int)h.m_mode, 0, 3 )] ) ) +
+    const char *modes[] = { "Kampagne", "Arcade", "Bossjagd", "Werkstatt", "Expedition" };
+    fact( T( "Spielart" ), h.m_mission == "survival" ? std::string( T( "Überleben" ) ) : std::string( T( modes[std::clamp( (int)h.m_mode, 0, 4 )] ) ) +
                                                      ( h.m_pilots > 1 ? "  ·  " + std::string( T( "zu zweit" ) ) : std::string() ) );
     fact( T( "Schwierigkeit" ), L( m_cat.difficulty( h.m_difficulty ).m_title, m_cat.difficulty( h.m_difficulty ).m_titleEn ) +
                                     ( h.m_ngPlus > 0 ? tf( "  ·  NG+%d", h.m_ngPlus ) : std::string() ) );
@@ -796,7 +802,8 @@ void App::countMission( bool won )
     }
     for ( const std::string &c : st.m_cubes ) m_feats.once( "cubes", c );
     for ( const std::string &p : st.m_plans ) m_feats.once( "plans", p );
-    if ( won )
+    // (A stretch of an expedition is no mission of its own.)
+    if ( won && m_mode != ModeE::EXPEDITION )
     {
         m_feats.add( "missions" );
         if ( st.m_damage <= 0.0f ) m_feats.add( "nodamage" );
@@ -916,18 +923,62 @@ namespace zenith
 
 // ---------------------------------------------------------------------------------------------------- benchmark
 
+void App::benchGrounds()
+{
+    // Every ground the missions fly over, each for a second behind the opening of the first mission: what does it cost?
+    std::set<std::string> grounds;
+    for ( const auto &[n, lv] : m_cat.m_levels )
+    {
+        grounds.insert( lv.m_theme );
+        for ( const LevelEvent &ev : lv.m_events )
+            if ( ev.m_type == "theme" || ev.m_type == "shift" ) grounds.insert( ev.m_p.arg( 0 ) );
+    }
+    std::vector<std::pair<float, std::string>> cost;
+    SetTargetFPS( 0 );
+    m_opt.m_auto = true;
+    m_practice = true;
+    m_practiceGear = 0;
+    m_mode = ModeE::CAMPAIGN;
+    m_level = "e1_01";
+    for ( const std::string &g : grounds )
+    {
+        if ( !m_cat.theme( g ) || WindowShouldClose() ) continue;
+        m_opt.m_theme = g;
+        startMission( m_level );
+        m_world.m_immortal = true;
+        double start = GetTime(), from = 0;
+        int    n = 0;
+        while ( GetTime() - start < 1.6 )
+        {
+            m_in.update();
+            BeginDrawing();
+            ClearBackground( BLACK );
+            frame( std::min( GetFrameTime(), 0.1f ) );
+            EndDrawing();
+            if ( GetTime() - start < 0.6 ) from = GetTime();   // the chunks are still being built
+            else ++n;
+        }
+        cost.push_back( { (float)( ( GetTime() - from ) / std::max( 1, n ) ), g } );
+    }
+    m_opt.m_theme.clear();
+    m_practice = false;
+    std::sort( cost.rbegin(), cost.rend() );
+    for ( const auto &[t, g] : cost ) printf( "%-22s %6.2f ms  %6.1f fps\n", g.c_str(), t * 1000.0f, 1.0f / t );
+}
+
 void App::bench()
 {
-    // Heavy stretches flown by the autopilot with the full picture, no frame limit: the opening of each episode's
-    // last mission and its boss. The frame times go to the screen's console and to <user>/bench.txt.
+    if ( m_opt.m_benchGrounds ) return benchGrounds();
+    // Heavy stretches flown by the autopilot with the full picture, no frame limit: the opening of each episode's last
+    // mission, the change of its ground and its boss. The frame times go to the console and to <user>/bench.txt.
     std::vector<std::string> names;
     for ( const char *n : { "e1_10", "e2_10", "e3_10", "e4_10", "e5_10", "e6_10" } )
         if ( m_cat.level( n ) ) names.push_back( n );
     std::vector<int> levels = m_opt.m_benchAll ? std::vector<int>{ 0, 1, 2 } : std::vector<int>{ quality() };
-    const char      *qname[] = { "performance", "balanced", "quality" };
+    const char      *qname[] = { "performance", "balanced", "quality" }, *stretch[] = { "start", "change", "boss" };
     std::string      report;
     char             line[256];
-    snprintf( line, sizeof( line ), "Zenith Lancer %s bench, %dx%d%s\n", ZENITH_VERSION, GetScreenWidth(), GetScreenHeight(),
+    snprintf( line, sizeof( line ), "%s %s bench, %dx%d%s\n", part::Name, ZENITH_VERSION, GetScreenWidth(), GetScreenHeight(),
               getenv( "SteamDeck" ) ? " (Steam Deck)" : "" );
     report += line;
     SetTargetFPS( 0 );
@@ -938,14 +989,18 @@ void App::bench()
         resize();
         std::vector<float> all;
         for ( const std::string &n : names )
-            for ( int part = 0; part < 2; ++part )
+            for ( int part = 0; part < 3; ++part )
             {
+                float change = -1.0f;
+                for ( const LevelEvent &ev : m_cat.level( n )->m_events )
+                    if ( ev.m_type == "shift" && change < 0.0f ) change = ev.m_t;
+                if ( part == 1 && change < 0.0f ) continue;
                 m_practice = true;
                 m_practiceGear = 0;
                 m_mode = ModeE::CAMPAIGN;
                 m_level = n;
                 startMission( n );
-                if ( part == 1 ) toBoss();
+                if ( part ) toBoss( part == 1 ? change - 1.5f : 1e9f );
                 m_world.m_immortal = true;
                 std::vector<float> times;
                 double             start = GetTime();
@@ -964,8 +1019,8 @@ void App::bench()
                 double sum = 0;
                 for ( float t : times ) sum += t;
                 float avg = (float)( sum / times.size() ), p99 = sorted[(size_t)( sorted.size() * 0.99 )], worst = sorted.back();
-                snprintf( line, sizeof( line ), "%-12s %-6s %-5s  %6.1f fps   1%% low %6.1f fps   worst %6.1f ms\n",
-                          qname[q], n.c_str(), part ? "boss" : "start", 1.0f / avg, 1.0f / p99, worst * 1000.0f );
+                snprintf( line, sizeof( line ), "%-12s %-6s %-6s %6.1f fps   1%% low %6.1f fps   worst %6.1f ms\n",
+                          qname[q], n.c_str(), stretch[part], 1.0f / avg, 1.0f / p99, worst * 1000.0f );
                 report += line;
                 printf( "%s", line );
                 fflush( stdout );

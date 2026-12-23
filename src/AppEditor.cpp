@@ -199,7 +199,7 @@ bool App::editorSave()
     if ( !ed ) return false;
     LevelDef      lv = editorLevel();
     std::ofstream f( editorDir() + "data/levels/editor/" + m_edit.m_name + ".txt" );
-    f << "# Made with Zenith Lancer's wave editor (" << m_edit.m_name << ".edit beside it is the editor's own file).\n\n";
+    f << "# Made with " << part::Name << "'s wave editor (" << m_edit.m_name << ".edit beside it is the editor's own file).\n\n";
     f << "level " << lv.m_name << "\n  title \"" << lv.m_title << "\"\n  episode " << lv.m_episode << "\n  theme " << lv.m_theme
       << "\n  music " << lv.m_music << "\n  scroll " << lv.m_scroll << "\n  length " << lv.m_length << "\n\n";
     for ( const LevelEvent &ev : lv.m_events )

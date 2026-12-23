@@ -9,6 +9,7 @@
 #include "Files.h"
 #include "Lang.h"
 #include "IconPng.h"
+#include "Series.h"
 #include "Ui.h"
 
 #include <raylib.h>
@@ -87,6 +88,8 @@ bool App::init( const Options &o )
         if ( f ) fclose( f );
     }
     m_prof.load( userDir() + "profile.txt" );
+    // What the other parts' folders tell of finished campaigns is kept here, should they go one day.
+    for ( int n : finishedParts() ) m_prof.m_parts.insert( n );
     for ( const std::string &b : m_set.m_binds ) m_in.load( b );
     setLanguage( !o.m_lang.empty() ? o.m_lang : m_set.m_language.empty() ? systemLanguage() : m_set.m_language );
     loadUiTexts( data );
@@ -101,11 +104,13 @@ bool App::init( const Options &o )
     unsigned flags = FLAG_WINDOW_RESIZABLE;
     if ( m_set.m_vsync && !o.m_bench ) flags |= FLAG_VSYNC_HINT;
     // Runs without a player stay in the background: a hidden window that never takes the focus.
-    if ( !o.m_shot.empty() || !o.m_gallery.empty() || !o.m_shop.empty() || !o.m_test.empty() || !o.m_video.empty() || o.m_deckCheck )
-        flags = FLAG_WINDOW_HIDDEN | FLAG_WINDOW_UNFOCUSED;
+    // (On the Steam Deck the bench shows itself: there it measures what the player's picture costs.)
+    bool hidden = !o.m_shot.empty() || !o.m_gallery.empty() || !o.m_shop.empty() || !o.m_test.empty() || !o.m_video.empty() || o.m_deckCheck
+                  || ( o.m_bench && !deck );
+    if ( hidden ) flags = FLAG_WINDOW_HIDDEN | FLAG_WINDOW_UNFOCUSED;
     SetConfigFlags( flags );
     SetTraceLogLevel( LOG_WARNING );
-    InitWindow( w, h, "Zenith Lancer" );
+    InitWindow( w, h, part::Window );
     if ( !IsWindowReady() ) return false;
     SetExitKey( 0 );
     Image icon = LoadImageFromMemory( ".png", IconPng, (int)sizeof( IconPng ) );
@@ -116,7 +121,7 @@ bool App::init( const Options &o )
     }
     SetWindowMinSize( 640, 400 );
     bool full = o.m_fullscreen >= 0 ? o.m_fullscreen == 1 : ( m_set.m_fullscreen || ( deck && m_set.m_width == 0 ) );
-    if ( full && o.m_shot.empty() && o.m_video.empty() && !o.m_deckCheck ) ToggleBorderlessWindowed();
+    if ( full && !hidden ) ToggleBorderlessWindowed();
     SetTargetFPS( o.m_shot.empty() && o.m_test.empty() && o.m_video.empty() && !o.m_deckCheck ? fpsLimit() : 0 );
     if ( !o.m_mute ) InitAudioDevice();
     m_audio.init( !o.m_mute, m_assets );
@@ -167,8 +172,7 @@ int App::quality() const
 
 int App::fpsLimit() const
 {
-    // Saving the battery: 30 frames a second, two steps of the game in each (an even pace; 40 or 45 would stutter
-    // against the 60 steps a second).
+    // Saving the battery: 30 frames a second, two steps of the game in each.
     return m_set.m_battery ? 30 : m_set.m_fps;
 }
 
@@ -214,6 +218,8 @@ void App::shutdown()
         saveSettings();
         m_prof.save( userDir() + "profile.txt" );
     }
+    // A film still playing holds a texture and a stream: they go while the window and the sound are there.
+    m_film.close();
     m_view.shutdown();
     m_preview.shutdown();
     for ( auto &[n, t] : m_portraits )
@@ -295,7 +301,28 @@ void App::run()
                     }
             m_radioT += Dt;
         }
-        if ( m_radioT < 6.0f ) m_radioT = std::max( m_radioT, 3.0f );
+        // --hurt: everything on the field worn down to that share for the picture, half the bosses' parts shot off.
+        if ( m_opt.m_hurt < 1.0f )
+        {
+            int nr = 0;
+            for ( Enemy &e : m_world.m_enemies )
+            {
+                e.m_hp = std::min( e.m_hp, e.m_hpMax * m_opt.m_hurt );
+                if ( e.m_def->m_kind == EnemyKindE::PART && m_opt.m_hurt < 0.6f && nr++ % 2 == 0 ) e.m_dead = true;
+            }
+            for ( Player &p : m_world.m_players ) p.m_armor = std::min( p.m_armor, p.m_armorMax * m_opt.m_hurt );
+            for ( int i = 0; i < 40; ++i ) m_view.update( m_world, Dt );
+        }
+        if ( const StoryDef *st = m_cat.story( m_opt.m_call ) )
+        {
+            m_radio.clear();
+            for ( const std::string &l : st->m_text ) m_radio += ( m_radio.empty() ? "" : " " ) + l;
+            m_radioFrom = st->m_from;
+            m_radioT = 0;
+        }
+        if ( m_opt.m_armour >= 0.0f )
+            for ( Player &p : m_world.m_players ) p.m_armor = p.m_armorMax * m_opt.m_armour;
+        if ( m_radioT < callTime() - 0.5f ) m_radioT = std::max( m_radioT, 4.5f );
         m_introT = 10;
         m_screen = ScreenE::PLAY;
         // Drawn into a picture of its own (a hidden window's screen cannot be read back reliably).
@@ -306,7 +333,7 @@ void App::run()
         BeginTextureMode( rt );
         ClearBackground( BLACK );
         m_view.present( { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() } );
-        hud();
+        hud( m_world );
         EndTextureMode();
         EndDrawing();
         Image img = LoadImageFromTexture( rt.texture );
@@ -373,7 +400,13 @@ void App::frame( float dt )
     case ScreenE::MODS: piece = "title"; break;
     case ScreenE::ARCHIVE: piece = m_archivePiece.empty() ? "title" : m_archivePiece.c_str(); break;
     case ScreenE::CHALLENGE:
+    case ScreenE::EXPEDITION:
     case ScreenE::EDITOR: piece = "title"; break;
+    case ScreenE::SUPPLY: piece = "shop"; break;
+    case ScreenE::INCIDENT: piece = "story"; break;
+    case ScreenE::ROUTE:
+    case ScreenE::CARDS:
+    case ScreenE::RUNEND: piece = "plan"; break;
     case ScreenE::PLAN:
     case ScreenE::RESULTS:
     case ScreenE::FAILED: piece = m_mode == ModeE::CAMPAIGN ? "plan" : "title"; break;
@@ -425,6 +458,12 @@ void App::frame( float dt )
     case ScreenE::ARCHIVE: archive( dt ); break;
     case ScreenE::CHALLENGE: challenge( dt ); break;
     case ScreenE::EDITOR: editor( dt ); break;
+    case ScreenE::EXPEDITION: expeditionMenu( dt ); break;
+    case ScreenE::ROUTE: route( dt ); break;
+    case ScreenE::CARDS: cards( dt ); break;
+    case ScreenE::SUPPLY: supplyStop( dt ); break;
+    case ScreenE::INCIDENT: incident( dt ); break;
+    case ScreenE::RUNEND: runEnd( dt ); break;
     case ScreenE::QUIT: m_running = false; break;
     }
     if ( m_screen == before ) m_enter = false;
@@ -462,6 +501,7 @@ void App::newDemo()
     }
     m_view.setTheme( m_cat, lv->m_theme, lv->m_seed );
     m_view.reset();
+    m_demoMotion.reset();
     m_demoReady = true;
 }
 
@@ -469,6 +509,7 @@ void App::stepDemo()
 {
     if ( !m_demoReady ) return;
     PlayerInput in[2] = { autopilot( m_demo, 0 ), {} };
+    m_demoMotion.keep( m_demo );
     m_demo.step( in );
     m_view.events( m_demo );
     if ( m_demo.finished() || m_demo.failed() || m_demo.m_clock > 200.0f ) newDemo();
@@ -479,8 +520,9 @@ void App::drawBackdrop( float dt, bool dim )
     if ( m_back == ScreenE::PLAY && ( m_screen == ScreenE::OPTIONS || m_screen == ScreenE::CONTROLS ) )
     {
         // Paused in a mission: the field stands still behind the options.
-        m_view.update( m_world, 0.0f );
-        m_view.draw( m_world, m_cat );
+        const World &shown = m_motion.at( m_world, m_acc / Dt );
+        m_view.update( shown, 0.0f );
+        m_view.draw( shown, m_cat );
         m_view.present( { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() } );
     }
     else if ( m_demoReady )
@@ -494,8 +536,9 @@ void App::drawBackdrop( float dt, bool dim )
             acc -= Dt;
         }
         if ( acc > Dt ) acc = 0;
-        m_view.update( m_demo, dt );
-        m_view.draw( m_demo, m_cat );
+        const World &shown = m_demoMotion.at( m_demo, acc / Dt );
+        m_view.update( shown, dt );
+        m_view.draw( shown, m_cat );
         m_view.present( { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() } );
     }
     else
@@ -580,7 +623,8 @@ std::string App::fmt( long long v ) const
 
 std::string App::diffKey() const
 {
-    const char *m = m_survival ? ( m_weekly ? "weekly" : m_daily ? "daily" : "survival" )
+    const char *m = m_mode == ModeE::EXPEDITION ? ( m_players > 1 ? "expedition2" : m_expDaily ? "expday" : "expedition" )
+                  : m_survival ? ( m_weekly ? "weekly" : m_daily ? "daily" : "survival" )
                   : m_mode == ModeE::ARCADE ? ( m_players > 1 ? "arcade2" : "arcade" )
                   : m_mode == ModeE::BOSSRUSH ? ( m_players > 1 ? "bossrush2" : "bossrush" ) : m_camp.m_coop ? "campaign2" : "campaign";
     return std::string( m ) + "_" + m_cat.difficulty( m_mode == ModeE::CAMPAIGN ? m_camp.m_difficulty : m_diff ).m_name;
@@ -629,9 +673,10 @@ void App::title( float dt )
     DrawRectangle( 0, (int)( H * 0.48f ), (int)W, (int)( H * 0.12f ), { 0, 0, 0, 170 } );
     DrawRectangleGradientV( 0, (int)( H * 0.6f ), (int)W, (int)( H * 0.1f ), { 0, 0, 0, 170 }, { 0, 0, 0, 0 } );
     float pulse = 0.5f + 0.5f * std::sin( m_t * 2.0f );
-    ui::text( "ZENITH LANCER", W * 0.5f + 3 * k, H * 0.36f + 3 * k, 150, { 0, 40, 80, 200 }, ui::AlignE::CENTER );
-    ui::text( "ZENITH LANCER", W * 0.5f, H * 0.36f, 150, { 235, 245, 255, 255 }, ui::AlignE::CENTER );
-    ui::text( "Die Lanze des Zenits", W * 0.5f, H * 0.36f + 150 * k, 34, ui::Accent, ui::AlignE::CENTER );
+    ui::text( part::Title, W * 0.5f + 3 * k, H * 0.36f + 3 * k, 150, { 0, 40, 80, 200 }, ui::AlignE::CENTER );
+    ui::text( part::Title, W * 0.5f, H * 0.36f, 150, { 235, 245, 255, 255 }, ui::AlignE::CENTER );
+    const unsigned char *sub = part::SubtitleRgba;
+    ui::text( part::Subtitle, W * 0.5f, H * 0.36f + 150 * k, part::SubtitleSize, { sub[0], sub[1], sub[2], sub[3] }, ui::AlignE::CENTER );
     Color c = { 255, 220, 140, (unsigned char)( 120 + 135 * pulse ) };
     ui::text( m_in.padUsed() ? "Drücke A oder Start" : "Drücke Eingabe", W * 0.5f, H * 0.52f, 40, c, ui::AlignE::CENTER );
     ui::text( "v" ZENITH_VERSION, W - 20 * k, H - 40 * k, 22, ui::Dim, ui::AlignE::RIGHT );
@@ -646,14 +691,14 @@ void App::mainMenu( float dt )
 {
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
-    ui::text( "ZENITH LANCER", W * 0.5f, H * 0.06f, 84, WHITE, ui::AlignE::CENTER );
-    std::vector<std::string> items = { "Kampagne", "Kampagne für zwei", "Arcade", "Arcade für zwei", "Überleben",
+    ui::text( part::Title, W * 0.5f, H * 0.06f, 84, WHITE, ui::AlignE::CENTER );
+    std::vector<std::string> items = { "Kampagne", "Kampagne für zwei", "Arcade", "Arcade für zwei", "Überleben", "Expedition",
                                        "Bossjagd", "Bossjagd für zwei", "Übung", "Flugschule", "Wiederholungen", "Logbuch",
                                        "Archiv", "Erfolge und Statistik", "Bestenliste", "Optionen", "Mods", "Mitwirkende",
                                        "Beenden" };
     std::vector<bool>        en( items.size(), true );
-    en[5] = en[6] = m_prof.m_bossRush;
-    en[7] = !m_prof.m_flown.empty();
+    en[6] = en[7] = m_prof.m_bossRush;
+    en[8] = !m_prof.m_flown.empty();
     float size = menuSize( items.size(), 40 );
     float pw = 560 * k, ph = items.size() * ui::height( size ) * 1.45f + 40 * k;
     float top = H * 0.17f;
@@ -664,7 +709,13 @@ void App::mainMenu( float dt )
     m_practice = m_survival = m_daily = m_weekly = m_school = false;
     m_rules = 0;
     m_challenge.clear();
-    // The boss rush for two is the boss rush's sixth line: the lines after it move one down.
+    // The expedition is the sixth line, the boss rush for two then the seventh: the lines after them move down.
+    if ( c == 5 )
+    {
+        go( ScreenE::EXPEDITION );
+        return;
+    }
+    if ( c > 5 ) --c;
     if ( c == 6 )
     {
         m_mode = ModeE::BOSSRUSH;
@@ -707,7 +758,7 @@ void App::mainMenu( float dt )
         } );
         m_practiceList.erase( std::remove_if( m_practiceList.begin(), m_practiceList.end(),
                                               [&]( const std::string &n ) {
-                                                  return !m_cat.level( n ) || n == "bossrush" || n == "survival" || n == "school";
+                                                  return !m_cat.level( n ) || n == "bossrush" || n == "survival" || n == "school" || n == "expedition";
                                               } ),
                               m_practiceList.end() );
         go( ScreenE::PRACTICE );
@@ -740,6 +791,13 @@ void App::slots( float dt )
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
     heading( m_players > 1 ? "Kampagne für zwei" : "Kampagne", "Wähle einen Speicherplatz" );
+    if ( !m_prof.m_parts.empty() )
+    {
+        std::string from;
+        for ( int n : m_prof.m_parts )
+            if ( const SeriesPart *p = seriesPart( n ) ) from += ( from.empty() ? "" : "  ·  " ) + std::string( p->m_title );
+        ui::text( tf( "Mitgebracht für neue Kampagnen: Startkapital und Lack aus %s", from.c_str() ), W * 0.5f, 192 * k, 24, ui::Gold, ui::AlignE::CENTER );
+    }
     std::vector<std::string> items;
     std::vector<Campaign>    saved( 3 );
     std::vector<bool>        filled( 3 );
@@ -789,6 +847,19 @@ void App::slots( float dt )
             // Chosen for two, a campaign of one takes the second pilot in; else the save says who flies.
             bool two = m_players > 1;
             m_camp.load( slotPath( m_slot ) );
+            if ( m_camp.m_prices < 2 )
+            {
+                // Dear guns brought up under the old prices were worth more: the workshop pays the difference.
+                auto lost = [&]( const Loadout &o ) {
+                    int d = 0;
+                    if ( const WeaponDef *w = m_cat.weapon( o.m_front ) ) d += std::max( 0, oldWeaponValue( *w, o.m_frontLv ) - weaponValue( *w, o.m_frontLv ) );
+                    if ( const WeaponDef *w = m_cat.weapon( o.m_rear ) ) d += std::max( 0, oldWeaponValue( *w, o.m_rearLv ) - weaponValue( *w, o.m_rearLv ) );
+                    return d;
+                };
+                m_camp.m_credits += lost( m_camp.m_load );
+                if ( m_camp.m_has2 ) m_camp.m_credits2 += lost( m_camp.m_load2 );
+                m_camp.m_prices = 2;
+            }
             m_diff = m_camp.m_difficulty;
             m_episode = m_camp.m_episode;
             if ( two && !m_camp.m_coop ) join2();
@@ -826,7 +897,7 @@ void App::difficulty( float dt )
 {
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
-    heading( "Schwierigkeit", m_survival ? "Überleben" : m_mode == ModeE::ARCADE ? ( m_players > 1 ? "Arcade für zwei" : "Arcade" )
+    heading( "Schwierigkeit", m_mode == ModeE::EXPEDITION ? ( m_players > 1 ? "Expedition für zwei" : "Expedition" ) : m_survival ? "Überleben" : m_mode == ModeE::ARCADE ? ( m_players > 1 ? "Arcade für zwei" : "Arcade" )
                               : m_mode == ModeE::BOSSRUSH ? ( m_players > 1 ? "Bossjagd für zwei" : "Bossjagd" ) : m_players > 1 ? "Kampagne für zwei" : "Kampagne" );
     std::vector<std::string> items;
     std::vector<bool>        en;
@@ -848,7 +919,7 @@ void App::difficulty( float dt )
               (int)( d.m_damage * 100 ), (int)( d.m_credits * 100 ) );
     ui::text( buf, W * 0.5f - pw * 0.5f + 520 * k, H * 0.25f + 6 * 36 * k, 22, ui::Dim );
     hints( "Eingabe / A: wählen    Esc / B: zurück" );
-    if ( m_in.back() ) go( m_mode == ModeE::CAMPAIGN ? ScreenE::SLOTS : m_survival ? ScreenE::SURVIVAL : ScreenE::MAIN );
+    if ( m_in.back() ) go( m_mode == ModeE::CAMPAIGN ? ScreenE::SLOTS : m_mode == ModeE::EXPEDITION ? ScreenE::EXPEDITION : m_survival ? ScreenE::SURVIVAL : ScreenE::MAIN );
     if ( c >= 0 )
     {
         m_diff = c;
@@ -891,7 +962,13 @@ void App::episode( float dt )
         std::vector<std::string> lines = ui::wrap( L( ep.m_subtitle, ep.m_subtitleEn ), pw * 0.42f, 26 );
         for ( size_t i = 0; i < lines.size(); ++i ) ui::text( lines[i], W * 0.5f - pw * 0.5f + 600 * k, H * 0.25f + i * 36 * k, 26, ui::Ink );
         if ( m_mode == ModeE::CAMPAIGN )
-            ui::text( tf( "Startkapital: %s Kr", fmt( ep.m_credits ).c_str() ), W * 0.5f - pw * 0.5f + 600 * k, H * 0.25f + 330 * k, 24, ui::Gold );
+        {
+            float y = H * 0.25f + 330 * k;
+            ui::text( tf( "Startkapital: %s Kr", fmt( ep.m_credits ).c_str() ), W * 0.5f - pw * 0.5f + 600 * k, y, 24, ui::Gold );
+            for ( int n : m_prof.m_parts )
+                if ( const SeriesPart *p = seriesPart( n ) )
+                    ui::text( tf( "+%s Kr aus %s", fmt( seriesPresent( ep ) ).c_str(), p->m_title ), W * 0.5f - pw * 0.5f + 600 * k, y += 32 * k, 22, ui::Good );
+        }
     }
     hints( "Eingabe / A: wählen    Esc / B: zurück" );
     if ( m_in.back() ) go( ScreenE::DIFFICULTY );
@@ -934,12 +1011,14 @@ void App::openEpisode( int ep, bool fresh )
     m_episode = ep;
     if ( fresh )
     {
-        m_camp.m_credits = e.m_credits;
+        // Who finished another part of the series brings a little along.
+        long long present = seriesPresent( e ) * (long long)m_prof.m_parts.size();
+        m_camp.m_credits = e.m_credits + present;
         m_camp.m_load = e.m_loadout;
         m_camp.m_owned.insert( { e.m_loadout.m_ship, e.m_loadout.m_front, e.m_loadout.m_gen, e.m_loadout.m_shield } );
         if ( m_camp.m_has2 )
         {
-            m_camp.m_credits2 = e.m_credits;
+            m_camp.m_credits2 = e.m_credits + present;
             m_camp.m_load2 = e.m_loadout;
         }
     }
@@ -962,6 +1041,37 @@ void App::story( float dt )
     if ( !s )
     {
         m_stories.pop_front();
+        return;
+    }
+    // A film before the text, once; any key skips it. The game's music is silent meanwhile. The Deck check reads the text.
+    if ( !s->m_film.empty() && m_filmFor != m_stories.front() && !m_opt.m_deckCheck )
+    {
+        if ( !m_film.playing() )
+        {
+            if ( !m_film.open( m_assets + "/film/" + s->m_film, m_audio.m_on ? m_audio.m_musicVolume : 0.0f ) )
+            {
+                m_filmFor = m_stories.front();
+                return;
+            }
+            m_filmMusic = m_audio.m_musicVolume;
+            m_audio.m_musicVolume = 0.0f;
+        }
+        bool on = m_film.update( dt );
+        m_film.draw( GetScreenWidth(), GetScreenHeight() );
+        // Accept ends the film (its text follows), back skips the film and every text after it, as on this screen.
+        bool skipAll = m_in.back();
+        if ( !on || skipAll || m_in.accept() || IsMouseButtonPressed( MOUSE_BUTTON_LEFT ) )
+        {
+            m_film.close();
+            m_audio.m_musicVolume = m_filmMusic;
+            m_filmFor = m_stories.front();
+            m_storyT = 0;
+            if ( skipAll )
+            {
+                m_stories.clear();
+                m_audio.play( SfxE::BACK );
+            }
+        }
         return;
     }
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
@@ -1395,7 +1505,7 @@ void App::pilots( float dt )
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
     heading( m_players > 1 ? tf( "Pilot %d wählt", m_pilotStep + 1 ) : std::string( "Wähle dein Schiff" ),
-             m_mode == ModeE::BOSSRUSH ? "Bossjagd" : m_survival ? "Überleben" : "Arcade" );
+             m_mode == ModeE::BOSSRUSH ? "Bossjagd" : m_mode == ModeE::EXPEDITION ? "Expedition" : m_survival ? "Überleben" : "Arcade" );
     std::vector<std::string> items;
     for ( const ArcadeShip &a : m_cat.m_arcadeShips ) items.push_back( L( a.m_title, a.m_titleEn ) );
     if ( items.empty() )
@@ -1415,6 +1525,7 @@ void App::pilots( float dt )
     if ( m_in.back() )
     {
         if ( m_pilotStep > 0 ) --m_pilotStep;
+        else if ( m_mode == ModeE::EXPEDITION ) go( m_expDaily ? ScreenE::EXPEDITION : ScreenE::DIFFICULTY );
         else go( m_survival && !m_challenge.empty() ? ScreenE::CHALLENGE : m_survival && ( m_daily || m_weekly ) ? ScreenE::SURVIVAL : ScreenE::DIFFICULTY );
     }
     if ( c < 0 ) return;
@@ -1427,6 +1538,8 @@ void App::pilots( float dt )
     }
     if ( m_mode == ModeE::BOSSRUSH )
         startBossRush();
+    else if ( m_mode == ModeE::EXPEDITION )
+        startExpedition();
     else if ( m_survival )
         startSurvival();
     else
@@ -1581,11 +1694,12 @@ void App::scores( float dt )
 {
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
-    const char *modes[] = { "arcade", "arcade2", "campaign", "campaign2", "bossrush", "bossrush2", "survival", "daily", "weekly" };
+    const char *modes[] = { "arcade", "arcade2", "campaign", "campaign2", "bossrush", "bossrush2", "survival", "daily", "weekly",
+                            "expedition", "expedition2", "expday" };
     const char *names[] = { "Arcade", "Arcade für zwei", "Kampagne", "Kampagne für zwei", "Bossjagd", "Bossjagd für zwei", "Überleben", "Tagesflug",
-                            "Wochenflug" };
+                            "Wochenflug", "Expedition", "Expedition für zwei", "Expedition des Tages" };
     int nd = (int)m_cat.m_difficulties.size();
-    int total = 9 * nd;
+    int total = (int)( sizeof( modes ) / sizeof( modes[0] ) ) * nd;
     if ( m_enter && !m_scoreKey.empty() )
         for ( int i = 0; i < total; ++i )
             if ( std::string( modes[i / nd] ) + "_" + m_cat.m_difficulties[(size_t)( i % nd )].m_name == m_scoreKey ) m_scoreTab = i;
@@ -1609,7 +1723,7 @@ void App::scores( float dt )
             Color c = i == 0 ? ui::Gold : ui::Ink;
             ui::text( std::to_string( i + 1 ) + ".", r.x + 60 * k, y, 32, c );
             ui::text( h.m_name, r.x + 140 * k, y, 32, c );
-            ui::text( tf( "Ep. %d", h.m_episode ), r.x + 600 * k, y, 24, ui::Dim );
+            ui::text( tf( std::string( modes[m] ).rfind( "exp", 0 ) == 0 ? "Station %d" : "Ep. %d", h.m_episode ), r.x + 600 * k, y, 24, ui::Dim );
             ui::text( fmt( h.m_score ), r.x + pw - 60 * k, y, 32, c, ui::AlignE::RIGHT );
         }
     hints( "Links/Rechts: Liste    Esc / B: zurück" );
@@ -1625,7 +1739,7 @@ void App::credits( float dt )
 {
     drawBackdrop( dt, true );
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
-    heading( "Zenith Lancer", "Mitwirkende" );
+    heading( part::Name, "Mitwirkende" );
     const char *lines[] = { "Idee und Leitung: Rene Weller",
                             "Programm, Welt, Gegner, Waffen und Texte: Claude (Anthropic) mit Rene Weller",
                             "",
@@ -1758,6 +1872,7 @@ void App::options( float dt )
     // What the selected line does, under the list.
     const char *help[ROWS] = {};
     help[VOICES] = "Die Stimmen der Funksprüche und Besprechungen. Die Texte bleiben immer zu lesen.";
+    help[FPS] = "Auf schnellen Bildschirmen (Steam Deck OLED: 90) bewegt sich alles weicher. Das Spiel selbst bleibt gleich schnell.";
     help[QUALITY] = "Flüssig: kleineres Bild, weniger Leuchten und Partikel. Ausgewogen: für das Steam Deck. Qualität: alles.";
     help[FLASH] = "Explosionen, Treffer und Übergänge blitzen schwächer auf.";
     help[FORE] = "Wolken, Rauch, Träger und Felsen ziehen schneller als der Boden über das Spielfeld. Geschosse bleiben immer darüber.";
@@ -1908,7 +2023,7 @@ namespace
 const char *ScreenNames[] = { "title", "main", "options", "controls", "scores", "credits", "logbook", "slots",
                               "difficulty", "episode", "story", "plan", "shop", "play", "results", "failed", "pilots",
                               "continue", "name", "practice", "survival", "replays", "stats", "mods", "archive", "challenge", "editor",
-                              "quit" };
+                              "expedition", "route", "cards", "supply", "incident", "runend", "quit" };
 }
 
 int App::appTest()
@@ -2014,6 +2129,28 @@ int App::appTest()
 
 void App::screenShot()
 {
+    // A film at a time (film:<name>, --at seconds): played frame by frame to there, then the picture.
+    if ( m_opt.m_screen.rfind( "film:", 0 ) == 0 )
+    {
+        Film f;
+        if ( f.open( m_assets + "/film/" + m_opt.m_screen.substr( 5 ), 0.0f ) )
+            for ( float t = 0; t <= m_opt.m_at; t += 1.0f / 25.0f )
+                if ( !f.update( 1.0f / 25.0f ) ) break;
+        // Into a picture of its own (a hidden window's screen cannot be read back reliably).
+        RenderTexture2D rt = LoadRenderTexture( GetScreenWidth(), GetScreenHeight() );
+        BeginDrawing();
+        BeginTextureMode( rt );
+        f.draw( GetScreenWidth(), GetScreenHeight() );
+        EndTextureMode();
+        EndDrawing();
+        Image img = LoadImageFromTexture( rt.texture );
+        ImageFlipVertical( &img );
+        ImageFormat( &img, PIXELFORMAT_UNCOMPRESSED_R8G8B8 );
+        ExportImage( img, m_opt.m_shot.c_str() );
+        UnloadImage( img );
+        UnloadRenderTexture( rt );
+        return;
+    }
     // The state a screen needs: a fresh campaign in episode 1, a mission flown a little.
     const std::string &s = m_opt.m_screen;
     m_mode = s == "pilots" || s == "continue" ? ModeE::ARCADE : ModeE::CAMPAIGN;
@@ -2025,6 +2162,7 @@ void App::screenShot()
         m_camp.m_load = ep->second.m_loadout;
         m_camp.m_credits = ep->second.m_credits;
         m_camp.m_choices = { ep->second.m_first };
+        if ( !m_opt.m_loadout.empty() ) parseLoadout( m_camp.m_load, m_opt.m_loadout );
         m_camp.m_owned.insert( { ep->second.m_loadout.m_ship, ep->second.m_loadout.m_front } );
     }
     for ( const auto &[n, st] : m_cat.m_story )
@@ -2032,7 +2170,7 @@ void App::screenShot()
     ScreenE target = ScreenE::TITLE;
     const char *names[] = { "title", "main", "options", "controls", "scores", "credits", "logbook", "slots", "difficulty",
                             "episode", "story", "plan", "shop", "play", "results", "failed", "pilots", "continue", "name",
-                            "practice", "survival", "replays", "stats", "mods", "archive", "challenge", "editor" };
+                            "practice", "survival", "replays", "stats", "mods", "archive", "challenge", "editor", "expedition" };
     for ( int i = 0; i < (int)( sizeof( names ) / sizeof( names[0] ) ); ++i )
         if ( s == names[i] ) target = (ScreenE)i;
     if ( s == "story" )
@@ -2067,10 +2205,14 @@ void App::screenShot()
         {
             target = ScreenE::PLAY;
             m_paused = true;
+            m_introT = 10.0f;   // past the fade at the start
         }
     }
+    // The expedition's screens, a run some way in (AppExpedition.cpp).
+    for ( const char *e : { "route", "cards", "supply", "incident", "outcome", "runend", "expause" } )
+        if ( s.rfind( e, 0 ) == 0 ) target = showExpedition( s );
     // The archive's pages as if everything had been met and heard (the profile is not saved after a picture).
-    if ( s == "codex" || s == "music" || s == "paints" )
+    if ( s == "codex" || s == "music" || s == "paints" || s == "partpaint" )
     {
         target = ScreenE::ARCHIVE;
         m_archiveTab = s == "codex" ? 0 : s == "music" ? 1 : 2;
@@ -2086,6 +2228,7 @@ void App::screenShot()
                 }
         if ( s == "music" ) m_archivePiece = "e2_b";
         if ( s == "paints" ) m_sel = 2;
+        if ( s == "partpaint" ) m_sel = (int)paints().size() - 1;   // what another part of the series brings
     }
     // The wave editor with a small mission: a wave, a ground target, a boss.
     if ( s == "editor" )
@@ -2130,6 +2273,7 @@ void App::screenShot()
         target = ScreenE::PLAY;
     }
     m_screen = target;
+    m_enter = target == ScreenE::EXPEDITION;
     m_t = 1.0f;
     // Drawn into a picture of its own; the renderers come back to it after their passes.
     RenderTexture2D rt = LoadRenderTexture( GetScreenWidth(), GetScreenHeight() );
@@ -2157,40 +2301,96 @@ void App::screenShot()
 void App::gallery( const std::string &file )
 {
     // Every model on a sheet, lit as in the game.
-    std::vector<std::string> names;
-    for ( const auto &[n, m] : m_cat.m_models ) names.push_back( n );
-    int    cols = 8, rows = std::max( 1, ( (int)names.size() + cols - 1 ) / cols );
-    int    cw = 220, ch = 220;
+    std::vector<std::string> want, names;
+    for ( size_t a = 0; a < m_opt.m_only.size(); )
+    {
+        size_t b = std::min( m_opt.m_only.find( ',', a ), m_opt.m_only.size() );
+        want.push_back( m_opt.m_only.substr( a, b - a ) );
+        a = b + 1;
+    }
+    for ( const auto &[n, m] : m_cat.m_models )
+        if ( want.empty() || std::any_of( want.begin(), want.end(), [&]( const std::string &p ) { return fitsPattern( n, p ); } ) )
+            names.push_back( n );
+    // Or the pilots' gear: every front gun at three levels, every rear gun, then every hull with what it might carry.
+    struct Dress
+    {
+        std::string m_title;
+        Loadout     m_load;
+    };
+    std::vector<Dress> dresses;
+    if ( m_opt.m_only == "guns" )
+    {
+        names.clear();
+        for ( const char *slot : { "front", "rear" } )
+            for ( const std::string &n : m_cat.m_order )
+                if ( const WeaponDef *g = m_cat.weapon( n ) )
+                    if ( g->m_slot == slot )
+                        for ( int lv : { 1, 6, 11 } )
+                        {
+                            Dress d;
+                            d.m_title = n + " " + std::to_string( lv );
+                            ( g->m_slot == "front" ? d.m_load.m_front : d.m_load.m_rear ) = n;
+                            ( g->m_slot == "front" ? d.m_load.m_frontLv : d.m_load.m_rearLv ) = lv;
+                            if ( g->m_slot == "rear" ) d.m_load.m_front = "";
+                            dresses.push_back( d );
+                        }
+        for ( const auto &[n, s] : m_cat.m_ships )
+            for ( int e = 1; e <= 5; e += 2 )
+            {
+                Dress d;
+                d.m_load = midLoadout( m_cat, e );
+                d.m_load.m_ship = n;
+                d.m_title = n;
+                dresses.push_back( d );
+            }
+        for ( const Dress &d : dresses ) names.push_back( d.m_title );
+    }
+    if ( names.empty() ) return;
+    // At most 16384 pixels high: more columns for more models, larger pictures for a few.
+    int    cw = names.size() <= 48 ? 360 : 220, ch = cw, cols = std::max( cw > 300 ? 6 : 8, (int)names.size() * ch / 15000 + 1 );
+    if ( !dresses.empty() ) cols = 9;
+    int             rows = ( (int)names.size() + cols - 1 ) / cols;
     RenderTexture2D sheet = LoadRenderTexture( cols * cw, rows * ch );
-    Material mat = LoadMaterialDefault();
     BeginTextureMode( sheet );
     ClearBackground( { 20, 24, 34, 255 } );
     EndTextureMode();
     Renderer r;
-    r.init( 400, 400 );
+    r.init( cw * 2, ch * 2 );
     World w;
     w.begin( &m_cat, nullptr, ModeE::PREVIEW, 2, 1 );
     r.setTheme( m_cat, "gallery", 1 );
     for ( size_t i = 0; i < names.size(); ++i )
     {
         w.m_enemies.clear();
-        EnemyDef *d = new EnemyDef();
-        d->m_name = names[i];
-        d->m_model = names[i];
-        d->m_face = "fixed";
-        const ModelMesh &mm = Renderer::s_forge.get( m_cat, names[i] );
-        d->m_scale = clampf( 560.0f / std::max( 10.0f, mm.m_radius * 2.0f ), 0.2f, 14.0f );
-        w.spawn( d, { FieldW * 0.5f, FieldH * 0.5f }, nullptr );
-        w.m_enemies[0].m_entered = true;
-        w.m_enemies[0].m_face = 180.0f;
-        w.m_enemies[0].m_head = 180.0f;
+        EnemyDef d;
+        if ( dresses.empty() )
+        {
+            d.m_name = names[i];
+            d.m_model = names[i];
+            d.m_face = "fixed";
+            const ModelMesh &mm = Renderer::s_forge.get( m_cat, names[i] );
+            d.m_scale = clampf( 560.0f / std::max( 10.0f, mm.m_radius * 2.0f ), 0.2f, 14.0f );
+            w.spawn( &d, { FieldW * 0.5f, FieldH * 0.5f }, nullptr );
+            w.m_enemies[0].m_entered = true;
+            w.m_enemies[0].m_face = 180.0f;
+            w.m_enemies[0].m_head = 180.0f;
+            w.m_enemies[0].m_hp = w.m_enemies[0].m_hpMax * m_opt.m_hurt;
+            w.m_enemies[0].m_id = 7 + (int)i;
+        }
+        else
+        {
+            w.addPlayer( 0, dresses[i].m_load, 0 );
+            w.m_players[0].m_pos = { FieldW * 0.5f, FieldH * 0.5f };
+            w.m_players[0].m_invuln = 0.0f;
+            w.m_players[0].m_armor = w.m_players[0].m_armorMax * m_opt.m_hurt;
+            r.setView( { FieldW * 0.5f, FieldH * 0.5f }, 34.0f );
+        }
         r.draw( w, m_cat );
         BeginTextureMode( sheet );
-        Rectangle dst = { (float)( ( i % cols ) * cw ), (float)( ( i / cols ) * ch ), (float)cw, (float)ch };
-        DrawTexturePro( r.output().texture, { 400 * 0.5f - 200, 0, 400, -400 }, dst, { 0, 0 }, 0, WHITE );
+        Rectangle dst = { (float)( ( (int)i % cols ) * cw ), (float)( ( (int)i / cols ) * ch ), (float)cw, (float)ch };
+        DrawTexturePro( r.output().texture, { 0, 0, cw * 2.0f, ch * -2.0f }, dst, { 0, 0 }, 0, WHITE );
         DrawText( names[i].c_str(), (int)dst.x + 6, (int)dst.y + 4, 16, WHITE );
         EndTextureMode();
-        delete d;
     }
     Image img = LoadImageFromTexture( sheet.texture );
     ImageFlipVertical( &img );
@@ -2198,7 +2398,6 @@ void App::gallery( const std::string &file )
     UnloadImage( img );
     UnloadRenderTexture( sheet );
     r.shutdown();
-    (void)mat;
 }
 
 }   // namespace zenith

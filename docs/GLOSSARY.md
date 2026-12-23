@@ -31,6 +31,11 @@ Use these English names everywhere (stories, titles, the interface). Characters 
 | Ascalon (Gießerei) | Ascalon |
 | Schwarm | the swarm |
 | Gitter | lattice |
+| Expedition des Tages | expedition of the day |
+| Station / Abschnitt (Expedition) | station / stretch |
+| Umbau (Expedition) | refit |
+| Serie, Sonderbau, Prototyp | Stock, Custom, Prototype |
+| Versorgung, Zwischenfall, heikler Flug | supply stop, incident, rough flight |
 
 Episodes: 1 Glutgürtel → **Ember Belt**, 2 Gezeitenfall → **Tidefall**, 3 Der Splitter → **The Shatter**,
 4 Grünkrone → **Greencrown**, 5 Mittagsglut → **Noonfire**.

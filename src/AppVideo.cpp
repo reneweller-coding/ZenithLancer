@@ -154,9 +154,10 @@ int App::deckCheck()
     // pictures go to a folder of their own to look at.
     const char *names[] = { "title", "main",    "options",  "controls", "scores",   "credits", "logbook", "slots", "difficulty",
                             "episode", "story", "plan",     "shop",     "pause",    "results", "failed",  "pilots", "continue",
-                            "name",  "practice", "survival", "replays", "stats",    "mods",    "archive" };
+                            "name",  "practice", "survival", "replays", "stats",    "mods",    "archive",
+                            "expedition", "route", "route2", "cards", "supply", "incident", "outcome", "runend2", "expause" };
     std::error_code e;
-    fs::path        dir = fs::temp_directory_path( e ) / "zenith_deckcheck";
+    fs::path        dir = fs::temp_directory_path( e ) / ( std::string( part::Program ) + "_deckcheck" );
     fs::create_directories( dir, e );
     m_set.m_textSize = 1.0f;
     ui::setTextSize( 1.12f );

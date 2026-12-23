@@ -31,12 +31,17 @@ SHOTS = [
     ("clip", "pyra", ["--level", "e1_01", "--from", "18"], 5.0),
     ("clip", "thalassa", ["--level", "e2_05", "--from", "40"], 4.0),
     ("card", "Six episodes across the Solenne system", "", 2.2),
+    ("clip", "port", ["--level", "e1_07", "--from", "57"], 4.0),
+    ("clip", "fleet", ["--level", "e3_04", "--from", "67"], 4.0),
     ("clip", "quarry", ["--level", "e3_10", "--boss"], 5.0),
     ("clip", "sylvara", ["--level", "e4_04", "--from", "30"], 4.0),
     ("clip", "crown", ["--level", "e5_09", "--from", "60"], 4.0),
     ("card", "Build your ship between the missions", "", 2.2),
     ("still", "workshop", ["--screen", "shop"], 3.0),
     ("clip", "curator", ["--level", "e5_10", "--boss"], 6.0),
+    ("card", "Expedition", "Fourteen stations, one ship, different every time", 2.4),
+    ("still", "route", ["--screen", "route"], 2.6),
+    ("still", "cards", ["--screen", "cards"], 2.2),
     ("card", "Arcade for one or two", "", 2.0),
     ("clip", "coop", ["--level", "e2_03", "--arcade", "--pilots", "2", "--from", "30"], 5.0),
     ("clip", "vael", ["--level", "e6_04", "--from", "30"], 4.0),
@@ -73,8 +78,9 @@ def main():
         fade = "fade=t=in:st=0:d=0.3,fade=t=out:st=%.2f:d=0.35" % (secs - 0.35)
         if kind == "card":
             title, sub = name, extra
-            vf = "drawtext=fontfile=Barlow-Regular.ttf:text='%s':fontcolor=white:fontsize=120:x=(w-text_w)/2:y=(h-text_h)/2-%d" % (
-                esc(title), 50 if sub else 0)
+            size = min(120, int(1760 / (0.5 * len(title))))   # long lines smaller, so they fit the width
+            vf = "drawtext=fontfile=Barlow-Regular.ttf:text='%s':fontcolor=white:fontsize=%d:x=(w-text_w)/2:y=(h-text_h)/2-%d" % (
+                esc(title), size, 50 if sub else 0)
             if sub:
                 vf += ",drawtext=fontfile=Barlow-Regular.ttf:text='%s':fontcolor=0x8ad0ff:fontsize=46:x=(w-text_w)/2:y=(h/2)+60" % esc(sub)
             run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "color=c=0x05080f:s=1920x1080:d=%.2f:r=%d" % (secs, FPS),
@@ -86,7 +92,7 @@ def main():
             # A slow push in on the picture.
             frames = int(secs * FPS)
             run(["ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", png, "-vf",
-                 "scale=3840:-1,zoompan=z='1+0.06*on/%d':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=%d:s=1920x1080:fps=%d,%s"
+                 "scale=3840:-1,zoompan=z='1+0.015*on/%d':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d=%d:s=1920x1080:fps=%d,%s"
                  % (frames, frames, FPS, fade), "-t", "%.2f" % secs] + encode_args() + [seg])
         else:
             clip = os.path.join(WORK, name + ".mp4")
@@ -104,7 +110,8 @@ def main():
     silent = os.path.join(WORK, "silent.mp4")
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", listing, "-c", "copy", silent])
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", silent, "-stream_loop", "-1", "-i", MUSIC, "-map", "0:v", "-map", "1:a",
-         "-af", "afade=t=in:d=0.6,afade=t=out:st=%.2f:d=2.5" % (total - 2.5), "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+         "-af", "afade=t=in:d=0.6,afade=t=out:st=%.2f:d=2.5,loudnorm=I=-14:TP=-1.5:LRA=11" % (total - 2.5), "-c:v", "copy",
+         "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-t", "%.2f" % total, OUT])
     print("trailer: %s (%.0f s, %.1f MB)" % (OUT, total, os.path.getsize(OUT) / 1e6), flush=True)
     # The README's GIFs: the field's middle of three clips, small and short.

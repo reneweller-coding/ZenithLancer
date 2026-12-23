@@ -1,14 +1,17 @@
 /**
  * @file Render.h
  * @brief Draws a World: the ground or the stars, shadows, the ships (lit facets, glowing parts, hit flashes,
- *        turning turrets, leaning into turns), exhaust, bullets and beams as glowing sprites, explosions with
+ *        turning turrets, leaning into turns, scarred and smoking when hurt), the pilots' gear on their hulls, exhaust, bullets and beams as glowing sprites, explosions with
  *        sparks, smoke, debris, shock rings and their light, then bloom and the tone curve. It keeps its own
  *        particles and lights, fed from the World's events after every step.
  * @author Rene Weller
  */
 #pragma once
 
+#include "Deep.h"
+#include "Fleet.h"
 #include "Forge.h"
+#include "Sights.h"
 #include "Sim.h"
 #include "Terrain.h"
 
@@ -36,6 +39,21 @@ struct Particle
     float   m_stretch = 0.0f;   ///< drawn longer along its way
     bool    m_ground = false;   ///< moves with the ground
     float   m_boost = 2.0f;     ///< brightness (for the bloom)
+    bool    m_fire = false;     ///< burning gas (drawFire): m_c0 holds its seed (g), its hue (b, 0 fire) and opacity (a)
+};
+
+/** @brief A pressure wave of a great blast: it bends the picture as it runs outwards. */
+struct Wave
+{
+    Vector2 m_pos = { 0, 0 };
+    float   m_age = 0.0f, m_life = 0.5f, m_size = 200.0f, m_power = 1.0f;
+};
+
+/** @brief A burning piece of what was shot down, on its way to the ground. */
+struct Falling
+{
+    Vector2 m_pos = { 0, 0 }, m_vel = { 0, 0 };
+    float   m_age = 0.0f, m_life = 0.8f, m_next = 0.0f, m_size = 1.0f;
 };
 
 /** @brief A short-lived light (explosions, muzzles). */
@@ -54,6 +72,15 @@ struct Debris
     Vector3 m_pos = { 0, 0, 0 }, m_vel = { 0, 0, 0 }, m_axis = { 0, 1, 0 };
     float   m_rot = 0.0f, m_spin = 0.0f, m_age = 0.0f, m_life = 1.0f, m_size = 3.0f;
     Color   m_color = GRAY;
+};
+
+/** @brief A hull's scars as the lit shader draws them (Hull.cpp). */
+struct Harm
+{
+    Vector4 m_scars = { 0, 0, 8, 0 };   ///< how badly (0..1), its own number, the scars' size, 1: a burnt-out stump
+    float   m_lamps = 1.0f;             ///< its lamps, flickering
+    int     m_woundN = 0;
+    Vector4 m_wounds[6] = {};           ///< burning places: x, z in the model's frame, radius, strength
 };
 
 /** @brief The picture of a World. */
@@ -165,11 +192,65 @@ private:
     void   drawModel( const ModelMesh &m, Vector3 at, float face, float bank, float scale, float flash, float head,
                       Color tint, float pitch = 0.0f );
     void   drawShadows( const World &w, const Catalog &cat );
+
+    /** @return a pilot's hull with the gear carried on it (built when the gear changes) */
+    const ModelMesh &dressed( const Player &p, const Catalog &cat ) const;
+
+    /** @return an enemy's scars at its strength of now */
+    Harm harmOf( const Enemy &e, const ModelMesh &m ) const;
+
+    /** @return a pilot's scars: the armour's, less than an enemy's */
+    Harm harmOf( const Player &p, int i ) const;
+
+    /** @brief Draws what is left of the parts an enemy has lost: burnt stumps in their places. */
+    void drawStumps( const World &w, const Catalog &cat, size_t enemy, Vector3 at );
+
+    /** @brief The hurt ones' smoke, sparks and flames, and the plates that fly when a hull gives way. */
+    void smoulder( const World &w, float dt );
+
+    /** @brief Builds the models a mission will need at its start, so none is built in the middle of a fight. */
+    void warm( const World &w );
+
+    /** @brief One puff of smoke, a tongue of flame or a spark at a place that burns. */
+    void burn( Vector2 at, Vector2 vel, float size, bool ground, int kind );
+
+    /**
+     * @brief The ground's marks into a picture the ground's shader reads: roads and yards, scorched places and the
+     *        shadows of what stands on the ground.
+     * @param[in] w    the world
+     * @param[in] cat  the catalog (models)
+     */
+    void drawMarks( const World &w, const Catalog &cat );
     void   drawSprites( const World &w, const Catalog &cat );
+
+    /** @brief The mission's mood, its landmark and the capital ships move on (once a frame). */
+    void moveScene( const World &w, float dt );
+
+    /** @brief What lives between the ground and the field: the landmark's acts, the capital ships. */
+    void drawScene( const World &w );
     void sprite( int tex, Vector2 field, float size, Color c, float rot = 0.0f, float stretch = 0.0f,
                  Vector2 dir = { 0, 1 } );
     void beam( Vector2 a, Vector2 b, float width, Color c );
     void explode( Vector2 at, int size, bool ground, Color tint );
+
+    /** @brief The burning gas of explosions, under every bullet. */
+    void drawFire();
+
+    /** @return the colour of burning gas's smoke in the light of the place */
+    Vector3 smokeLight() const;
+
+    /**
+     * @brief A puff of fire that burns out into smoke.
+     * @param[in] at      where (field units)
+     * @param[in] vel     its way
+     * @param[in] size0   its size at first
+     * @param[in] size1   ... and at last
+     * @param[in] life    seconds
+     * @param[in] wait    seconds until it starts
+     * @param[in] hue     0 fire, else the colour it burns in (0..1 round the colour wheel)
+     * @param[in] ground  it stays with the ground
+     */
+    void puff( Vector2 at, Vector2 vel, float size0, float size1, float life, float wait, float hue, bool ground );
     void post();
     Vector3 groundPoint( Vector2 field, double scroll ) const;
     void setLights( const World &w );
@@ -183,21 +264,53 @@ private:
     RenderTexture2D   m_out = {};
     RenderTexture2D   m_shadow = {};          ///< what flies, cast along the sun onto the ground's plane
     Vector4           m_shadowRect = { 0, 0, 1, 1 };
+    RenderTexture2D   m_marks = {};           ///< the ground's marks (drawMarks)
+    Vector4           m_marksRect = { 0, 0, 1, 1 };
+    /** @brief A place an explosion burned into the ground (it rides with it). */
+    struct Scorch
+    {
+        Vector2 m_pos = { 0, 0 };   ///< field units
+        float   m_r = 20.0f, m_rot = 0.0f, m_age = 0.0f;
+    };
+    std::vector<Scorch> m_scorch;
     Vector4           m_lightPos[MaxGlowLights] = {}, m_lightCol[MaxGlowLights] = {};
     int               m_lightN = 0;
     std::vector<std::pair<float, int>> m_lightOrder;   ///< scratch for picking the lights (kept: no allocations)
     std::vector<RenderTexture2D> m_bloom;
     Camera3D          m_cam = {};
     Terrain           m_terrain;
+    /**
+     * @brief The grounds of a mission: all that will come are built ahead when it begins, then each change is followed
+     *        (TerrainShift.cpp).
+     * @param[in] w    the World
+     * @param[in] cat  the catalog
+     */
+    void              followGround( const World &w, const Catalog &cat );
+    std::string       m_groundsOf;        ///< the mission whose grounds are ready
+    bool              m_follow = true;    ///< the grounds follow the World (not: one was chosen by hand)
     std::vector<Particle>  m_parts;
     std::vector<GlowLight> m_lights;
     std::vector<Debris>    m_debris;
+    std::vector<Wave>      m_waves;
+    std::vector<Falling>   m_falling;
     float             m_shake = 0.0f;
+    float             m_puff = 0.0f;      ///< puffs of exhaust due (sixty a second at any frame rate)
     Vector2           m_shakeOff = { 0, 0 };
     Rng               m_rng;
     double            m_scroll = 0.0;
     float             m_groundV = 0.0f;
+    DeepFx            m_deep;                 ///< fire, steam and lights between the ground and the field
+    Fleet             m_fleet;                ///< the capital ships there
+    Sights            m_sights;               ///< what the landmark does
+    bool              m_freshTheme = true;    ///< a new ground: its mood is still to be chosen
+    int               m_sightShift = 0;       ///< the change of ground whose landmark is built (GroundShift::m_n)
     Vector4           m_paintNow = { 0, 0, 0, 0 };   ///< the paint of the model drawn now (the shader's "paint")
+    Harm              m_harmNow;                     ///< the scars of the model drawn now
+    Vector2           m_recoilNow = { 0, 0 };        ///< how far its guns are thrown back
+    Vector2           m_kick[2] = {};                ///< each pilot's front and rear gun just fired (1, fading)
+    std::vector<std::pair<int, int>> m_hurtBefore, m_hurtNow;   ///< the hurt enemies and how badly (by id, rising)
+    size_t            m_burnTurn = 0;                ///< which of them smokes first this frame
+    const LevelDef   *m_warmed = nullptr;            ///< the mission whose models are built
 };
 
 }   // namespace zenith

@@ -2,10 +2,13 @@
 data/enemies/structures.txt (scenery: no fire, a little money, a ruin when destroyed) and the "structures" line of
 every theme with a ground (which of them stand there, and how densely). Each world has its own: Pyra's foundries
 chimneys, silos and halls; Thalassa's rigs, buoys and barges; the stations' containers and tanks; Sylvara's huts and
-towers; the Crown's spires; Vael's skiffs and crystals."""
+towers; the Crown's spires; Vael's skiffs and crystals. What stands where, how strong and how large it is comes from here;
+how it looks, and what the grounds of their own have instead, from tools/gen_architecture.py, which runs at the end."""
 import math
 import os
 import re
+import subprocess
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 models, enemies = [], []
@@ -972,18 +975,22 @@ for ruin in ("ruin_rubble", "ruin_metal", "ruin_crystal", "ruin_wreck", "ruin_sc
                 "  hp 1", "  radius %d" % (10 if ruin == "ruin_scorch" else 20), "  score 0", "  face fixed", "  life 900",
                 "  scale %g" % (1.6 if ruin == "ruin_scorch" else 1.5), "  explode small"]
 
+# What swims: World::stand puts it on water only (everything else on land).
+AFLOAT = set("oc_rig oc_buoy oc_barge oc_farm oc_tanker oc_platform oc_trawler oc_floatcrane oc_boat oc_float oc_skiff "
+             "oc_smallbuoy oc_lifeboat".split())
+
 for world, items in WORLDS.items():
     for name, title, title_en, parts, hp, score, ruin in items:
         model(name, "%s (%s): a structure on the ground, to be shot." % (title, title_en), parts)
         enemies += ["", "enemy " + name, '  title "%s"' % title, '  title_en "%s"' % title_en, "  model " + name, "  kind ground",
-                    "  scenery 1", "  ruin " + ruin, "  hp %d" % hp, "  radius %d" % (24 if hp < 100 else 30), "  score %d" % score,
+                    "  scenery 1", *(["  afloat 1"] if name in AFLOAT else []), "  ruin " + ruin, "  hp %d" % hp, "  radius %d" % (24 if hp < 100 else 30), "  score %d" % score,
                     "  face fixed", "  life 900", "  scale 1.5", "  drop credits 0.2 value=%d" % max(10, score // 4),
                     "  drop power 0.02 mode=arcade",
                     "  explode %s" % ("medium" if hp >= 100 else "small")]
     for name, title, title_en, parts, hp, score in SMALL[world]:
         model(name, "%s (%s): a small thing on the ground, to be shot." % (title, title_en), parts)
         enemies += ["", "enemy " + name, '  title "%s"' % title, '  title_en "%s"' % title_en, "  model " + name, "  kind ground",
-                    "  scenery 1", "  ruin ruin_scorch", "  hp %d" % hp, "  radius 12", "  score %d" % score, "  face fixed",
+                    "  scenery 1", *(["  afloat 1"] if name in AFLOAT else []), "  ruin ruin_scorch", "  hp %d" % hp, "  radius 12", "  score %d" % score, "  face fixed",
                     "  life 900", "  scale 1.6", "  drop credits 0.06 value=10", "  explode small"]
     # The guns and launch pads: scenery too (no kill count, the shots fly on), but they fire, and seeking weapons
     # go for them.
@@ -1025,3 +1032,6 @@ for path in (os.path.join(ROOT, "data", "themes.txt"), os.path.join(ROOT, "data"
         s = re.sub(r"(\ntheme %s\n)" % re.escape(theme), r"\1" + line.replace("\\", "\\\\") + "\n", s)
     open(path, "w", encoding="utf-8", newline="").write(s)
 print("structures:", sum(len(v) for v in WORLDS.values()), "buildings,", sum(len(v) for v in SMALL.values()), "small things,", sum(len(v) for v in ARMED.values()), "guns and pads in", len(WORLDS), "worlds:", ", ".join("%s %d" % (w, len(WORLDS[w]) + len(SMALL[w]) + len(ARMED[w])) for w in WORLDS))
+# The models above are only the plain shapes these began as: every world builds its own way (and the grounds of their own
+# get their stand-ins back).
+subprocess.run([sys.executable, os.path.join(ROOT, "tools", "gen_architecture.py"), "--write"], check=True)

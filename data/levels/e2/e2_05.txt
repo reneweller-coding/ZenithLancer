@@ -6,7 +6,9 @@ level e2_05
   title "Gezeitenmühle"
   title_en "Tide Mill"
   episode 2
-  theme ocean
+  theme tide_basins
+  journey nerissa_docks at=0.35
+  journey organ_pipes at=0.72
   music e2_a
   scroll 65
   length 160
@@ -17,49 +19,47 @@ level e2_05
   debrief e2_05_after
 
   at 1   text e2_05_r1
-  at 3   wave e2_mote n=6 form=line x=360 spacing=90 path=sine amp=40 freq=0.4 speed=150
-  at 6   wave e2_swallow n=6 form=column x=120 gap=0.3 path=swoop side=1 cx=380 cy=320 dur=3.4 mirror=1
   at 12  ground e2_buoy x=160
   at 12  ground e2_buoy x=560
-  at 14  wave e2_ray n=3 form=column x=600 gap=0.6 path=swoop side=-1 cx=320 cy=260 dur=5
+  at 17.4 wave e2_mirrorcrab x=240
   at 18  wave e2_jelly n=2 form=line x=360 spacing=300 path=hover stop=180 wait=6
-  at 22  wave e2_lancefish n=3 form=line x=360 spacing=150 path=dive turn=80
   at 24  pickup credits x=300 value=145
   at 26  text e2_05_r2
   at 28  ground e2_hydrofoil n=3 form=column x=40 gap=1.0 path=ground dir=-60 speed=60
   at 30  wave e2_mote n=10 form=grid cols=5 x=360 spacing=70 dy=60 path=straight speed=120 drop=shield
+  at 33.9 wave e2_chainlayer n=2 form=column gap=4.5 side=-1 y=125
   at 34  wave e2_harvester x=360 path=hover stop=160 wait=8
   at 36  wave e2_swallow n=6 form=sides x=60 gap=0.3 path=arc side=1 turn=90 speed=240 diff=3
   at 38  pickup cube x=180 item=e2_c11
-  at 44  wave e2_ray n=4 form=column x=100 gap=0.5 path=swoop side=1 cx=420 cy=280 dur=4.8
+  at 40  wave e2_sskip n=5 form=column x=300 gap=0.22 dir=58 mirror=1
   at 48  ground e2_reef x=540
-  at 50  wave e2_mote n=8 form=column x=600 gap=0.3 path=orbit cx=360 cy=250 r=140 dur=5 side=-1
-  at 54  wave e2_lancefish n=4 form=column x=200 gap=0.4 path=dive turn=90 mirror=1
+  at 54.3 wave e2_blimp n=2 form=line x=360 spacing=300
+  at 56.9 wave e2_blimp x=200 diff=3
   at 58  wave e2_jelly x=200 path=hover stop=200 wait=7
   at 60  wave e2_jelly x=520 path=hover stop=170 wait=7
   at 62  text e2_05_r3
-  at 64  wave e2_swallow n=6 form=v x=360 spacing=50 path=straight speed=300 repeat=2 every=4
   at 70  pickup credits x=500 value=255
+  at 70.1 wave e2_mirrorcrab x=560
   at 72  wave e2_seamine n=6 form=random range=600 gap=0.6 path=drift speed=60
   at 80  pickup cube x=520 item=e2_c12
   at 82  ground e2_reef x=200
   at 84  wave e2_harvester x=520 path=hover stop=170 wait=9
-  at 88  wave e2_ray n=3 form=v x=360 spacing=90 path=dive turn=40 speed=150
-  at 92  wave e2_mote n=12 form=random range=640 gap=0.2 path=dive turn=40 speed=210
+  at 92.3 wave e2_chainlayer mirror=1 side=1 y=150
   at 96  ground e2_hydrofoil n=3 form=column x=680 gap=1.0 path=ground dir=60 speed=60
   at 98  text e2_05_r4
   at 100 wave e2_lancefish n=5 form=column x=600 gap=0.3 path=dive turn=110 speed=320
   at 104 wave e2_harvester n=2 form=line x=360 spacing=320 path=hover stop=170 wait=8 diff=3
   at 106 scroll 95
-  at 107 wave e2_swallow n=6 form=column x=100 gap=0.25 path=swoop side=1 cx=380 cy=360 dur=3 mirror=1
+  at 108.8 wave e2_blimp x=460
+  at 110.4 wave e2_sskip n=9 form=column x=360 gap=0.2 dir=-40
   at 112 ground e2_buoy x=150 n=4 form=line spacing=140
   at 114 text e2_05_r5
   at 114 wave e2_jelly n=3 form=line x=360 spacing=240 path=hover stop=150 wait=6
   at 116 pickup plan x=690 item=aegisfire
-  at 118 wave e2_mote n=8 form=column x=680 gap=0.25 path=straight speed=200
-  at 120 wave e2_lancefish n=2 form=line x=600 spacing=80 path=dive turn=60 diff=3
+  at 120.4 wave e2_mirrorcrab x=190 diff=3
   at 122 scroll 65
   at 124 pickup credits x=360 value=220
+  at 126 wave e2_mirrorcrab n=2 form=line x=360 spacing=330
   at 128 text e2_05_r6
   at 130 wave e2_ray n=4 form=column x=620 gap=0.5 path=swoop side=-1 cx=300 cy=280 dur=4.6
   at 134 wave e2_mote n=8 form=v x=360 spacing=50 path=sine amp=30 freq=0.4 speed=150

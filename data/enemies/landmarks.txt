@@ -1,0 +1,490 @@
+# The landmarks' entries (docs/DATA.md, "Landmarks"). Written by tools/gen_sights.py (part one's repository).
+
+enemy lm_wreck
+  title "Wrack der Unbeugsam"
+  title_en "Wreck of the Unbending"
+  model lm_wreck
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 156
+  score 0
+  face fixed
+  life 900
+  site bare
+  act scorch len=170 alpha=0.75
+  act fire x=8 y=10 z=6 size=13 every=0.16
+  act steam x=2 y=16 z=2 size=20 every=0.22 rise=16 color=#3a3634 alpha=0.6
+  act steam x=26 y=24 z=96 size=13 every=0.34 color=#4a4644 alpha=0.5
+  act spark x=-14 y=24 z=-70 size=16 rate=0.3 color=#b8d8ff
+  act beacon x=-12 y=28 z=-124 size=14 rate=0.4 color=#ff5040
+
+enemy lm_launchpad
+  title "Startrampe"
+  title_en "Launch Complex"
+  model lm_launchpad
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 140
+  score 0
+  face fixed
+  life 900
+  site pad
+  act launch model=lm_rocket x=0 y=8 z=-30 high=40 at=0.3
+  act steam x=8 y=10 z=-30 size=9 every=0.35 pulse=5 alpha=0.35
+  act beacon x=0 y=54 z=118 size=16 rate=0.6 color=#ff5040
+  act beacon x=-40 y=108 z=-30 size=14 rate=0.6 phase=0.5 color=#ff5040
+
+enemy lm_dish
+  title "Das große Ohr"
+  title_en "The Great Ear"
+  model lm_dish
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 134
+  score 0
+  face fixed
+  life 900
+  site round
+  act ring x=0 y=30 z=0 from=118 len=8 rate=0.22 color=#90c8ff alpha=0.3
+  act beacon x=0 y=84 z=0 size=20 rate=0.5 color=#ff5040
+
+enemy lm_stadium
+  title "Arena von Corvina"
+  title_en "Corvina Arena"
+  model lm_stadium
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 140
+  score 0
+  face fixed
+  life 900
+  site ring
+  act run x=0 y=38 z=0 len=112 n=18 rate=0.05 size=9 color=#a0c8ff alpha=0.4
+  act beacon x=-104 y=80 z=-86 size=34 rate=-0.01 color=#e8f0ff alpha=0.32
+  act beacon x=-104 y=80 z=86 size=34 rate=-0.01 color=#e8f0ff alpha=0.32
+  act beacon x=104 y=80 z=-86 size=34 rate=-0.01 color=#e8f0ff alpha=0.32
+  act beacon x=104 y=80 z=86 size=34 rate=-0.01 color=#e8f0ff alpha=0.32
+
+enemy lm_reactor
+  title "Kraftwerk"
+  title_en "Power Works"
+  model lm_reactor
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 142
+  score 0
+  face fixed
+  life 900
+  site pad
+  act steam x=-70 y=90 z=-58 size=28 every=0.34 rise=20 alpha=0.34
+  act steam x=-70 y=90 z=58 size=28 every=0.34 rise=20 alpha=0.34
+  act steam x=70 y=90 z=-58 size=28 every=0.34 rise=20 alpha=0.34
+  act steam x=70 y=90 z=58 size=28 every=0.34 rise=20 alpha=0.34
+  act beacon x=0 y=54 z=0 size=46 rate=-0.18 color=#ff9040 alpha=0.35
+  act beacon x=-18 y=78 z=-98 size=14 rate=0.5 color=#ff5040
+
+enemy lm_memorial
+  title "Denkmal der Stillen Flamme"
+  title_en "Memorial of the Quiet Flare"
+  model lm_memorial
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 126
+  score 0
+  face fixed
+  life 900
+  site ring
+  act beacon x=0 y=142 z=0 size=44 rate=-0.12 color=#ffd890 alpha=0.42
+  act fire x=0 y=14 z=-48 size=8 every=0.24 alpha=0.6
+  act fire x=48 y=14 z=0 size=8 every=0.24 alpha=0.6
+  act fire x=0 y=14 z=48 size=8 every=0.24 alpha=0.6
+  act fire x=-48 y=14 z=0 size=8 every=0.24 alpha=0.6
+
+enemy lm_platform
+  title "Seefeste Barkassen-Eck"
+  title_en "Sea Fort Longboat Corner"
+  model lm_platform
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 140
+  score 0
+  face fixed
+  life 900
+  site bare
+  afloat 1
+  act fire x=126 y=36 z=76 size=14 every=0.12
+  act steam x=128 y=48 z=76 size=15 every=0.3 rise=14 color=#3c3a38 alpha=0.45
+  act beacon x=-6 y=126 z=-44 size=18 rate=0.5 color=#ff5040
+
+enemy lm_drydock
+  title "Trockendock"
+  title_en "Dry Dock"
+  model lm_drydock
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 148
+  score 0
+  face fixed
+  life 900
+  site pad
+  act spark x=14 y=30 z=-58 size=20 rate=0.24 color=#b8dcff alpha=0.7
+  act spark x=-18 y=26 z=-92 size=18 rate=0.31 phase=0.6 color=#b8dcff alpha=0.7
+  act spark x=20 y=34 z=20 size=16 rate=0.19 phase=0.3 color=#ffd0a0 alpha=0.7
+  act beacon x=0 y=84 z=46 size=15 rate=0.7 color=#ffb040
+  act beacon x=0 y=84 z=-64 size=15 rate=0.7 phase=0.5 color=#ffb040
+
+enemy lm_ringgate
+  title "Das Gittertor"
+  title_en "The Lattice Gate"
+  model lm_ringgate
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 136
+  score 0
+  face fixed
+  life 900
+  site round
+  act ring x=0 y=22 z=0 from=100 len=10 rate=0.3 color=#ff80e0 alpha=0.34
+  act arc x=0 y=24 z=0 x2=78 y2=26 z2=8 rate=0.6 size=9 color=#a0f0ff alpha=0.5
+  act arc x=0 y=24 z=0 x2=-60 y2=26 z2=-52 rate=0.43 phase=0.4 size=9 color=#ffa0f0 alpha=0.5
+  act run x=0 y=26 z=0 len=112 n=12 rate=0.06 size=11 color=#ffd890 alpha=0.4
+
+enemy lm_colossus
+  title "Kristallkoloss"
+  title_en "Crystal Colossus"
+  model lm_colossus
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 124
+  score 0
+  face fixed
+  life 900
+  site bare
+  act scorch len=150 alpha=0.5
+  act beacon x=0 y=120 z=0 size=90 rate=-0.14 color=#e080ff alpha=0.3
+  act arc x=0 y=110 z=0 x2=84 y2=20 z2=30 rate=0.5 size=9 share=0.3 color=#c0e8ff alpha=0.5
+  act arc x=0 y=110 z=0 x2=-50 y2=20 z2=-80 rate=0.37 phase=0.5 share=0.3 size=9 color=#ffb0f0 alpha=0.5
+
+enemy lm_worldtree
+  title "Der Älteste"
+  title_en "The Eldest"
+  model lm_worldtree
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 146
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beacon x=33 y=92 z=-40 size=26 rate=-0.11 color=#a0ffc0 alpha=0.4
+  act beacon x=51 y=89 z=9 size=26 rate=-0.13 color=#ffe090 alpha=0.4
+  act beacon x=18 y=86 z=49 size=26 rate=-0.15 color=#a0ffc0 alpha=0.4
+  act beacon x=-33 y=83 z=40 size=26 rate=-0.17 color=#80f0ff alpha=0.4
+  act beacon x=-51 y=80 z=-9 size=26 rate=-0.19 color=#ffe090 alpha=0.4
+  act beacon x=-18 y=77 z=-49 size=26 rate=-0.21 color=#a0ffc0 alpha=0.4
+  act steam x=30 y=100 z=-20 size=20 every=0.7 rise=9 color=#a8e0a0 alpha=0.16
+
+enemy lm_broodtower
+  title "Brutturm"
+  title_en "Brood Tower"
+  model lm_broodtower
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 126
+  score 0
+  face fixed
+  life 900
+  site round
+  act beacon x=0 y=122 z=0 size=52 rate=-0.2 color=#90ff80 alpha=0.36
+  act steam x=0 y=122 z=0 size=16 every=0.4 rise=16 color=#88b070 alpha=0.25
+  act beacon x=26 y=30 z=-56 size=22 rate=-0.23 color=#a0ff80 alpha=0.32
+  act beacon x=62 y=30 z=8 size=22 rate=-0.23 color=#a0ff80 alpha=0.32
+  act beacon x=12 y=30 z=61 size=22 rate=-0.23 color=#a0ff80 alpha=0.32
+  act beacon x=-54 y=30 z=30 size=22 rate=-0.23 color=#a0ff80 alpha=0.32
+  act beacon x=-45 y=30 z=-42 size=22 rate=-0.23 color=#a0ff80 alpha=0.32
+
+enemy lm_mushrooms
+  title "Die Alten der Tiefe"
+  title_en "The Old Ones of the Deep"
+  model lm_mushrooms
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 120
+  score 0
+  face fixed
+  life 900
+  site bare
+  act scorch len=150 alpha=0.5
+  act beacon x=0 y=98 z=0 size=124 rate=-0.10 color=#60e0e0 alpha=0.26
+  act beacon x=76 y=68 z=-44 size=68 rate=-0.12 color=#60e0e0 alpha=0.26
+  act beacon x=-70 y=76 z=46 size=80 rate=-0.14 color=#60e0e0 alpha=0.26
+  act beacon x=58 y=60 z=72 size=56 rate=-0.16 color=#60e0e0 alpha=0.26
+  act beacon x=-64 y=64 z=-66 size=60 rate=-0.18 color=#60e0e0 alpha=0.26
+  act steam x=0 y=104 z=0 size=16 every=0.6 rise=8 color=#80d0c0 alpha=0.18
+
+enemy lm_aerostat
+  title "Schwebestadt"
+  title_en "Aerostat Town"
+  model lm_aerostat
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 138
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beacon x=0 y=84 z=0 size=20 rate=0.5 color=#ff5040
+  act beacon x=50 y=60 z=-29 size=26 rate=-0.02 color=#ffe0a0 alpha=0.3
+  act beacon x=0 y=60 z=58 size=26 rate=-0.02 color=#ffe0a0 alpha=0.3
+  act beacon x=-50 y=60 z=-29 size=26 rate=-0.02 color=#ffe0a0 alpha=0.3
+  act run x=0 y=60 z=0 len=134 n=6 rate=0.04 size=9 color=#a0d8ff alpha=0.4
+  act steam x=0 y=20 z=0 size=24 every=0.8 rise=-4 color=#c0a070 alpha=0.2
+
+enemy lm_stormcrown
+  title "Blitzkrone"
+  title_en "Storm Crown"
+  model lm_stormcrown
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 138
+  score 0
+  face fixed
+  life 900
+  site bare
+  afloat 1
+  act beacon x=0 y=106 z=0 size=50 rate=-0.2 color=#a0d0ff alpha=0.36
+  act arc x=0 y=106 z=0 x2=49 y2=104 z2=-85 rate=0.31 phase=0.0 size=9 share=0.25 color=#c0e0ff alpha=0.55
+  act arc x=0 y=106 z=0 x2=49 y2=104 z2=85 rate=0.36 phase=0.2 size=9 share=0.25 color=#c0e0ff alpha=0.55
+  act arc x=0 y=106 z=0 x2=-85 y2=90 z2=49 rate=0.41 phase=0.5 size=9 share=0.25 color=#c0e0ff alpha=0.55
+  act arc x=0 y=106 z=0 x2=-49 y2=104 z2=-85 rate=0.46 phase=0.7 size=9 share=0.25 color=#c0e0ff alpha=0.55
+
+enemy lm_combdome
+  title "Der Wabendom"
+  title_en "The Comb Cathedral"
+  model lm_combdome
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 134
+  score 0
+  face fixed
+  life 900
+  site pad
+  act beacon x=0 y=70 z=-12 size=52 rate=-0.17 color=#ffc860 alpha=0.32
+  act steam x=30 y=60 z=-40 size=16 every=0.5 rise=12 color=#c0a060 alpha=0.2
+  act steam x=-44 y=54 z=16 size=14 every=0.6 rise=12 color=#c0a060 alpha=0.2
+
+enemy lm_dripcrown
+  title "Der Tropfsteinsee"
+  title_en "The Dripstone Lake"
+  model lm_dripcrown
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 124
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beacon x=8 y=82 z=-6 size=40 rate=-0.12 color=#80e0e0 alpha=0.28
+  act ring x=0 y=9 z=30 from=2 len=36 rate=0.24 color=#80e0f0 alpha=0.3
+  act ring x=-20 y=9 z=-34 from=2 len=28 rate=0.31 color=#80e0f0 alpha=0.26
+
+enemy lm_openpit
+  title "Tagebau Halde Sieben"
+  title_en "Heap Seven Open Pit"
+  model lm_openpit
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 132
+  score 0
+  face fixed
+  life 900
+  site bare
+  act steam x=8 y=8 z=-4 size=30 every=0.4 rise=14 color=#6a5a48 alpha=0.3
+  act spark x=18 y=18 z=12 size=12 rate=0.4 color=#ffd090 alpha=0.5
+  act beacon x=82 y=42 z=74 size=15 rate=0.6 color=#ff5040
+  act run x=-94 y=26 z=-56 x2=-82 y2=26 z2=40 n=5 rate=0.12 size=8 color=#ffd890 alpha=0.4
+
+enemy lm_greatindex
+  title "Der Große Index"
+  title_en "The Great Index"
+  model lm_greatindex
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 130
+  score 0
+  face fixed
+  life 900
+  site round
+  act beacon x=0 y=14 z=0 size=54 rate=-0.1 color=#90d8ff alpha=0.34
+  act run x=0 y=60 z=0 len=104 n=5 rate=0.05 size=10 color=#a0e0ff alpha=0.4
+  act steam x=0 y=10 z=0 size=26 every=0.7 rise=6 color=#b0d0e0 alpha=0.18
+
+enemy lm_reefcrown
+  title "Die Korallenkrone"
+  title_en "The Coral Crown"
+  model lm_reefcrown
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 132
+  score 0
+  face fixed
+  life 900
+  site bare
+  afloat 1
+  act beacon x=0 y=34 z=0 size=44 rate=-0.14 color=#60e8d8 alpha=0.34
+  act ring x=0 y=6 z=0 from=18 len=40 rate=0.2 color=#80e8e0 alpha=0.26
+  act run x=0 y=24 z=0 len=60 n=5 rate=0.03 size=9 color=#ffe0a0 alpha=0.4
+
+enemy lm_sunfield
+  title "Das Spiegelfeld"
+  title_en "The Mirror Field"
+  model lm_sunfield
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 130
+  score 0
+  face fixed
+  life 900
+  site round
+  act beacon x=0 y=88 z=0 size=70 rate=-0.08 color=#ffe0a0 alpha=0.36
+  act beam x=0 y=86 z=0 len=96 arms=3 rate=0.02 size=9 color=#ffe8b0
+
+enemy lm_airbase
+  title "Fliegerhorst Kalmar"
+  title_en "Kalmar Airbase"
+  model lm_airbase
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 138
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beam x=-22 y=46 z=24 len=80 arms=2 rate=0.12 size=9 color=#e0f0ff
+  act beacon x=-22 y=48 z=24 size=16 rate=0.6 color=#ff5040
+  act run x=41 y=5 z=-126 x2=-41 y2=5 z2=126 n=9 rate=0.2 size=8 color=#a0f0a0 alpha=0.45
+
+enemy lm_cloudloom
+  title "Der Wolkenwebstuhl"
+  title_en "The Cloud Loom"
+  model lm_cloudloom
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 130
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beacon x=0 y=54 z=0 size=30 rate=-0.2 color=#ffe0b0 alpha=0.35
+  act beacon x=36 y=52 z=-98 size=15 rate=0.4 phase=0.0 color=#ff7050
+  act beacon x=67 y=52 z=80 size=15 rate=0.4 phase=0.3 color=#ff7050
+  act beacon x=-102 y=52 z=18 size=15 rate=0.4 phase=0.7 color=#ff7050
+  act run x=31 y=38 z=-84 x2=57 y2=38 z2=69 n=4 rate=0.1 size=8 color=#d0c0ff alpha=0.4
+  act run x=57 y=38 z=69 x2=-88 y2=38 z2=16 n=4 rate=0.1 size=8 color=#d0c0ff alpha=0.4
+  act run x=-88 y=38 z=16 x2=31 y2=38 z2=-84 n=4 rate=0.1 size=8 color=#d0c0ff alpha=0.4
+
+enemy lm_deeporgan
+  title "Die Tiefenorgel"
+  title_en "The Deep Organ"
+  model lm_deeporgan
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 128
+  score 0
+  face fixed
+  life 900
+  site bare
+  act beacon x=0 y=34 z=46 size=62 rate=-0.16 color=#90ffd8 alpha=0.36
+  act ring x=0 y=30 z=46 from=16 len=110 rate=0.14 color=#90ffd8 alpha=0.2
+  act steam x=-55 y=20 z=-76 size=11 every=0.9 rise=8 color=#90d8c8 alpha=0.2
+  act steam x=0 y=20 z=-88 size=11 every=0.9 rise=8 color=#90d8c8 alpha=0.2
+  act steam x=55 y=20 z=-76 size=11 every=0.9 rise=8 color=#90d8c8 alpha=0.2
+
+enemy lm_stonebell
+  title "Der Glockenstein"
+  title_en "The Bellstone"
+  model lm_stonebell
+  kind ground
+  scenery 1
+  invulnerable 1
+  solid 0
+  hp 9999
+  radius 136
+  score 0
+  face fixed
+  life 900
+  site pad
+  act ring x=0 y=60 z=0 from=30 len=100 rate=0.22 color=#b0d0ff alpha=0.24
+  act beacon x=0 y=62 z=0 size=60 rate=-0.22 color=#a0c0ff alpha=0.26

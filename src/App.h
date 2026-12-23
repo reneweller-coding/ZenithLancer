@@ -8,10 +8,13 @@
  */
 #pragma once
 
+#include "Film.h"
 #include "Achieve.h"
 #include "Audio.h"
 #include "Data.h"
+#include "Expedition.h"
 #include "Input.h"
+#include "Motion.h"
 #include "Render.h"
 #include "Replay.h"
 #include "Save.h"
@@ -42,14 +45,19 @@ struct Options
     bool        m_auto = false;         ///< the autopilot flies
     std::string m_mode = "campaign";
     std::string m_gallery;              ///< a picture of every model
+    std::string m_only;                 ///< --only: ... of these alone ("e1_*,lancer"; "guns": the pilots' gear on the hulls)
+    float       m_hurt = 1.0f;          ///< --hurt: pictures with everything at this share of its strength (its scars)
     std::string m_shop;                 ///< a picture of the workshop
     std::string m_loadout;              ///< --loadout: the gear for --level (Data.h parseLoadout)
     std::string m_theme;                ///< --theme: another ground for --level (to look at themes)
     std::string m_screen;               ///< --screen: --shot takes a picture of this screen instead
+    std::string m_call;                 ///< --call KEY: ... of the mission with this radio call on
+    float       m_armour = -1.0f;       ///< --armour SHARE: ... with this much of the armour left (0..1)
     std::string m_test;                 ///< --apptest: a script of presses and expectations (docs in main.cpp)
     bool        m_bench = false;        ///< --bench: fly the heavy missions and measure the frame times
     int         m_pilots = 1;           ///< --pilots 2: --level flies with two pilots
     bool        m_benchAll = false;     ///< --bench all: at each graphics setting
+    bool        m_benchGrounds = false; ///< --bench grounds: every ground of the missions for a second
     std::string m_video;                ///< --video FILE: a replay (--replay) or a mission (--level) rendered to a video
     std::string m_replay;               ///< --replay FILE: the replay for --video
     int         m_videoFps = 60;        ///< --fps: the video's frames a second
@@ -64,7 +72,8 @@ struct Options
 enum class ScreenE : int
 {
     TITLE, MAIN, OPTIONS, CONTROLS, SCORES, CREDITS, LOGBOOK, SLOTS, DIFFICULTY, EPISODE, STORY, PLAN, SHOP, PLAY,
-    RESULTS, FAILED, PILOTS, CONTINUE, NAME, PRACTICE, SURVIVAL, REPLAYS, STATS, MODS, ARCHIVE, CHALLENGE, EDITOR, QUIT
+    RESULTS, FAILED, PILOTS, CONTINUE, NAME, PRACTICE, SURVIVAL, REPLAYS, STATS, MODS, ARCHIVE, CHALLENGE, EDITOR,
+    EXPEDITION, ROUTE, CARDS, SUPPLY, INCIDENT, RUNEND, QUIT
 };
 
 /** @brief A paint for the pilots' ships (the archive's third page). */
@@ -73,7 +82,7 @@ struct PaintDef
     const char *m_name;      ///< as the settings keep it ("" the hull's own colours)
     Color       m_color;
     float       m_amount;    ///< how much of the hull takes it
-    const char *m_need;      ///< the achievement that opens it ("" open from the start)
+    const char *m_need;      ///< the achievement that opens it ("" open from the start, "part:N" another part finished)
     const char *m_title;     ///< its name (German; T() gives the English)
 };
 
@@ -164,7 +173,11 @@ public:
     /** @brief Renders a picture of one screen (--screen NAME --shot FILE) and quits. */
     void screenShot();
 
-    /** @brief Renders a picture of every model to a file (and quits). */
+    /**
+     * @brief Renders a picture of every model to a file (and quits).
+     * @param[in] file  the picture
+     * @param[in] only  the models whose names begin with one of these words ("a,b"; "" all)
+     */
     void gallery( const std::string &file );
 
     /**
@@ -218,6 +231,26 @@ private:
     void archive( float dt );
     void challenge( float dt );
     void editor( float dt );
+    // The expedition (AppExpedition.cpp).
+    void expeditionMenu( float dt );
+    void route( float dt );
+    void cards( float dt );
+    void supplyStop( float dt );
+    void incident( float dt );
+    void runEnd( float dt );
+    void startExpedition();
+    bool resumeExpedition();
+    void saveExpedition();
+    void expeditionGo();
+    void endStretch( bool won );
+    void finishExpedition();
+    Vector2 nodePlace( Rectangle r, int column, int node ) const;
+    void drawExpMap( Rectangle r, int chosen );
+    void drawExpPilot( int i, Rectangle r );
+    void drawRefits( const PerkSet &perks, Rectangle r );
+    void drawGood( const Card &c, const ExpPilot &p, Rectangle r, bool chosen );
+    std::string effectText( const Effect &e ) const;
+    ScreenE showExpedition( const std::string &what );
     void editorList();
     void editorOpen( const std::string &name );
     LevelDef editorLevel() const;
@@ -232,9 +265,39 @@ private:
     void queueStory( const std::string &key );
     void showStories( ScreenE after );
     void startMission( const std::string &level );
+    /**
+     * @brief The music of a boss: an episode's own, the campaign's finale and the epilogue's theirs.
+     * @param[in] episode  the mission's episode
+     * @param[in] last     the episode's last mission
+     * @return the cue
+     */
+    std::string bossMusic( int episode, bool last ) const;
+    /** @return whether no other mission of its episode follows the one being flown */
+    bool endsEpisode() const;
     void startBossRush();
     void endMission( bool won );
-    void hud();
+    /**
+     * @brief The two instrument boards beside the field, the radio, the warning and what else lies over the picture.
+     * @param[in] w  the World as it was drawn
+     */
+    void hud( const World &w );
+
+    /**
+     * @brief A radio call in the left panel: the speaker's face, the name, the text, sliding in and out.
+     * @param[in] room  what is free of the panel (pixels); the board takes its lower end
+     */
+    void radioPanel( Rectangle room );
+
+    /**
+     * @brief A radio call over the top of the field (a window without panels).
+     * @param[in] f  the field (pixels)
+     * @param[in] y  below what else stands there
+     * @return where it ends
+     */
+    float radioStrip( Rectangle f, float y );
+
+    /** @return seconds a radio call stays: long enough to read it */
+    float callTime() const;
     void pauseMenu( float dt );
     void photoMode( float dt );
     void campaignNext( const LevelDef &lv );
@@ -252,7 +315,7 @@ private:
     void leave2();
     void startPractice( bool boss );
     Loadout practiceLoad( const LevelDef &lv ) const;
-    void toBoss();
+    void toBoss( float until = 1e9f );
     void logMission( const char *result );
     float menuSize( size_t items, float most ) const;
     void loadCatalog();
@@ -260,6 +323,7 @@ private:
     int  quality() const;
     int  fpsLimit() const;
     void bench();
+    void benchGrounds();
     void saveReplay( bool won );
     void startReplay( const ReplayHeader &h );
     void stopReplay();
@@ -268,6 +332,12 @@ private:
     void checkFeats();
     void drawToasts( float dt );
     void applyPaints();
+
+    /** @return whether a paint is open: from the start, by its achievement, by another part of the series */
+    bool paintOpen( const PaintDef &p ) const;
+
+    /** @return the start money another finished part of the series adds to a new campaign in an episode */
+    static long long seriesPresent( const EpisodeDef &e ) { return e.m_credits / 5; }
     void noteSeen();
     void loadArchive();
     void startSchool();
@@ -277,6 +347,12 @@ private:
     void loadGhost();
     void saveGhost( long long best );
     void ghostStep();
+
+    /**
+     * @brief Puts the ghost where it was at this moment of its flight, between two steps too.
+     * @param[in] part  how much of the next step has passed (Motion::at)
+     */
+    void placeGhost( float part );
     int  medalOf( bool won ) const;
     std::string medalName( int medal ) const;
 
@@ -293,6 +369,8 @@ private:
     World            m_world;
     World            m_demo;
     World            m_shopWorld;
+    Motion           m_motion;                ///< the mission between two steps (what is drawn)
+    Motion           m_demoMotion, m_shopMotion;   ///< ... the flight behind the menus, the workshop's test range
     bool             m_demoReady = false;
     std::string      m_assets;
     ScreenE          m_screen = ScreenE::TITLE;
@@ -304,6 +382,9 @@ private:
     bool             m_enter = false;         ///< the screen's first frame (go() sets it, its first frame clears it)
     std::deque<std::string> m_stories;        ///< story entries to show
     float            m_storyT = 0.0f;
+    Film             m_film;               ///< a story entry's film, while it plays
+    std::string      m_filmFor;            ///< the story entry whose film has played
+    float            m_filmMusic = 0.0f;   ///< the music's volume, held while a film plays
     bool             m_running = true;
 
     // How the game is played.
@@ -328,6 +409,9 @@ private:
     std::string      m_radio;
     std::string      m_radioFrom;
     float            m_radioT = 0.0f;
+    std::string      m_radioKey;               ///< the call, the panel and the text size the next ones are for
+    std::vector<std::string> m_radioLines;     ///< the call broken into lines
+    float            m_radioSize = 24.0f, m_radioFace = 0.0f, m_radioH = 0.0f;   ///< its text's size, the face's and the board's (pixels)
     float            m_warnT = 0.0f;
     float            m_rumbleT = 0.0f;         ///< the pad's motors run this much longer
     float            m_themeT = 0.0f;          ///< a change of ground: the flash fading
@@ -422,6 +506,17 @@ private:
     float            m_lessonDone = -1.0f;     ///< seconds since it was done (-1: not yet)
     float            m_lessonMeter = 0.0f;     ///< what it counts (distance flown, seconds of focus ...)
     Vector2          m_lessonPos = { 0, 0 };
+
+    // The expedition: the run, its map, what its screens keep.
+    Expedition       m_exp;
+    ExpMap           m_expMap;
+    std::vector<Card> m_cards;                 ///< the cards on the table
+    uint32_t         m_expSeed = 1;            ///< the seed of the run about to begin
+    bool             m_expDaily = false;       ///< ... the day's
+    int              m_expPilots = 1;          ///< its menu's choice
+    int              m_expAsk = 1;             ///< "replace the one that waits?": the line chosen
+    bool             m_expBest = false;        ///< the day's best score beaten
+    bool             m_expGiveUp = false;      ///< the pause menu asked whether to give up
 
     // The weekly flight and the ghost of the best flight of the same seed (daily and weekly).
     bool             m_weekly = false;

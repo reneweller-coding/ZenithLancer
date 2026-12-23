@@ -275,6 +275,7 @@ void AchievementList::check( const Catalog &cat )
         most( "plans", plans, "the blueprints number" );
         most( "secrets", secrets, "the secret missions number" );
         most( "campaign_diff", lastDiff, "the last difficulty's index is" );
+        most( "expedition_diff", lastDiff, "the last difficulty's index is" );
         most( "max_front", 11, "the front guns' last level is" );
         if ( a.m_key.rfind( "episode", 0 ) == 0 && !cat.m_episodes.count( atoi( a.m_key.c_str() + 7 ) ) )
             m_errors.push_back( a.m_where + ": achievement \"" + a.m_name + "\" watches " + a.m_key +
@@ -361,7 +362,8 @@ const std::vector<std::string> &counterKeys()
         "episode3",       "episode4",     "episode5",     "episode6",       "campaign_diff",  "campaign_coop", "coop_missions",
         "arcade_runs",    "arcade2_runs", "arcade_clean", "bossrush_done",  "bossrush_best", "survival_seconds",
         "survival_daily", "ngplus",       "practice",     "replays_watched", "max_chain",   "grazes",
-        "school",         "weekly",       "seen",         "heard",           "gold",        "challenges",  "structures"
+        "school",         "weekly",       "seen",         "heard",           "gold",        "challenges",  "structures",
+        "expeditions",    "expedition_place", "expedition_diff", "expedition_days"
     };
     return keys;
 }

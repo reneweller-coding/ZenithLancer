@@ -12,6 +12,7 @@
 
 #include <cstdint>
 #include <string>
+#include <vector>
 
 namespace zenith
 {
@@ -26,6 +27,40 @@ namespace zenith
  * @return the mission (name "survival")
  */
 LevelDef survival( const Catalog &cat, uint32_t seed );
+
+/** @brief What a stretch of an expedition is made of (Expedition.cpp says it, castStretches and stretch make it). */
+struct StretchSpec
+{
+    uint32_t    m_seed = 1;
+    float       m_tier = 1.0f;       ///< the campaign's place its waves come from (1.0 the first mission, 5.9 the last)
+    float       m_length = 70.0f;    ///< seconds until it ends, or until its boss comes
+    float       m_press = 0.0f;      ///< how dense the waves are (0 one at a time .. 1 the hour's end of a survival flight)
+    float       m_hp = 1.0f;         ///< the waves' hit points
+    bool        m_boss = false;      ///< a boss ends it ...
+    bool        m_last = false;      ///< ... the run's last, one of the campaign's greatest
+    float       m_bossHp = 1500.0f;  ///< the hit points the boss may have, with its parts
+    std::string m_stage;             ///< the mission whose music, speed and title it takes (castStretches)
+    std::string m_ground;            ///< the ground it begins over, one of that mission's (castStretches)
+    std::string m_enemy;             ///< the boss (castStretches)
+};
+
+/**
+ * @brief Gives each stretch of an expedition its ground and its boss: a ground of its tier, no two the same while there
+ *        are others, and bosses of their tier that differ.
+ * @param[in]     cat    the catalog
+ * @param[in]     seed   the run's seed
+ * @param[in,out] chain  the stretches, in the order they are flown (m_stage and m_enemy are filled in)
+ */
+void castStretches( const Catalog &cat, uint32_t seed, const std::vector<StretchSpec *> &chain );
+
+/**
+ * @brief Builds a stretch of an expedition from the same material as the survival flight: the campaign's waves of its
+ *        tier over the ground given, a boss at its end where it has one.
+ * @param[in] cat  the catalog
+ * @param[in] s    what it is made of
+ * @return the mission (name "expedition", the title of the mission its ground is from)
+ */
+LevelDef stretch( const Catalog &cat, const StretchSpec &s );
 
 /**
  * @brief The seed of today: the local date as YYYYMMDD, hashed. Every player gets the same one on the same day.

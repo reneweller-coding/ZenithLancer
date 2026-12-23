@@ -325,6 +325,7 @@ void App::shop( float dt )
             m_shopWorld.addPlayer( 0, test, 0 );
             m_shopWorld.m_players[0].m_pos.y = 640.0f;
             m_shopWorld.m_players[0].m_invuln = 0.0f;   // no blinking on the test range
+            m_shopMotion.reset();
             m_previewT = 0;
         }
         static EnemyDef target;
@@ -360,13 +361,32 @@ void App::shop( float dt )
         while ( acc >= Dt && steps++ < 4 )
         {
             m_shopWorld.m_players[0].m_armor = m_shopWorld.m_players[0].m_armorMax;
+            m_shopMotion.keep( m_shopWorld );
             m_shopWorld.step( in );
             m_preview.events( m_shopWorld );
             acc -= Dt;
         }
         if ( acc > Dt ) acc = 0;
-        m_preview.update( m_shopWorld, dt );
-        m_preview.draw( m_shopWorld, m_cat );
+        const World &shown = m_shopMotion.at( m_shopWorld, acc / Dt );
+        m_preview.update( shown, dt );
+        // Below the tabs the ship from close by, with what it carries mounted on it.
+        Rectangle near = { tx, ty + Tabs * 56 * k + 48 * k, 300 * k, 0 };
+        near.height = list.y + list.height - near.y;
+        if ( near.height > 120 * k )
+        {
+            const Vector2 view = m_preview.viewCenter();
+            const float   half = m_preview.viewHalfH(), fore = m_preview.m_foreAmount;
+            m_preview.m_foreAmount = 0.0f;   // nothing between it and the eye
+            m_preview.setView( shown.m_players[0].m_pos, 46.0f );
+            m_preview.draw( shown, m_cat );
+            m_preview.setView( view, half );
+            m_preview.m_foreAmount = fore;
+            const Texture2D &t = m_preview.output().texture;
+            float            w = (float)t.width, h = std::min( (float)t.height, w * near.height / near.width );
+            DrawTexturePro( t, { 0, ( t.height - h ) * 0.5f, w, -h }, near, { 0, 0 }, 0, WHITE );
+            DrawRectangleLinesEx( near, 2 * k, { 90, 170, 230, 160 } );
+        }
+        m_preview.draw( shown, m_cat );
         float     s = std::min( prev.width / m_preview.width(), prev.height / m_preview.height() );
         Rectangle dst = { prev.x + ( prev.width - m_preview.width() * s ) * 0.5f, prev.y, m_preview.width() * s, m_preview.height() * s };
         m_preview.present( dst );

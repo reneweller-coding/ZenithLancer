@@ -22,7 +22,8 @@ import soundfile as sf
 from scipy.signal import lfilter
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SPECS = ("music.json", "music_calm.json", "music_e6.json")
+SPECS = ("music.json", "music_calm.json", "music_e6.json", "music_worlds.json")
+DROP = {"e1_c": 1, "e4_boss2": 1, "e5_c": 1, "e6_c": 1}   # takes in which somebody sings (Demucs and Whisper over the pieces, 23.12.2026)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import paths   # noqa: E402  (tools/paths.py: where the AudioGenerator lives)
 
@@ -98,7 +99,7 @@ def nice_run(cmd, cwd, log):
 def target(cue):
     if cue in LUFS:
         return LUFS[cue]
-    return LUFS_BOSS if cue.endswith("boss") or cue.endswith("final") or cue in ("boss", "final") else LUFS_DEFAULT
+    return LUFS_BOSS if cue.endswith("boss") or cue.endswith("boss2") or cue.endswith("final") or cue in ("boss", "final") else LUFS_DEFAULT
 
 
 def level_and_encode(source, cue, path):
@@ -151,6 +152,15 @@ def main():
             total += os.path.getsize(path)
             shown.append("t%d %+.1f dB" % (n + 1, gain))
         print("%-10s %s" % (cue["id"], ", ".join(shown)))
+    # Takes to leave out; where the first goes, the second takes its place. The quiet layers (tools/make_layers.py) follow.
+    for cue, take in DROP.items():
+        for tail in ("", "_low"):
+            first, second = os.path.join(out, cue + tail + ".ogg"), os.path.join(out, cue + "_2" + tail + ".ogg")
+            if take == 2 and os.path.isfile(second):
+                os.remove(second)
+            elif take == 1 and os.path.isfile(second):
+                os.replace(second, first)
+        print("%-10s take %d left out" % (cue, take))
     print("music: %.1f MB in %s" % (total / 1e6, out))
 
 

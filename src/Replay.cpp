@@ -28,7 +28,7 @@ namespace fs = std::filesystem;
 namespace
 {
 
-const char Magic[] = "ZENITH LANCER REPLAY ";   ///< the first line, the format's version after it
+const std::string Magic = std::string( part::Title ) + " REPLAY ";   ///< the first line, the format's version after it
 
 /** @brief The buttons' bits. */
 enum : uint8_t
@@ -194,15 +194,6 @@ bool readStep( const std::vector<uint8_t> &body, size_t &at, int &run, PlayerInp
     return true;
 }
 
-std::string loadoutText( const Loadout &o )
-{
-    // parseLoadout's words; "-" for an empty slot (a level stays with it).
-    auto v = []( const std::string &s ) { return s.empty() ? std::string( "-" ) : s; };
-    return "ship=" + v( o.m_ship ) + ",front=" + v( o.m_front ) + ":" + std::to_string( o.m_frontLv ) + ",rear=" +
-           v( o.m_rear ) + ":" + std::to_string( o.m_rearLv ) + ",left=" + v( o.m_sideL ) + ",right=" + v( o.m_sideR ) +
-           ",gen=" + v( o.m_gen ) + ",shield=" + v( o.m_shield ) + ",special=" + v( o.m_special );
-}
-
 const char *markName( ReplayMarkE k ) { return k == ReplayMarkE::CONTINUE ? "continue" : "retry"; }
 
 const char *endName( ReplayEndE e ) { return e == ReplayEndE::WON ? "won" : e == ReplayEndE::LOST ? "lost" : "open"; }
@@ -235,7 +226,7 @@ bool readHeader( FILE *f, ReplayHeader &h, long long &bytes, uint32_t &check, st
     bytes = -1;
     check = 0;
     std::string line;
-    const size_t magicLen = sizeof( Magic ) - 1;
+    const size_t magicLen = Magic.size();
     if ( !readLine( f, line ) || line.compare( 0, magicLen, Magic ) != 0 )
     {
         error = "not a replay";
@@ -262,6 +253,9 @@ bool readHeader( FILE *f, ReplayHeader &h, long long &bytes, uint32_t &check, st
             o = Loadout();
             parseLoadout( o, v );
         }
+        else if ( k == "stretch" ) h.m_stretch = v;
+        else if ( k == "perks0" || k == "perks1" ) h.m_perks[k[5] - '0'] = readPerks( v );
+        else if ( k == "armor0" || k == "armor1" ) h.m_armor[k[5] - '0'] = strtof( v.c_str(), nullptr );
         else if ( k == "lives0" || k == "lives1" ) h.m_lives[k[5] - '0'] = atoi( v.c_str() );
         else if ( k == "score0" || k == "score1" ) h.m_score[k[5] - '0'] = strtoll( v.c_str(), nullptr, 10 );
         else if ( k == "date" ) h.m_date = v;
@@ -314,6 +308,15 @@ std::string now()
 
 PlayerInput quantize( const PlayerInput &in ) { return unpack( pack( in ) ); }
 
+std::string loadoutText( const Loadout &o )
+{
+    // parseLoadout's words; "-" for an empty slot (a level stays with it).
+    auto v = []( const std::string &s ) { return s.empty() ? std::string( "-" ) : s; };
+    return "ship=" + v( o.m_ship ) + ",front=" + v( o.m_front ) + ":" + std::to_string( o.m_frontLv ) + ",rear=" +
+           v( o.m_rear ) + ":" + std::to_string( o.m_rearLv ) + ",left=" + v( o.m_sideL ) + ",right=" + v( o.m_sideR ) +
+           ",gen=" + v( o.m_gen ) + ",shield=" + v( o.m_shield ) + ",special=" + v( o.m_special );
+}
+
 const char *modeName( ModeE mode )
 {
     switch ( mode )
@@ -321,6 +324,7 @@ const char *modeName( ModeE mode )
     case ModeE::ARCADE: return "arcade";
     case ModeE::BOSSRUSH: return "bossrush";
     case ModeE::PREVIEW: return "preview";
+    case ModeE::EXPEDITION: return "expedition";
     default: return "campaign";
     }
 }
@@ -330,6 +334,7 @@ ModeE modeOfName( const std::string &name )
     if ( name == "arcade" ) return ModeE::ARCADE;
     if ( name == "bossrush" ) return ModeE::BOSSRUSH;
     if ( name == "preview" ) return ModeE::PREVIEW;
+    if ( name == "expedition" ) return ModeE::EXPEDITION;
     return ModeE::CAMPAIGN;
 }
 
@@ -344,6 +349,7 @@ bool startWorld( World &w, const Catalog &cat, const ReplayHeader &head )
     {
         w.addPlayer( i, head.m_load[i], head.m_lives[i] );
         w.m_players[i].m_score = head.m_score[i];
+        if ( head.m_mode == ModeE::EXPEDITION ) w.setRefits( i, head.m_perks[i], head.m_armor[i] );
     }
     return true;
 }
@@ -357,7 +363,7 @@ void restoreBoss( World &w, const World &save )
         p.m_alive = true;
         p.m_dead = 0;
         p.m_armor = p.m_armorMax;
-        p.m_shield = p.m_shieldDef ? p.m_shieldDef->m_max : 0.0f;
+        p.m_shield = p.m_shieldMax;
         p.m_energy = p.m_energyMax;
         p.m_invuln = 2.0f;
         if ( p.m_special ) p.m_charges = std::max( p.m_charges, p.m_special->m_charges );
@@ -477,7 +483,7 @@ bool ReplayRecorder::save( const std::string &path ) const
     FILE       *f = fopen( tmp.c_str(), "wb" );
     if ( !f ) return false;
     const ReplayHeader &h = m_head;
-    fprintf( f, "%s%d\n", Magic, ReplayFormat );
+    fprintf( f, "%s%d\n", Magic.c_str(), ReplayFormat );
     fprintf( f, "version %s\nplatform %s\nmode %s\nmission %s\ndifficulty %d\nngplus %d\nseed %u\npilots %d\n",
              h.m_version.c_str(), h.m_platform.c_str(), modeName( h.m_mode ), h.m_mission.c_str(), h.m_difficulty,
              h.m_ngPlus, h.m_seed, h.m_pilots );
@@ -487,6 +493,13 @@ bool ReplayRecorder::save( const std::string &path ) const
     for ( int i = 0; i < h.m_pilots; ++i )
         fprintf( f, "load%d %s\nlives%d %d\nscore%d %lld\n", i, loadoutText( h.m_load[i] ).c_str(), i, h.m_lives[i], i,
                  h.m_score[i] );
+    if ( !h.m_stretch.empty() )
+    {
+        // An expedition's stretch: which one, and each pilot's refits and armour.
+        fprintf( f, "stretch %s\n", h.m_stretch.c_str() );
+        for ( int i = 0; i < h.m_pilots; ++i )
+            fprintf( f, "perks%d %s\narmor%d %.9g\n", i, perkText( h.m_perks[i] ).c_str(), i, (double)h.m_armor[i] );
+    }
     // The time with all of a float's digits: read back it is the World's clock to the bit.
     fprintf( f, "date %s\nlang %s\nresult %s\nendscore %lld\ntime %.9g\nsteps %d\n", h.m_date.c_str(), h.m_lang.c_str(),
              endName( h.m_end ), h.m_endScore, (double)h.m_time, h.m_steps );
@@ -636,12 +649,13 @@ std::vector<ReplayHeader> listReplays( const std::string &dir )
     return out;
 }
 
-int pruneReplays( const std::string &dir, int keep )
+int pruneReplays( const std::string &dir, int keep, const std::string &only, const std::string &but )
 {
     int kept = 0, removed = 0;
     for ( const ReplayHeader &h : listReplays( dir ) )
     {
         if ( fs::path( h.m_path ).filename().string().rfind( "best_", 0 ) == 0 ) continue;
+        if ( ( !only.empty() && h.m_mission != only ) || ( !but.empty() && h.m_mission == but ) ) continue;
         if ( kept < keep )
         {
             ++kept;
@@ -683,6 +697,9 @@ std::string replaySelfTest( const std::string &dir )
         h.m_lives[1] = 2;
         h.m_score[1] = 123456789012ll;
         h.m_lang = "en";
+        h.m_stretch = "4711 3 1 0 2";
+        h.m_perks[0] = readPerks( "pierce:2,arc:1" );
+        h.m_armor[1] = 0.375f;
         ReplayRecorder rec;
         rec.begin( h );
         rec.mark( ReplayMarkE::CONTINUE );
@@ -725,7 +742,8 @@ std::string replaySelfTest( const std::string &dir )
              g.m_time != 500.5f || g.m_steps != steps || loadoutText( g.m_load[0] ) != loadoutText( h.m_load[0] ) ||
              loadoutText( g.m_load[1] ) != loadoutText( h.m_load[1] ) || g.m_date != rec.header().m_date ||
              g.m_platform.empty() || g.m_platform != rec.header().m_platform || g.m_rules != h.m_rules ||
-             g.m_data != h.m_data )
+             g.m_data != h.m_data || g.m_stretch != h.m_stretch || g.m_perks[0] != h.m_perks[0] || perkTotal( g.m_perks[1] ) != 0 ||
+             g.m_armor[0] != 1.0f || g.m_armor[1] != h.m_armor[1] )
             return "the header came back otherwise";
         if ( g.m_marks.size() != 2 || g.m_marks[0].m_step != 0 || g.m_marks[1].m_step != 4501 ||
              g.m_marks[1].m_kind != ReplayMarkE::RETRY )

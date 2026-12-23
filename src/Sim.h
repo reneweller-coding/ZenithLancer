@@ -9,9 +9,12 @@
 #pragma once
 
 #include "Data.h"
+#include "Perks.h"
+#include "Terrain.h"
 
 #include <algorithm>
 #include <string>
+#include <memory>
 #include <vector>
 
 namespace zenith
@@ -23,7 +26,8 @@ enum class ModeE : int
     CAMPAIGN,   ///< the full game: workshop, money, log crystals, branches
     ARCADE,     ///< lives, power-ups from the enemies, no workshop
     BOSSRUSH,   ///< the bosses one after another
-    PREVIEW     ///< the workshop's test range: one pilot, a target
+    PREVIEW,    ///< the workshop's test range: one pilot, a target
+    EXPEDITION  ///< a stretch of an expedition: the campaign's money, no lives, the run's refits (Perks.h)
 };
 
 /** @brief What a pilot does in a step (from the pad, the keys, the mouse or the autopilot). */
@@ -115,6 +119,8 @@ struct PathState
     std::vector<Vector2> m_pts;           ///< spline points
     float                m_phase = 0.0f;
     bool                 m_drive = false; ///< a ground enemy that also drives (dir, speed given)
+    int                  m_hops = 3;      ///< blink: jumps before it leaves; bounce: walls it comes back from
+    int                  m_hop = 0;       ///< ... done so far
 };
 
 /** @brief An enemy on the field. */
@@ -149,6 +155,24 @@ struct Enemy
     std::string        m_faceAs;            ///< the wave's own facing (instead of the enemy's)
     float              m_rise = 0.0f;       ///< seconds still rising from the ground (launched from a pad): not hit, no fire
     bool               m_extra = false;     ///< launched from a pad: counted like a swarm flier, not in the kill ratio
+    int                m_tether = 0;        ///< the id of the enemy its tether beam runs to (0: none)
+    int                m_leader = 0;        ///< the id of the leader it follows in a flock (0: none)
+    float              m_slot = 0.0f;       ///< its place on the leader's ring (degrees)
+    FoeState           m_fs;                ///< what its traits keep (Foes.h)
+};
+
+/** @brief A beam between two enemies this step: a tether (it hurts) or a mender's line (it only shows). */
+struct Bond
+{
+    Vector2         m_a = { 0, 0 }, m_b = { 0, 0 };
+    Vector2         m_va = { 0, 0 }, m_vb = { 0, 0 };   ///< how its ends move (the autopilot looks ahead)
+    bool            m_tether = true;
+    float           m_damage = 0.0f;     ///< a second
+    Color           m_color = WHITE;
+    const EnemyDef *m_src = nullptr;
+    int             m_id = 0;            ///< pieces of one line (a trail, a cable) hurt once: its enemy's id
+    float           m_age = -1.0f;       ///< a trail's piece: 0 fresh .. 1 cold (-1: a beam)
+    bool            m_cable = false;     ///< a balloon's cable
 };
 
 /** @brief A bullet (the pilot's or an enemy's). */
@@ -181,6 +205,12 @@ struct Bullet
     float       m_length = 0.0f;     ///< drawn this long along its way
     float       m_phase = 0.0f;      ///< weaving shots: where in their swing they start (radians)
     bool        m_grazed = false;    ///< it has grazed a pilot (counts once)
+    float       m_absorb = 0.0f;     ///< a well: swallows the enemies' bullets this close
+    float       m_span = 0.0f;       ///< a tether shot: half the length of the burning line between its ends
+    float       m_ripen = 0.0f;      ///< a seed: bursts into a ring of its splinters at this age
+    bool        m_return = false;    ///< a boomerang: turns back to its pilot halfway
+    bool        m_back = false;      ///< ... and is on its way back
+    uint32_t    m_tag = 0;           ///< Motion knows it again by this; the game itself never reads it
 };
 
 /** @brief A pilot's beam this step (the renderer draws it from its muzzle up the field). */
@@ -205,6 +235,7 @@ struct Laser
     Color   m_color = { 255, 60, 80, 255 };
     bool    m_dead = false;
     Vector2 m_from = { 0, 0 };       ///< where it starts this step (for the renderer)
+    uint32_t m_tag = 0;              ///< as Bullet::m_tag
 };
 
 /** @brief What lies on the field to be taken. */
@@ -223,6 +254,8 @@ struct Pickup
     std::string m_item;
     float       m_t = 0.0f;
     bool        m_dead = false;
+    int         m_fake = 0;         ///< no pickup at all: the id of the mimic that plays it
+    uint32_t    m_tag = 0;           ///< as Bullet::m_tag
 };
 
 /** @brief A sidekick in flight. */
@@ -281,6 +314,19 @@ struct Player
     float               m_chainT = 0.0f;     ///< seconds the chain still waits
     int                 m_bestChain = 0;     ///< the longest chain of the mission
     int                 m_grazes = 0;        ///< bullets grazed this mission
+    int                 m_jam = 0;           ///< what a jammer near it silences now (JamE bits)
+    float               m_drag = 1.0f;       ///< the share of its speed left (something clings to the hull)
+    float               m_shieldMax = 0.0f;  ///< what the shield holds (the shield's own, and the refits' share)
+
+    // An expedition's refits (World::setRefits; nobody else has any).
+    PerkSet             m_perks = {};
+    bool                m_slowed = false;    ///< flies slowly this step
+    int                 m_plates = 0;        ///< hits the sacrificial plates still take in this stretch
+    float               m_sweepT = 0.0f;     ///< seconds to the next shock wave
+    float               m_satT = 0.0f;       ///< seconds to the satellites' next round
+
+    /** @return how often the ship has a refit */
+    int perk( PerkE p ) const { return m_perks[(size_t)p]; }
 };
 
 /** @brief Where and by what a pilot was shot down (the play log). */
@@ -321,7 +367,31 @@ struct StructureSet
     std::vector<const EnemyDef *> m_defs;     ///< what may stand there
     float                         m_every = 0.0f;   ///< field units of ground between two groups of them
     int                           m_group = 3;      ///< at most so many in a group
-    float                         m_dist = 0.0f;    ///< ground still to pass before the next group
+    float                         m_dist = 0.0f;    ///< guns: ground still to pass before the next battery
+    float                         m_due = 0.0f;     ///< the others: what is due so far (a block takes the whole ones)
+    bool                          m_armed = false;  ///< they fire: batteries of their own instead of houses in a block
+    bool                          m_beyond = false; ///< they belong to the ground beyond the border (World::shiftGround)
+};
+
+/** @brief What a plan on the ground is. */
+enum class PlanE : int
+{
+    ROAD, PAD, ROUND
+};
+
+/** @brief A road or a paved place, moving down with the ground (World::planBlock makes them, the Renderer draws them). */
+struct GroundPlan
+{
+    PlanE   m_kind = PlanE::ROAD;
+    Vector2 m_at = { 0, 0 };     ///< its middle (field units)
+    Vector2 m_half = { 0, 0 };   ///< half its length and width
+    float   m_turn = 0.0f;       ///< degrees
+};
+
+/** @brief How a world builds: streets and yards, grown rings, ships and jetties, or one here and one there. */
+enum class SettleE : int
+{
+    TOWN, COLONY, FLEET, LOOSE
 };
 
 /** @brief The field and all on it. */
@@ -361,6 +431,17 @@ public:
      */
     void setRules( int rules );
 
+    /**
+     * @brief An expedition's refits and the armour a pilot comes with (after addPlayer()).
+     * @param[in] i      0 or 1
+     * @param[in] perks  the refits
+     * @param[in] armor  the armour left of the hull's (0..1)
+     */
+    void setRefits( int i, const PerkSet &perks, float armor );
+
+    /** @return whether the pilots earn credits here (the campaign and the expedition) */
+    bool earning() const { return m_mode == ModeE::CAMPAIGN || m_mode == ModeE::EXPEDITION; }
+
     /** @return whether a rule holds */
     bool rule( RuleE r ) const { return ( m_rules & (int)r ) != 0; }
 
@@ -390,6 +471,41 @@ public:
     /** @return the boss on the field (-1 none) */
     int boss() const;
 
+    /**
+     * @brief Whether a phaser is faded out of reach now (shots pass, it neither rams nor fires).
+     * @param[in] e  the enemy
+     * @return true while faded
+     */
+    bool phased( const Enemy &e ) const;
+
+    // The enemies' traits (Foes.cpp).
+
+    /**
+     * @brief Whether an enemy is out of reach now: faded, dived or clinging to a ship.
+     * @param[in] e  the enemy
+     * @return true while no shot reaches it and it rams nobody
+     */
+    bool out( const Enemy &e ) const;
+
+    /**
+     * @brief Whether an enemy's own guns are silent now (out of reach, asleep, one part of a gathering ...).
+     * @param[in] e  the enemy
+     * @return true while it does not fire
+     */
+    bool quiet( const Enemy &e ) const;
+
+    /**
+     * @brief An enemy by its id.
+     * @param[in] id  Enemy::m_id
+     * @return its index, -1 when it is gone from the list
+     */
+    int byId( int id ) const;
+
+    std::vector<Strike>  m_strikes;            ///< shells and bombs on their way, places marked
+    std::vector<Sight>   m_sights;             ///< snipers' sights
+    std::vector<Blast>   m_blasts;             ///< explosions that reach out at the next step
+    int                  m_domes = 0;          ///< enemies with a dome on the field
+
     const Catalog       *m_cat = nullptr;
     const LevelDef      *m_level = nullptr;
     ModeE                m_mode = ModeE::CAMPAIGN;
@@ -397,6 +513,26 @@ public:
     int                  m_plus = 0;           ///< New Game+ (setPlus)
     int                  m_rules = 0;          ///< the weekly flight's rules (setRules)
     std::vector<StructureSet> m_structSets;    ///< what stands on the ground now (setStructures)
+    std::vector<GroundPlan> m_plans;           ///< the roads and yards of the ground the field shows
+    SettleE              m_settle = SettleE::TOWN;
+    std::shared_ptr<const Terrain> m_land;     ///< the shape of the ground (where its water is)
+    float                m_planTop = -60.0f;   ///< the upper end of the last block (field units, it rides with the ground)
+    const EnemyDef      *m_sight = nullptr;    ///< the landmark of this stretch (nullptr: none, or it stands already)
+    GroundSite           m_site;               ///< its place (the renderer levels its ground there too)
+    std::map<std::string, const EnemyDef *> m_sightOf;   ///< each ground's landmark in this mission (planSights)
+    float                m_roadX = 0.0f;       ///< the road through the blocks
+    // A change of ground under way (Settle.cpp): the border comes down the field, each side is built as its own.
+    GroundShift          m_shift;              ///< what the Renderer follows
+    std::string          m_ground;             ///< the theme of the ground flown over (before the border)
+    uint32_t             m_groundSeed = 1;
+    std::shared_ptr<const Terrain> m_landNext; ///< the ground beyond the border (nullptr: none is coming)
+    const EnemyDef      *m_sightNext = nullptr;   ///< its landmark ...
+    GroundSite           m_siteNext;           ///< ... and its place
+    SettleE              m_settleNext = SettleE::TOWN;
+    float                m_roadNext = 0.0f;
+    bool                 m_beyond = false;     ///< the acting side: m_settle and m_roadX are those beyond the border
+    bool                 m_planBeyond = false; ///< the blocks planned now lie beyond it
+    std::vector<std::pair<std::string, GroundBorder::KindE>> m_shiftWait;   ///< changes due while one is on
     Rng                  m_srng;               ///< their own random numbers (the enemies' stay as they were)
     const EpisodeDef    *m_swarmEp = nullptr;  ///< whose swarm fliers come between the waves (none: no swarm)
     float                m_swarmT = 0.0f;      ///< seconds to the next squad
@@ -414,6 +550,27 @@ public:
     std::vector<Enemy>   m_enemies;
     std::vector<Bullet>  m_bullets;
     std::vector<Laser>   m_lasers;
+    std::vector<Bond>    m_bonds;              ///< tethers and menders' lines this step (moveBonds)
+    std::vector<std::pair<int, int>> m_tetherOpen;   ///< (wave, id): a tether member still waiting for its partner
+    struct Split
+    {
+        const EnemyDef *m_def = nullptr;
+        Vector2         m_pos = { 0, 0 };
+        int             m_n = 0;
+    };
+    std::vector<Split>   m_splits;             ///< what destroyed splitters break into (made after the step's hits)
+    /** @brief What a kill sets off through the pilot's refits: a lightning arc or a blast. */
+    struct Aftershock
+    {
+        Vector2 m_pos = { 0, 0 };
+        float   m_strength = 0.0f;   ///< the hit points of what was shot down
+        int     m_owner = 0;
+    };
+    std::vector<Aftershock> m_aftershocks;     ///< (done after the step's hits: the list of enemies must not change under them)
+    bool                 m_shaking = false;    ///< they are being done: what they kill sets off nothing more
+    float                m_fightT = 0.0f;      ///< seconds a boss has held the timeline (wearBosses)
+    float                m_shotMul = 1.0f;     ///< the damage of the shots being fired, through the refits
+    int                  m_shotPierce = 0;     ///< ... and the enemies more they pass
     std::vector<Pickup>  m_pickups;
     Player               m_players[2];
     std::vector<SimEvent> m_events;            ///< this step's messages (cleared at the next step)
@@ -446,6 +603,7 @@ public:
         float                m_hp = 1.0f;
         std::vector<DropDef> m_drops;
         float                m_rise = 0.0f;   ///< rises from the ground first (launched from a pad)
+        bool                 m_extra = false;   ///< launched, called: not in the kill ratio
     };
     std::vector<Pending>  m_pending;
     std::vector<std::pair<float, size_t>> m_free;   ///< events a boss does not hold: (clock, index)
@@ -477,7 +635,81 @@ private:
     void runTimeline();
     void runEvent( const LevelEvent &ev );
     void spawnWave( const Line &p, bool ground );
-    void spawnStructures( StructureSet &s, float y = -60.0f );
+
+    /** @brief The ground moves on: its plans, and what comes at its upper edge (Settle.cpp). */
+    void moveGround();
+    /**
+     * @brief The ground changes under way: the next one begins at a border beyond what is in view and built up.
+     * @param[in] theme  the next ground's theme
+     * @param[in] kind   what the border is made of (NONE: it follows from the two grounds)
+     */
+    void shiftGround( const std::string &theme, GroundBorder::KindE kind );
+    /** @brief The border's part of a step: once it has left the view the old ground is gone. */
+    void moveBorder();
+    /**
+     * @brief Reads how a theme builds and what (setStructures, shiftGround).
+     * @param[in]  theme   the theme
+     * @param[in]  beyond  its sets belong to the ground beyond the border
+     * @param[out] settle  how it builds
+     */
+    void readStructures( const std::string &theme, bool beyond, SettleE &settle );
+    /**
+     * @brief Lets one side of the border act: its way of building and its road.
+     * @param[in] beyond  the side beyond it
+     */
+    void actFor( bool beyond );
+    /** @return the field y of a place along the ground (world units) */
+    float groundY( float g ) const { return FieldH * 0.5f + (float)( m_scrollPos - (double)g ) * GroundFactor; }
+
+    /** @brief Blocks planned until the ground above the field is built up. */
+    void planGround();
+
+    /** @brief The next stretch of ground: a street, a yard, a depot, a colony, a harbour, open country or the landmark's. */
+    void planBlock();
+
+    /** @brief Says at a mission's start which landmark stands on which of its grounds (m_sightOf). */
+    void planSights();
+
+    /**
+     * @brief Looks for a place for a ground's landmark, at the middle of the stretch flown over it.
+     * @param[in]     theme  the ground
+     * @param[in,out] land   its shape (levelled there)
+     * @param[in]     border where the ground begins, for one that comes under way (0: it is there from the start)
+     * @param[out]    sight  the landmark (nullptr: none, or too short a stretch)
+     * @param[out]    site   its place
+     */
+    void chooseSight( const std::string &theme, Terrain &land, float border, const EnemyDef *&sight, GroundSite &site );
+
+    /**
+     * @param[in] site  a landmark's place
+     * @return its middle (field units; it rides with the ground)
+     */
+    Vector2 sightAt( const GroundSite &site ) const;
+
+    /**
+     * @brief The landmark takes its place: its paving and the roads to it, then itself.
+     * @param[in] bottom  the block's lower end (field units)
+     */
+    void standSight( float bottom );
+
+    /**
+     * @brief Stands a structure on the ground where it fits: inside the field, off the road, clear of the others.
+     * @param[in] d        the structure
+     * @param[in] at       where (field units)
+     * @param[in] face     its turn (degrees)
+     * @param[in] offRoad  keep the road through the block free
+     * @param[in] deck     it stands on a yard or a jetty: water below is no hindrance
+     * @return its index, -1 when there is no room
+     */
+    int stand( const EnemyDef *d, Vector2 at, float face, bool offRoad, bool deck = false );
+
+    /**
+     * @brief A battery of the ground's guns.
+     * @param[in] s  the armed set
+     * @param[in] y  where (field units)
+     */
+    void spawnGuns( StructureSet &s, float y );
+
     void spawnSwarm();
     void movePlayer( int i, const PlayerInput &in );
     void firePlayer( int i, const PlayerInput &in );
@@ -486,7 +718,33 @@ private:
     void useSpecial( int i );
     void moveSidekicks( int i, const PlayerInput &in );
     void moveEnemies();
+
+    /** @brief The tethers' beams and the menders' mending (m_bonds), after the enemies moved. */
+    void moveBonds();
+
+    /** @brief The pieces of destroyed splitters (m_splits) take the field. */
+    void spawnSplits();
+
     void moveEnemy( Enemy &e );
+
+    // Foes.cpp: the hooks of the enemies' traits.
+    void foeSpawned( int idx );                   ///< what it brings along (segments, a winch, a gathering, a disguise)
+    bool foeStill( Enemy &e );                    ///< a mimic asleep moves with the ground; true when it was one
+    void foePath( Enemy &e, float dt );           ///< the paths of Foes.cpp
+    bool foePass( Enemy &e );                     ///< a guard whose ship is down takes the next; false when there is none
+    void moveFoes();                              ///< the traits' step, after the enemies moved
+    void foeStep( int idx );                      ///< ... of one enemy
+    bool foeFire( int idx, const FireDef &fd, Vector2 at, int pilot );   ///< fire patterns mortar, bomb, snipe
+    float foePace( const FireDef &fd ) const;     ///< how much faster this difficulty fires it (bombs that burn on: never)
+    bool foeHit( int idx, float &dmg, int owner, Vector2 at );           ///< false: the hit does nothing
+    bool foeReflect( Enemy &e, const Bullet &b, Vector2 at );            ///< a mirror throws a shot back
+    void foeKilled( int idx, int owner );         ///< blasts, chains, a thief's loot, a worm's next tail
+    void foeBurst( int idx );                     ///< it goes off by itself
+    void makeExtra( Enemy &e );                   ///< not in the kill ratio, a fifth of its worth
+    int  bring( const EnemyDef *d, Vector2 at, bool extra );              ///< spawns by its own path
+    void launch( const EnemyDef *d, Vector2 at, float wait );             ///< joins after `wait` seconds, extra
+    void foeBullet( const EnemyDef *src, Vector2 at, float dir, float speed, float damage, int sprite, Color c );
+
     void fireEnemy( int idx );
     void enemyBullet( const Enemy &e, const FireDef &f, Vector2 at, float dir, float speed );
     void moveBullets();
@@ -494,6 +752,21 @@ private:
     void movePickups();
     void collide();
     void hitEnemy( int idx, float dmg, int owner, Vector2 at );
+
+    /** @brief The refits' arcs and blasts of this step's kills (m_aftershocks). */
+    void aftershocks();
+
+    /** @brief An expedition's boss that holds out too long against what the cards gave burns out, a little a step. */
+    void wearBosses();
+
+    /** @brief The enemies' bullets within reach of a place vanish. */
+    void sweepBullets( Vector2 at, float reach );
+
+    /** @return the refits' share in the damage of a pilot's shots fired now (1: none) */
+    float gunMul( const Player &p ) const;
+
+    /** @brief The satellites' next round (a refit): shots that circle the ship. */
+    void fireSatellites( int i );
     void killEnemy( int idx, int owner );
     void hurtPlayer( int i, float dmg, Vector2 at, const EnemyDef *by = nullptr, const char *how = "bullet" );
     void revive( Player &p );
@@ -515,6 +788,42 @@ private:
  */
 PlayerInput autopilot( const World &w, int i );
 
+/**
+ * @brief How much the autopilot wants an enemy's traits in front of its guns (Foes.cpp).
+ * @param[in] w  the field
+ * @param[in] e  the enemy
+ * @return added to its distance: less is better, 1e9 not at all
+ */
+float foeWorth( const World &w, const Enemy &e );
+
+/**
+ * @brief Where to stand against an enemy's traits: past a mirror, near a lens, inside a dome.
+ * @param[in]     w     the field
+ * @param[in]     e     the target
+ * @param[in]     p     the pilot
+ * @param[in,out] goal  where the autopilot flies
+ */
+void foeGoal( const World &w, const Enemy &e, const Player &p, Vector2 &goal );
+
+/**
+ * @brief The danger of the traits at a place: marked ground, sights, blasts, lights.
+ * @param[in] w   the field
+ * @param[in] at  the place
+ * @param[in] t   seconds from now
+ * @return as the autopilot counts bullets
+ */
+float foeDanger( const World &w, Vector2 at, float t );
+
+/** @return whether something clings to a pilot's hull (to be shaken off) */
+bool foeClings( const World &w, int pilot );
+
+/**
+ * @brief A path's number by its name.
+ * @param[in] name  as in the data files
+ * @return PathState::m_kind
+ */
+int pathOf( const std::string &name );
+
 /** @brief A mission flown by the autopilot. */
 struct SimResult
 {
@@ -532,6 +841,7 @@ struct SimResult
     float       m_timeline = 0.0f;      ///< how far the timeline came (it stands while a boss holds it)
     int         m_bosses = 0;           ///< bosses destroyed
     std::string m_stuck;                ///< not won in time: the boss still on the field ("" none)
+    std::string m_killer;               ///< lost: what brought the pilot down last, and how ("" none)
 };
 
 /**

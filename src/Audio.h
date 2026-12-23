@@ -67,6 +67,8 @@ public:
      * @param[in] name  a file in assets/music without its ending
      */
     void music( const std::string &name );
+    /** @return whether there is a piece of this name in assets/music */
+    bool has( const std::string &name ) const;
 
     /** @return the piece asked for last (music()'s name: "e1_a", "title" ...) */
     const std::string &piece() const { return m_name; }

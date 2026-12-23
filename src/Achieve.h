@@ -252,6 +252,10 @@ std::string achievementsPath( const std::string &dataDir );
  *        - gold: max with the missions that have a gold medal (Profile::m_medals)
  *        - challenges: add 1 for every challenge (a code's flight) played to its end
  *        - structures: add Stats::m_structures (the ground's structures destroyed)
+ *        - expeditions: add 1 for every expedition flown to its end
+ *        - expedition_place: max with the places of the map a run has cleared (of ExpColumns)
+ *        - expedition_diff: max with the difficulty index of an expedition flown to its end
+ *        - expedition_days: add 1 for every day's expedition played to its end, won or lost
  * @return the counters' names
  */
 const std::vector<std::string> &counterKeys();

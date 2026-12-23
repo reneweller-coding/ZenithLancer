@@ -1,0 +1,10058 @@
+# The structures of these grounds: each stands in for one of the base theme's and is as strong and worth as much as
+# that one. Written by tools/gen_architecture.py (tools/arch/places.py).
+
+# lv_steamtap stands in for fo_stack
+enemy lv_steamtap
+  title "Dampfzapfe"
+  title_en "Steam Tap"
+  model lv_steamtap
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_watertank stands in for fo_silo
+enemy lv_watertank
+  title "Kühltank"
+  title_en "Coolant Tank"
+  model lv_watertank
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_causeway stands in for fo_hall
+enemy lv_causeway
+  title "Basaltstraße"
+  title_en "Basalt Causeway"
+  model lv_causeway
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_tank stands in for fo_tank
+enemy lv_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model lv_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_forgeisle stands in for fo_crane
+enemy lv_forgeisle
+  title "Schmiedeinsel"
+  title_en "Forge Isle"
+  model lv_forgeisle
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_heatwall stands in for fo_cooling
+enemy lv_heatwall
+  title "Hitzeschirme"
+  title_en "Heat Shields"
+  model lv_heatwall
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_warehouse stands in for fo_refinery
+enemy lv_warehouse
+  title "Lagerhalle"
+  title_en "Warehouse"
+  model lv_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_silos3 stands in for fo_furnace
+enemy lv_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model lv_silos3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_minehead stands in for fo_bunker
+enemy lv_minehead
+  title "Förderturm"
+  title_en "Headframe"
+  model lv_minehead
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_habitat stands in for fo_warehouse
+enemy lv_habitat
+  title "Säulenhaus"
+  title_en "Column House"
+  model lv_habitat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_radar stands in for fo_conveyor
+enemy lv_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model lv_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_shuttle stands in for fo_silos3
+enemy lv_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model lv_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_domes3 stands in for fo_minehead
+enemy lv_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model lv_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# lv_conveyor stands in for fo_oreheap
+enemy lv_conveyor
+  title "Förderband"
+  title_en "Conveyor"
+  model lv_conveyor
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_lattice_tower stands in for fo_watertank
+enemy lv_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model lv_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_oreheap stands in for fo_train
+enemy lv_oreheap
+  title "Schlackehaufen"
+  title_en "Slag Heap"
+  model lv_oreheap
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_gastanks stands in for fo_lattice_tower
+enemy lv_gastanks
+  title "Gasballons"
+  title_en "Gas Floats"
+  model lv_gastanks
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_watchtower stands in for fo_radar
+enemy lv_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model lv_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# lv_shardfence stands in for fo_drums
+enemy lv_shardfence
+  title "Splitterzaun"
+  title_en "Shard Fence"
+  model lv_shardfence
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_drums stands in for fo_pipes
+enemy lv_drums
+  title "Fässer"
+  title_en "Drums"
+  model lv_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 22
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_pallet stands in for fo_ingots
+enemy lv_pallet
+  title "Palette"
+  title_en "Pallet"
+  model lv_pallet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_barrier stands in for fo_cart
+enemy lv_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model lv_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_valve stands in for fo_lamp
+enemy lv_valve
+  title "Ventilstock"
+  title_en "Valve Stack"
+  model lv_valve
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_lamp stands in for fo_barrier
+enemy lv_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model lv_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_crates stands in for fo_valve
+enemy lv_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model lv_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_shard stands in for fo_pallet
+enemy lv_shard
+  title "Basaltspitze"
+  title_en "Basalt Spike"
+  model lv_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# lv_flak stands in for fo_flak
+enemy lv_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model lv_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff9040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# lv_rockets stands in for fo_rockets
+enemy lv_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model lv_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff9040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# lv_launchpad stands in for fo_launchpad
+enemy lv_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model lv_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sm_breakwater stands in for oc_rig
+enemy sm_breakwater
+  title "Wellenbrecher"
+  title_en "Breakwater"
+  model sm_breakwater
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_rodfield stands in for oc_buoy
+enemy sm_rodfield
+  title "Blitzableiterfeld"
+  title_en "Lightning Rods"
+  model sm_rodfield
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_diver stands in for oc_barge
+enemy sm_diver
+  title "Taucherglocke"
+  title_en "Diving Bell"
+  model sm_diver
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_radar stands in for oc_beacon
+enemy sm_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model sm_radar
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_lattice_tower stands in for oc_dock
+enemy sm_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model sm_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_supply stands in for oc_farm
+enemy sm_supply
+  title "Vorratsnapf"
+  title_en "Supply Limpet"
+  model sm_supply
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_windkeel stands in for oc_tanker
+enemy sm_windkeel
+  title "Windkiele"
+  title_en "Wind Keels"
+  model sm_windkeel
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 150
+  radius 30
+  score 170
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=42
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_habitat stands in for oc_platform
+enemy sm_habitat
+  title "Napfhaus"
+  title_en "Limpet House"
+  model sm_habitat
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_warehouse stands in for oc_trawler
+enemy sm_warehouse
+  title "Schwimmlager"
+  title_en "Floating Store"
+  model sm_warehouse
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_gastanks stands in for oc_floatcrane
+enemy sm_gastanks
+  title "Gasballons"
+  title_en "Gas Floats"
+  model sm_gastanks
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_weather stands in for oc_helipad
+enemy sm_weather
+  title "Wetterstation"
+  title_en "Weather Station"
+  model sm_weather
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_turbine stands in for oc_radar
+enemy sm_turbine
+  title "Windrad"
+  title_en "Wind Rotor"
+  model sm_turbine
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_helipad stands in for oc_gastanks
+enemy sm_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model sm_helipad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_shuttle stands in for oc_habitat
+enemy sm_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model sm_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sm_domes3 stands in for oc_turbine
+enemy sm_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model sm_domes3
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_watertank stands in for oc_weather
+enemy sm_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model sm_watertank
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_antennas stands in for oc_lattice_tower
+enemy sm_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model sm_antennas
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# sm_chainblock stands in for oc_boat
+enemy sm_chainblock
+  title "Kettenblock"
+  title_en "Chain Block"
+  model sm_chainblock
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_lamp stands in for oc_float
+enemy sm_lamp
+  title "Leuchtboje"
+  title_en "Light Buoy"
+  model sm_lamp
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_crates stands in for oc_crates
+enemy sm_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model sm_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_drums stands in for oc_skiff
+enemy sm_drums
+  title "Treibfässer"
+  title_en "Drifting Drums"
+  model sm_drums
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_barrier stands in for oc_smallbuoy
+enemy sm_barrier
+  title "Schwimmsperre"
+  title_en "Floating Boom"
+  model sm_barrier
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_dish stands in for oc_lifeboat
+enemy sm_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model sm_dish
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sm_flak stands in for oc_flak
+enemy sm_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model sm_flak
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sm_rockets stands in for oc_rockets
+enemy sm_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model sm_rockets
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sm_launchpad stands in for oc_launchpad
+enemy sm_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model sm_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rv_weir stands in for ju_hut
+enemy rv_weir
+  title "Reusenwand"
+  title_en "Fish Traps"
+  model rv_weir
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_raft stands in for ju_tower
+enemy rv_raft
+  title "Aufgelegtes Floß"
+  title_en "Beached Raft"
+  model rv_raft
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_reeds stands in for ju_green
+enemy rv_reeds
+  title "Schilfgarben"
+  title_en "Reed Sheaves"
+  model rv_reeds
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_house stands in for ju_silo
+enemy rv_house
+  title "Schilfhaus"
+  title_en "Reed House"
+  model rv_house
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_greenhouse stands in for ju_platform
+enemy rv_greenhouse
+  title "Gewächshausreihe"
+  title_en "Greenhouse Rows"
+  model rv_greenhouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_stalls stands in for ju_stele
+enemy rv_stalls
+  title "Marktstände"
+  title_en "Market Stalls"
+  model rv_stalls
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_watermill stands in for ju_lab
+enemy rv_watermill
+  title "Wassermühle"
+  title_en "Water Mill"
+  model rv_watermill
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rv_watchtower stands in for ju_pad
+enemy rv_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model rv_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_watertank stands in for ju_watchtower
+enemy rv_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model rv_watertank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_domes3 stands in for ju_watertank
+enemy rv_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model rv_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_pad stands in for ju_turbine
+enemy rv_pad
+  title "Landefeld"
+  title_en "Landing Pad"
+  model rv_pad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_tower stands in for ju_greenhouse
+enemy rv_tower
+  title "Turm"
+  title_en "Tower"
+  model rv_tower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_sails stands in for ju_radar
+enemy rv_sails
+  title "Trockensegel"
+  title_en "Drying Sails"
+  model rv_sails
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_supply stands in for ju_helipad
+enemy rv_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model rv_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_mast stands in for ju_antennas
+enemy rv_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model rv_mast
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_silos3 stands in for ju_domes3
+enemy rv_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model rv_silos3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_turbine stands in for ju_stalls
+enemy rv_turbine
+  title "Windrad"
+  title_en "Wind Rotor"
+  model rv_turbine
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# rv_canoe stands in for ju_crates
+enemy rv_canoe
+  title "Einbaum"
+  title_en "Dugout"
+  model rv_canoe
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_crates stands in for ju_lamp
+enemy rv_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model rv_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_drums stands in for ju_drums
+enemy rv_drums
+  title "Fässer"
+  title_en "Drums"
+  model rv_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_lamp stands in for ju_rover
+enemy rv_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model rv_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_barrier stands in for ju_tent
+enemy rv_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model rv_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_panel stands in for ju_barrier
+enemy rv_panel
+  title "Solarpaneel"
+  title_en "Solar Panel"
+  model rv_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_pebble stands in for ju_panel
+enemy rv_pebble
+  title "Flusskiesel"
+  title_en "River Pebbles"
+  model rv_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_fuelcells stands in for ju_drone
+enemy rv_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model rv_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rv_flak stands in for ju_flak
+enemy rv_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model rv_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ffb040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rv_rockets stands in for ju_rockets
+enemy rv_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model rv_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ffb040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rv_launchpad stands in for ju_launchpad
+enemy rv_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model rv_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cv_basketcrane stands in for de_dome
+enemy cv_basketcrane
+  title "Korbkran"
+  title_en "Basket Crane"
+  model cv_basketcrane
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_bellstone stands in for de_tower
+enemy cv_bellstone
+  title "Klangsteine"
+  title_en "Ringing Stones"
+  model cv_bellstone
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_dripwell stands in for de_mast
+enemy cv_dripwell
+  title "Tropfbrunnen"
+  title_en "Drip Well"
+  model cv_dripwell
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_house stands in for de_truck
+enemy cv_house
+  title "Tropfsteinhaus"
+  title_en "Dripstone House"
+  model cv_house
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_domes3 stands in for de_solar
+enemy cv_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model cv_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_stalls stands in for de_house
+enemy cv_stalls
+  title "Marktstände"
+  title_en "Market Stalls"
+  model cv_stalls
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_watertank stands in for de_bunker
+enemy cv_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model cv_watertank
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_tower stands in for de_uplink
+enemy cv_tower
+  title "Tropfsteinturm"
+  title_en "Dripstone Tower"
+  model cv_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_mast stands in for de_fuel
+enemy cv_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model cv_mast
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_watchtower stands in for de_watchtower
+enemy cv_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model cv_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_oreheap stands in for de_watertank
+enemy cv_oreheap
+  title "Erzhalde"
+  title_en "Ore Heap"
+  model cv_oreheap
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_conveyor stands in for de_turbine
+enemy cv_conveyor
+  title "Förderband"
+  title_en "Conveyor"
+  model cv_conveyor
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_supply stands in for de_oreheap
+enemy cv_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model cv_supply
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_tank stands in for de_pumpjack
+enemy cv_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model cv_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_stalks stands in for de_domes3
+enemy cv_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model cv_stalks
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_rootknot stands in for de_stalls
+enemy cv_rootknot
+  title "Wurzelknoten"
+  title_en "Root Knot"
+  model cv_rootknot
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_ropebridge stands in for de_minehead
+enemy cv_ropebridge
+  title "Seilbrücke"
+  title_en "Rope Bridge"
+  model cv_ropebridge
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# cv_uplink stands in for de_train
+enemy cv_uplink
+  title "Sendeschüssel"
+  title_en "Uplink Dish"
+  model cv_uplink
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# cv_crates stands in for de_drums
+enemy cv_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model cv_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_drums stands in for de_rover
+enemy cv_drums
+  title "Fässer"
+  title_en "Drums"
+  model cv_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_lamp stands in for de_crates
+enemy cv_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model cv_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_pallet stands in for de_lamp
+enemy cv_pallet
+  title "Palette"
+  title_en "Pallet"
+  model cv_pallet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_barrier stands in for de_pipes
+enemy cv_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model cv_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 22
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_fungus stands in for de_panel
+enemy cv_fungus
+  title "Pilzgruppe"
+  title_en "Fungus Patch"
+  model cv_fungus
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_pebble stands in for de_barrier
+enemy cv_pebble
+  title "Höhlenperlen"
+  title_en "Cave Pearls"
+  model cv_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_panel stands in for de_pallet
+enemy cv_panel
+  title "Solarpaneel"
+  title_en "Solar Panel"
+  model cv_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cv_flak stands in for de_flak
+enemy cv_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model cv_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cv_rockets stands in for de_rockets
+enemy cv_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model cv_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cv_launchpad stands in for de_launchpad
+enemy cv_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model cv_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dk_radar stands in for st_containers
+enemy dk_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model dk_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_tank stands in for st_tank
+enemy dk_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model dk_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_helipad stands in for st_mast
+enemy dk_helipad
+  title "Landering"
+  title_en "Landing Ring"
+  model dk_helipad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_jaws stands in for st_hangar
+enemy dk_jaws
+  title "Klammerdock"
+  title_en "Clamp Dock"
+  model dk_jaws
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_lattice_tower stands in for st_pad
+enemy dk_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model dk_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_antennas stands in for st_uplink
+enemy dk_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model dk_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_slip stands in for st_bunker
+enemy dk_slip
+  title "Helling"
+  title_en "Slipway"
+  model dk_slip
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_turntable stands in for st_reactor
+enemy dk_turntable
+  title "Drehscheibe"
+  title_en "Turntable"
+  model dk_turntable
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_conveyor stands in for st_fuel
+enemy dk_conveyor
+  title "Förderband"
+  title_en "Conveyor"
+  model dk_conveyor
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_doors stands in for st_warehouse
+enemy dk_doors
+  title "Decksluke"
+  title_en "Deck Hatch"
+  model dk_doors
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_gastanks stands in for st_watchtower
+enemy dk_gastanks
+  title "Gasballons"
+  title_en "Gas Floats"
+  model dk_gastanks
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_watchtower stands in for st_radar
+enemy dk_watchtower
+  title "Dockwache"
+  title_en "Dock Watch"
+  model dk_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_supply stands in for st_helipad
+enemy dk_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model dk_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_warehouse stands in for st_habitat
+enemy dk_warehouse
+  title "Portalhalle"
+  title_en "Portal Hall"
+  model dk_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_train stands in for st_antennas
+enemy dk_train
+  title "Werftbahn"
+  title_en "Yard Train"
+  model dk_train
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_shuttle stands in for st_shuttle
+enemy dk_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model dk_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dk_relaypylon stands in for st_lattice_tower
+enemy dk_relaypylon
+  title "Relaismast"
+  title_en "Relay Mast"
+  model dk_relaypylon
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_cratepile stands in for st_domes3
+enemy dk_cratepile
+  title "Kistenberg"
+  title_en "Crate Pile"
+  model dk_cratepile
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dk_bollard stands in for st_drums
+enemy dk_bollard
+  title "Poller"
+  title_en "Bollard"
+  model dk_bollard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_drums stands in for st_crates
+enemy dk_drums
+  title "Fässer"
+  title_en "Drums"
+  model dk_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_crates stands in for st_lamp
+enemy dk_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model dk_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_lamp stands in for st_cart
+enemy dk_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model dk_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_barrier stands in for st_beacon
+enemy dk_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model dk_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_fuelcells stands in for st_barrier
+enemy dk_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model dk_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_drone stands in for st_fuelcells
+enemy dk_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model dk_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_pallet stands in for st_drone
+enemy dk_pallet
+  title "Palette"
+  title_en "Pallet"
+  model dk_pallet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dk_flak stands in for st_flak
+enemy dk_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model dk_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dk_rockets stands in for st_rockets
+enemy dk_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model dk_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dk_launchpad stands in for st_launchpad
+enemy dk_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model dk_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mi_spoiltip stands in for st_containers
+enemy mi_spoiltip
+  title "Abraumhalde"
+  title_en "Spoil Tip"
+  model mi_spoiltip
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_conveyor stands in for st_tank
+enemy mi_conveyor
+  title "Förderband"
+  title_en "Conveyor"
+  model mi_conveyor
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_oreheap stands in for st_mast
+enemy mi_oreheap
+  title "Erzhalde"
+  title_en "Ore Heap"
+  model mi_oreheap
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_headframe stands in for st_hangar
+enemy mi_headframe
+  title "Fördergerüst"
+  title_en "Winding Tower"
+  model mi_headframe
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_pumpjack stands in for st_pad
+enemy mi_pumpjack
+  title "Pumpe"
+  title_en "Pump Jack"
+  model mi_pumpjack
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_watertank stands in for st_uplink
+enemy mi_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model mi_watertank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_ladders stands in for st_bunker
+enemy mi_ladders
+  title "Leiterschacht"
+  title_en "Ladder Shaft"
+  model mi_ladders
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_crusher stands in for st_reactor
+enemy mi_crusher
+  title "Brecherwerk"
+  title_en "Crusher"
+  model mi_crusher
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_train stands in for st_fuel
+enemy mi_train
+  title "Güterzug"
+  title_en "Freight Train"
+  model mi_train
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_silos3 stands in for st_warehouse
+enemy mi_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model mi_silos3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_tank stands in for st_watchtower
+enemy mi_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model mi_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_lattice_tower stands in for st_radar
+enemy mi_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model mi_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_radar stands in for st_helipad
+enemy mi_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model mi_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_warehouse stands in for st_habitat
+enemy mi_warehouse
+  title "Wellblechhalle"
+  title_en "Corrugated Hall"
+  model mi_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_watchtower stands in for st_antennas
+enemy mi_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model mi_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_habitat stands in for st_shuttle
+enemy mi_habitat
+  title "Kaue"
+  title_en "Miners' Quarters"
+  model mi_habitat
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mi_turbine stands in for st_lattice_tower
+enemy mi_turbine
+  title "Windrad"
+  title_en "Wind Rotor"
+  model mi_turbine
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_domes3 stands in for st_domes3
+enemy mi_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model mi_domes3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# mi_props stands in for st_drums
+enemy mi_props
+  title "Grubenhölzer"
+  title_en "Pit Props"
+  model mi_props
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_pallet stands in for st_crates
+enemy mi_pallet
+  title "Palette"
+  title_en "Pallet"
+  model mi_pallet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_drums stands in for st_lamp
+enemy mi_drums
+  title "Fässer"
+  title_en "Drums"
+  model mi_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_barrier stands in for st_cart
+enemy mi_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model mi_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_valve stands in for st_beacon
+enemy mi_valve
+  title "Ventilstock"
+  title_en "Valve Stack"
+  model mi_valve
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_lamp stands in for st_barrier
+enemy mi_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model mi_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_crates stands in for st_fuelcells
+enemy mi_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model mi_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_fuelcells stands in for st_drone
+enemy mi_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model mi_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mi_flak stands in for st_flak
+enemy mi_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model mi_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mi_rockets stands in for st_rockets
+enemy mi_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model mi_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mi_launchpad stands in for st_launchpad
+enemy mi_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model mi_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kd_index stands in for st_containers
+enemy kd_index
+  title "Katalograd"
+  title_en "Index Wheel"
+  model kd_index
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_obelisk stands in for st_tank
+enemy kd_obelisk
+  title "Namensstele"
+  title_en "Name Stele"
+  model kd_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_domes3 stands in for st_mast
+enemy kd_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model kd_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_sleepers stands in for st_hangar
+enemy kd_sleepers
+  title "Schläferrosette"
+  title_en "Sleepers' Rosette"
+  model kd_sleepers
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_tank stands in for st_pad
+enemy kd_tank
+  title "Kältetank"
+  title_en "Cold Tank"
+  model kd_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_antennas stands in for st_uplink
+enemy kd_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model kd_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_drawers stands in for st_bunker
+enemy kd_drawers
+  title "Schubladenwand"
+  title_en "Wall of Drawers"
+  model kd_drawers
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_vaultdoor stands in for st_reactor
+enemy kd_vaultdoor
+  title "Tresortür"
+  title_en "Vault Door"
+  model kd_vaultdoor
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_radar stands in for st_fuel
+enemy kd_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model kd_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_habitat stands in for st_warehouse
+enemy kd_habitat
+  title "Stelenhaus"
+  title_en "Stele House"
+  model kd_habitat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_watchtower stands in for st_watchtower
+enemy kd_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model kd_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_lattice_tower stands in for st_radar
+enemy kd_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model kd_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_orbs stands in for st_helipad
+enemy kd_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model kd_orbs
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_warehouse stands in for st_habitat
+enemy kd_warehouse
+  title "Magazin"
+  title_en "Stacks"
+  model kd_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_supply stands in for st_antennas
+enemy kd_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model kd_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_silos3 stands in for st_shuttle
+enemy kd_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model kd_silos3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kd_helipad stands in for st_lattice_tower
+enemy kd_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model kd_helipad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_conveyor stands in for st_domes3
+enemy kd_conveyor
+  title "Förderband"
+  title_en "Conveyor"
+  model kd_conveyor
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# kd_lidlet stands in for st_drums
+enemy kd_lidlet
+  title "Schläferdeckel"
+  title_en "Sleeper's Lid"
+  model kd_lidlet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_fuelcells stands in for st_crates
+enemy kd_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model kd_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_lamp stands in for st_lamp
+enemy kd_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model kd_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_crates stands in for st_cart
+enemy kd_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model kd_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_dish stands in for st_beacon
+enemy kd_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model kd_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_shard stands in for st_barrier
+enemy kd_shard
+  title "Eisdorn"
+  title_en "Ice Thorn"
+  model kd_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_barrier stands in for st_fuelcells
+enemy kd_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model kd_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_drone stands in for st_drone
+enemy kd_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model kd_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kd_flak stands in for st_flak
+enemy kd_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model kd_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kd_rockets stands in for st_rockets
+enemy kd_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model kd_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kd_launchpad stands in for st_launchpad
+enemy kd_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model kd_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dt_eagle stands in for st_containers
+enemy dt_eagle
+  title "Schwingendenkmal"
+  title_en "Winged Monument"
+  model dt_eagle
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_eye stands in for st_tank
+enemy dt_eye
+  title "Wachauge"
+  title_en "Watching Eye"
+  model dt_eye
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_obelisk stands in for st_mast
+enemy dt_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model dt_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_ziggurat stands in for st_hangar
+enemy dt_ziggurat
+  title "Stufenbau"
+  title_en "Ziggurat"
+  model dt_ziggurat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_watchtower stands in for st_pad
+enemy dt_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model dt_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_radar stands in for st_uplink
+enemy dt_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model dt_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_parade stands in for st_bunker
+enemy dt_parade
+  title "Aufmarschplatz"
+  title_en "Parade Ground"
+  model dt_parade
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_warehouse stands in for st_reactor
+enemy dt_warehouse
+  title "Zeughaus"
+  title_en "Arsenal"
+  model dt_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_helipad stands in for st_fuel
+enemy dt_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model dt_helipad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_habitat stands in for st_warehouse
+enemy dt_habitat
+  title "Kaserne"
+  title_en "Barracks"
+  model dt_habitat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_antennas stands in for st_watchtower
+enemy dt_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model dt_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_lattice_tower stands in for st_radar
+enemy dt_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model dt_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_tank stands in for st_helipad
+enemy dt_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model dt_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_shuttle stands in for st_habitat
+enemy dt_shuttle
+  title "Dienstfähre"
+  title_en "Staff Shuttle"
+  model dt_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_domes3 stands in for st_antennas
+enemy dt_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model dt_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_silos3 stands in for st_shuttle
+enemy dt_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model dt_silos3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# dt_uplink stands in for st_lattice_tower
+enemy dt_uplink
+  title "Befehlssender"
+  title_en "Command Uplink"
+  model dt_uplink
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_relaypylon stands in for st_domes3
+enemy dt_relaypylon
+  title "Relaismast"
+  title_en "Relay Mast"
+  model dt_relaypylon
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# dt_barrier stands in for st_drums
+enemy dt_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model dt_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_lamp stands in for st_crates
+enemy dt_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model dt_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_drone stands in for st_lamp
+enemy dt_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model dt_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_crates stands in for st_cart
+enemy dt_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model dt_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_dish stands in for st_beacon
+enemy dt_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model dt_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_fuelcells stands in for st_barrier
+enemy dt_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model dt_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_drums stands in for st_fuelcells
+enemy dt_drums
+  title "Fässer"
+  title_en "Drums"
+  model dt_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_panel stands in for st_drone
+enemy dt_panel
+  title "Solarpaneel"
+  title_en "Solar Panel"
+  model dt_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# dt_flak stands in for st_flak
+enemy dt_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model dt_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dt_rockets stands in for st_rockets
+enemy dt_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model dt_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# dt_launchpad stands in for st_launchpad
+enemy dt_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model dt_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# gd_mirrorflower stands in for de_dome
+enemy gd_mirrorflower
+  title "Spiegelblume"
+  title_en "Mirror Flower"
+  model gd_mirrorflower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_trellis stands in for de_tower
+enemy gd_trellis
+  title "Kristallspalier"
+  title_en "Crystal Trellis"
+  model gd_trellis
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_seedbath stands in for de_mast
+enemy gd_seedbath
+  title "Saatbad"
+  title_en "Seed Bath"
+  model gd_seedbath
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_greenhouse stands in for de_truck
+enemy gd_greenhouse
+  title "Gewächshausreihe"
+  title_en "Greenhouse Rows"
+  model gd_greenhouse
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_domes3 stands in for de_solar
+enemy gd_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model gd_domes3
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_orbs stands in for de_house
+enemy gd_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model gd_orbs
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_obelisk stands in for de_bunker
+enemy gd_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model gd_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_spinarms stands in for de_uplink
+enemy gd_spinarms
+  title "Drehfeld"
+  title_en "Spinning Array"
+  model gd_spinarms
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_watertank stands in for de_fuel
+enemy gd_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model gd_watertank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_house stands in for de_watchtower
+enemy gd_house
+  title "Gärtnerhaus"
+  title_en "Gardener's House"
+  model gd_house
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_sails stands in for de_watertank
+enemy gd_sails
+  title "Schattensegel"
+  title_en "Shade Sails"
+  model gd_sails
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_membrane stands in for de_turbine
+enemy gd_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model gd_membrane
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_stalks stands in for de_oreheap
+enemy gd_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model gd_stalks
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_supply stands in for de_pumpjack
+enemy gd_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model gd_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_weather stands in for de_domes3
+enemy gd_weather
+  title "Wetterstation"
+  title_en "Weather Station"
+  model gd_weather
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_mast stands in for de_stalls
+enemy gd_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model gd_mast
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_greatcrystal stands in for de_minehead
+enemy gd_greatcrystal
+  title "Großer Kristall"
+  title_en "Great Crystal"
+  model gd_greatcrystal
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# gd_tower stands in for de_train
+enemy gd_tower
+  title "Glasturm"
+  title_en "Glass Tower"
+  model gd_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# gd_potrow stands in for de_drums
+enemy gd_potrow
+  title "Topfreihe"
+  title_en "Row of Pots"
+  model gd_potrow
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_shard stands in for de_rover
+enemy gd_shard
+  title "Kristalltrieb"
+  title_en "Crystal Shoot"
+  model gd_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_pebble stands in for de_crates
+enemy gd_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model gd_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_lamp stands in for de_lamp
+enemy gd_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model gd_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_panel stands in for de_pipes
+enemy gd_panel
+  title "Spiegeltafel"
+  title_en "Mirror Panel"
+  model gd_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 22
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_crates stands in for de_panel
+enemy gd_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model gd_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_fuelcells stands in for de_barrier
+enemy gd_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model gd_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_dish stands in for de_pallet
+enemy gd_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model gd_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# gd_flak stands in for de_flak
+enemy gd_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model gd_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# gd_rockets stands in for de_rockets
+enemy gd_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model gd_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# gd_launchpad stands in for de_launchpad
+enemy gd_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model gd_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rf_nethouse stands in for oc_rig
+enemy rf_nethouse
+  title "Netzhaus"
+  title_en "Net House"
+  model rf_nethouse
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_clamgarden stands in for oc_buoy
+enemy rf_clamgarden
+  title "Muschelgarten"
+  title_en "Clam Garden"
+  model rf_clamgarden
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_habitat stands in for oc_barge
+enemy rf_habitat
+  title "Korallenhaus"
+  title_en "Coral House"
+  model rf_habitat
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_tubeorgan stands in for oc_beacon
+enemy rf_tubeorgan
+  title "Röhrenorgel"
+  title_en "Tube Organ"
+  model rf_tubeorgan
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_shell stands in for oc_dock
+enemy rf_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model rf_shell
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_pustules stands in for oc_farm
+enemy rf_pustules
+  title "Seeigelfeld"
+  title_en "Urchin Field"
+  model rf_pustules
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_supply stands in for oc_tanker
+enemy rf_supply
+  title "Muschelspeicher"
+  title_en "Clam Store"
+  model rf_supply
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 150
+  radius 30
+  score 170
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=42
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_gastanks stands in for oc_platform
+enemy rf_gastanks
+  title "Blasentang"
+  title_en "Bladder Floats"
+  model rf_gastanks
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_membrane stands in for oc_trawler
+enemy rf_membrane
+  title "Quallenkuppel"
+  title_en "Jelly Dome"
+  model rf_membrane
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_domes3 stands in for oc_floatcrane
+enemy rf_domes3
+  title "Hirnkorallen"
+  title_en "Brain Corals"
+  model rf_domes3
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_stalks stands in for oc_helipad
+enemy rf_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model rf_stalks
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_radar stands in for oc_radar
+enemy rf_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model rf_radar
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_watchtower stands in for oc_gastanks
+enemy rf_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model rf_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_fanhall stands in for oc_habitat
+enemy rf_fanhall
+  title "Fächerhalle"
+  title_en "Fan Hall"
+  model rf_fanhall
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# rf_tank stands in for oc_turbine
+enemy rf_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model rf_tank
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_rootknot stands in for oc_weather
+enemy rf_rootknot
+  title "Korallenknoten"
+  title_en "Coral Knot"
+  model rf_rootknot
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_weather stands in for oc_lattice_tower
+enemy rf_weather
+  title "Wetterstation"
+  title_en "Weather Station"
+  model rf_weather
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# rf_seafloat stands in for oc_boat
+enemy rf_seafloat
+  title "Netzboje"
+  title_en "Net Float"
+  model rf_seafloat
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_drums stands in for oc_float
+enemy rf_drums
+  title "Fässer"
+  title_en "Drums"
+  model rf_drums
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_fungus stands in for oc_crates
+enemy rf_fungus
+  title "Korallenstock"
+  title_en "Coral Clump"
+  model rf_fungus
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_pebble stands in for oc_skiff
+enemy rf_pebble
+  title "Perlen"
+  title_en "Pearls"
+  model rf_pebble
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_lamp stands in for oc_smallbuoy
+enemy rf_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model rf_lamp
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_spore stands in for oc_lifeboat
+enemy rf_spore
+  title "Laichballen"
+  title_en "Spawn Puffs"
+  model rf_spore
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# rf_flak stands in for oc_flak
+enemy rf_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model rf_flak
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rf_rockets stands in for oc_rockets
+enemy rf_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model rf_rockets
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# rf_launchpad stands in for oc_launchpad
+enemy rf_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model rf_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sa_rotunda stands in for oc_rig
+enemy sa_rotunda
+  title "Lesesaal"
+  title_en "Rotunda"
+  model sa_rotunda
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_cratepile stands in for oc_buoy
+enemy sa_cratepile
+  title "Bücherfloß"
+  title_en "Book Raft"
+  model sa_cratepile
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_habitat stands in for oc_barge
+enemy sa_habitat
+  title "Schwimmhaus"
+  title_en "Floating House"
+  model sa_habitat
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_stairwell stands in for oc_beacon
+enemy sa_stairwell
+  title "Wendeltreppe"
+  title_en "Stairwell"
+  model sa_stairwell
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_fallencolumn stands in for oc_dock
+enemy sa_fallencolumn
+  title "Gestürzte Säule"
+  title_en "Fallen Column"
+  model sa_fallencolumn
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_supply stands in for oc_farm
+enemy sa_supply
+  title "Tauchbasis"
+  title_en "Dive Base"
+  model sa_supply
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_warehouse stands in for oc_tanker
+enemy sa_warehouse
+  title "Bergungslager"
+  title_en "Salvage Store"
+  model sa_warehouse
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 150
+  radius 30
+  score 170
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=42
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_gastanks stands in for oc_platform
+enemy sa_gastanks
+  title "Hebesäcke"
+  title_en "Lifting Bags"
+  model sa_gastanks
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_shuttle stands in for oc_trawler
+enemy sa_shuttle
+  title "Tauchfähre"
+  title_en "Dive Shuttle"
+  model sa_shuttle
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_domes3 stands in for oc_floatcrane
+enemy sa_domes3
+  title "Tauchkuppeln"
+  title_en "Dive Domes"
+  model sa_domes3
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_obelisk stands in for oc_helipad
+enemy sa_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model sa_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_watchtower stands in for oc_radar
+enemy sa_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model sa_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_radar stands in for oc_gastanks
+enemy sa_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model sa_radar
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_shelfstreet stands in for oc_habitat
+enemy sa_shelfstreet
+  title "Regalstraße"
+  title_en "Street of Shelves"
+  model sa_shelfstreet
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# sa_tank stands in for oc_turbine
+enemy sa_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model sa_tank
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_lattice_tower stands in for oc_weather
+enemy sa_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model sa_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_orbs stands in for oc_lattice_tower
+enemy sa_orbs
+  title "Leselampen"
+  title_en "Reading Lamps"
+  model sa_orbs
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# sa_drums stands in for oc_boat
+enemy sa_drums
+  title "Fässer"
+  title_en "Drums"
+  model sa_drums
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_lamp stands in for oc_float
+enemy sa_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model sa_lamp
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_book stands in for oc_crates
+enemy sa_book
+  title "Steinernes Buch"
+  title_en "Stone Book"
+  model sa_book
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_crates stands in for oc_skiff
+enemy sa_crates
+  title "Treibkisten"
+  title_en "Drifting Crates"
+  model sa_crates
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_barrier stands in for oc_smallbuoy
+enemy sa_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model sa_barrier
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_fuelcells stands in for oc_lifeboat
+enemy sa_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model sa_fuelcells
+  kind ground
+  scenery 1
+  afloat 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# sa_flak stands in for oc_flak
+enemy sa_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model sa_flak
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sa_rockets stands in for oc_rockets
+enemy sa_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model sa_rockets
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# sa_launchpad stands in for oc_launchpad
+enemy sa_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model sa_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mk_court stands in for ci_tower
+enemy mk_court
+  title "Hinterhof"
+  title_en "Courtyard"
+  model mk_court
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 160
+  radius 30
+  score 180
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=45
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_bazaar stands in for ci_tower2
+enemy mk_bazaar
+  title "Tuchbasar"
+  title_en "Cloth Bazaar"
+  model mk_bazaar
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_washlines stands in for ci_tanks
+enemy mk_washlines
+  title "Wäscheleinen"
+  title_en "Washing Lines"
+  model mk_washlines
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_stalls stands in for ci_pylon
+enemy mk_stalls
+  title "Marktstände"
+  title_en "Market Stalls"
+  model mk_stalls
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_house stands in for ci_tower3
+enemy mk_house
+  title "Giebelhaus"
+  title_en "Gabled House"
+  model mk_house
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 170
+  radius 30
+  score 190
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=47
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_tower stands in for ci_mall
+enemy mk_tower
+  title "Stadtturm"
+  title_en "Town Tower"
+  model mk_tower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_warehouse stands in for ci_garage
+enemy mk_warehouse
+  title "Speicherhaus"
+  title_en "Granary"
+  model mk_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_watertank stands in for ci_house
+enemy mk_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model mk_watertank
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_habitat stands in for ci_arena
+enemy mk_habitat
+  title "Mietshaus"
+  title_en "Tenement"
+  model mk_habitat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_gatetower stands in for ci_warehouse
+enemy mk_gatetower
+  title "Torturm"
+  title_en "Gate Tower"
+  model mk_gatetower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_silos3 stands in for ci_habitat
+enemy mk_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model mk_silos3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# mk_mast stands in for ci_antennas
+enemy mk_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model mk_mast
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_watchtower stands in for ci_stalls
+enemy mk_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model mk_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_obelisk stands in for ci_train
+enemy mk_obelisk
+  title "Marktsäule"
+  title_en "Market Cross"
+  model mk_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_antennas stands in for ci_helipad
+enemy mk_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model mk_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_train stands in for ci_obelisk
+enemy mk_train
+  title "Straßenbahn"
+  title_en "Tram"
+  model mk_train
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_greenhouse stands in for ci_turbine
+enemy mk_greenhouse
+  title "Gewächshausreihe"
+  title_en "Greenhouse Rows"
+  model mk_greenhouse
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_turbine stands in for ci_watertank
+enemy mk_turbine
+  title "Windmühle"
+  title_en "Windmill"
+  model mk_turbine
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_supply stands in for ci_lattice_tower
+enemy mk_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model mk_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# mk_barrow stands in for ci_car
+enemy mk_barrow
+  title "Handkarren"
+  title_en "Barrow"
+  model mk_barrow
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_crates stands in for ci_sign
+enemy mk_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model mk_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_drums stands in for ci_lamp
+enemy mk_drums
+  title "Fässer"
+  title_en "Drums"
+  model mk_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_lamp stands in for ci_kiosk
+enemy mk_lamp
+  title "Laterne"
+  title_en "Street Lamp"
+  model mk_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_barrier stands in for ci_bus
+enemy mk_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model mk_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 22
+  radius 12
+  score 40
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_panel stands in for ci_barrier
+enemy mk_panel
+  title "Solarpaneel"
+  title_en "Solar Panel"
+  model mk_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_dish stands in for ci_drone
+enemy mk_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model mk_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_pallet stands in for ci_dish
+enemy mk_pallet
+  title "Palette"
+  title_en "Pallet"
+  model mk_pallet
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# mk_flak stands in for ci_flak
+enemy mk_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model mk_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff60d0
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mk_rockets stands in for ci_rockets
+enemy mk_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model mk_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff60d0
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# mk_launchpad stands in for ci_launchpad
+enemy mk_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model mk_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kb_revetment stands in for ci_tower
+enemy kb_revetment
+  title "Flugzeugbox"
+  title_en "Aircraft Pen"
+  model kb_revetment
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 160
+  radius 30
+  score 180
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=45
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_towerstrip stands in for ci_tower2
+enemy kb_towerstrip
+  title "Kontrollturm"
+  title_en "Control Tower"
+  model kb_towerstrip
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_helipad stands in for ci_tanks
+enemy kb_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model kb_helipad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_radar stands in for ci_pylon
+enemy kb_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model kb_radar
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_fuelpit stands in for ci_tower3
+enemy kb_fuelpit
+  title "Tankgrube"
+  title_en "Fuel Pit"
+  model kb_fuelpit
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 170
+  radius 30
+  score 190
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=47
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_drillyard stands in for ci_mall
+enemy kb_drillyard
+  title "Exerzierhof"
+  title_en "Drill Yard"
+  model kb_drillyard
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_warehouse stands in for ci_garage
+enemy kb_warehouse
+  title "Hangar"
+  title_en "Hangar"
+  model kb_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_watchtower stands in for ci_house
+enemy kb_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model kb_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_habitat stands in for ci_arena
+enemy kb_habitat
+  title "Nissenhütte"
+  title_en "Barrack Hut"
+  model kb_habitat
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_shuttle stands in for ci_warehouse
+enemy kb_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model kb_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 130
+  radius 30
+  score 150
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=37
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_silos3 stands in for ci_habitat
+enemy kb_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model kb_silos3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# kb_antennas stands in for ci_antennas
+enemy kb_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model kb_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_lattice_tower stands in for ci_stalls
+enemy kb_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model kb_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_tank stands in for ci_train
+enemy kb_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model kb_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_watertank stands in for ci_helipad
+enemy kb_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model kb_watertank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_domes3 stands in for ci_obelisk
+enemy kb_domes3
+  title "Munitionsbunker"
+  title_en "Ammunition Bunkers"
+  model kb_domes3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_uplink stands in for ci_turbine
+enemy kb_uplink
+  title "Sendeschüssel"
+  title_en "Uplink Dish"
+  model kb_uplink
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_cratepile stands in for ci_watertank
+enemy kb_cratepile
+  title "Nachschub"
+  title_en "Supplies"
+  model kb_cratepile
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_train stands in for ci_lattice_tower
+enemy kb_train
+  title "Güterzug"
+  title_en "Freight Train"
+  model kb_train
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# kb_kerbs stands in for ci_car
+enemy kb_kerbs
+  title "Splitterschutz"
+  title_en "Blast Kerbs"
+  model kb_kerbs
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_barrier stands in for ci_sign
+enemy kb_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model kb_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_drums stands in for ci_lamp
+enemy kb_drums
+  title "Fässer"
+  title_en "Drums"
+  model kb_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_crates stands in for ci_kiosk
+enemy kb_crates
+  title "Munitionskisten"
+  title_en "Ammunition Boxes"
+  model kb_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_drone stands in for ci_bus
+enemy kb_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model kb_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 22
+  radius 12
+  score 40
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_lamp stands in for ci_barrier
+enemy kb_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model kb_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_fuelcells stands in for ci_drone
+enemy kb_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model kb_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_dish stands in for ci_dish
+enemy kb_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model kb_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# kb_flak stands in for ci_flak
+enemy kb_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model kb_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff60d0
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kb_rockets stands in for ci_rockets
+enemy kb_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model kb_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff60d0
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# kb_launchpad stands in for ci_launchpad
+enemy kb_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model kb_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# nm_cellar stands in for hv_pod
+enemy nm_cellar
+  title "Offener Keller"
+  title_en "Opened Cellar"
+  model nm_cellar
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_streetcomb stands in for hv_node
+enemy nm_streetcomb
+  title "Wabenstraße"
+  title_en "Comb Street"
+  model nm_streetcomb
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_resinpump stands in for hv_hut
+enemy nm_resinpump
+  title "Harzpumpe"
+  title_en "Resin Pump"
+  model nm_resinpump
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_burstchapel stands in for hv_mound
+enemy nm_burstchapel
+  title "Geborstene Kapelle"
+  title_en "Burst Chapel"
+  model nm_burstchapel
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# nm_house stands in for hv_vent
+enemy nm_house
+  title "Marener Haus"
+  title_en "Maren House"
+  model nm_house
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_stalls stands in for hv_chrysalis
+enemy nm_stalls
+  title "Marktstände"
+  title_en "Market Stalls"
+  model nm_stalls
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_watertank stands in for hv_anemone
+enemy nm_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model nm_watertank
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_membrane stands in for hv_tendrils
+enemy nm_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model nm_membrane
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_pustules stands in for hv_pustules
+enemy nm_pustules
+  title "Pusteln"
+  title_en "Pustules"
+  model nm_pustules
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_tendrils stands in for hv_membrane
+enemy nm_tendrils
+  title "Rankenfeld"
+  title_en "Tendrils"
+  model nm_tendrils
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_rootknot stands in for hv_rootknot
+enemy nm_rootknot
+  title "Wurzelknoten"
+  title_en "Root Knot"
+  model nm_rootknot
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_shell stands in for hv_stalks
+enemy nm_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model nm_shell
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_train stands in for hv_orbs
+enemy nm_train
+  title "Güterzug"
+  title_en "Freight Train"
+  model nm_train
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_watchtower stands in for hv_shell
+enemy nm_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model nm_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_orbs stands in for hv_spinarms
+enemy nm_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model nm_orbs
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_stalks stands in for hv_obelisk
+enemy nm_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model nm_stalks
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# nm_spore stands in for hv_eggs
+enemy nm_spore
+  title "Sporenballen"
+  title_en "Spore Puffs"
+  model nm_spore
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_fungus stands in for hv_shard
+enemy nm_fungus
+  title "Pilzgruppe"
+  title_en "Fungus Patch"
+  model nm_fungus
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_shard stands in for hv_bulb
+enemy nm_shard
+  title "Gitterdorn"
+  title_en "Lattice Thorn"
+  model nm_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_lamp stands in for hv_spines
+enemy nm_lamp
+  title "Straßenlampe"
+  title_en "Street Lamp"
+  model nm_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_crates stands in for hv_fungus
+enemy nm_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model nm_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_barrier stands in for hv_spore
+enemy nm_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model nm_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_pebble stands in for hv_pebble
+enemy nm_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model nm_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# nm_sporegun stands in for hv_sporegun
+enemy nm_sporegun
+  title "Sporenkanone"
+  title_en "Spore Cannon"
+  model nm_sporegun
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 22
+  score 140
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=3 spread=18 every=4.6 delay=2.0 speed=160 bullet=orb color=#90ff60
+  drop credits 0.5 value=35
+  drop power 0.05 mode=arcade
+  explode medium
+
+# nm_emitter stands in for hv_emitter
+enemy nm_emitter
+  title "Kristallwerfer"
+  title_en "Crystal Thrower"
+  model nm_emitter
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire ring n=6 rot=30 every=5.0 delay=2.5 speed=130 bullet=orb color=#90ff60
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# nm_hatchery stands in for hv_hatchery
+enemy nm_hatchery
+  title "Brutsack"
+  title_en "Hatchery"
+  model nm_hatchery
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 100
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# bs_listener stands in for la_spire
+enemy bs_listener
+  title "Lauscher"
+  title_en "Listener"
+  model bs_listener
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_mindstone stands in for la_relay
+enemy bs_mindstone
+  title "Denkender Stein"
+  title_en "Thinking Stone"
+  model bs_mindstone
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_obelisk stands in for la_shrine
+enemy bs_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model bs_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_carillon stands in for la_gate
+enemy bs_carillon
+  title "Steinspiel"
+  title_en "Stone Carillon"
+  model bs_carillon
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# bs_orbs stands in for la_prism
+enemy bs_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model bs_orbs
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_spinarms stands in for la_column
+enemy bs_spinarms
+  title "Drehfeld"
+  title_en "Spinning Array"
+  model bs_spinarms
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_gate stands in for la_core
+enemy bs_gate
+  title "Klangtor"
+  title_en "Sounding Gate"
+  model bs_gate
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# bs_lattice_tower stands in for la_mirrors
+enemy bs_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model bs_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_radar stands in for la_spinarms
+enemy bs_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model bs_radar
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_domes3 stands in for la_orbs
+enemy bs_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model bs_domes3
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_membrane stands in for la_obelisk
+enemy bs_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model bs_membrane
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_antennas stands in for la_lattice_tower
+enemy bs_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model bs_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_shell stands in for la_membrane
+enemy bs_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model bs_shell
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_supply stands in for la_domes3
+enemy bs_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model bs_supply
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_tank stands in for la_radar
+enemy bs_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model bs_tank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_watchtower stands in for la_stalks
+enemy bs_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model bs_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_mast stands in for la_antennas
+enemy bs_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model bs_mast
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_sails stands in for la_shell
+enemy bs_sails
+  title "Klangsegel"
+  title_en "Sounding Sails"
+  model bs_sails
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# bs_shard stands in for la_shard
+enemy bs_shard
+  title "Gitterdorn"
+  title_en "Lattice Thorn"
+  model bs_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_pebble stands in for la_lamp
+enemy bs_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model bs_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_lamp stands in for la_node
+enemy bs_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model bs_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_fuelcells stands in for la_cable
+enemy bs_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model bs_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_dish stands in for la_fuelcells
+enemy bs_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model bs_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_crates stands in for la_dish
+enemy bs_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model bs_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_barrier stands in for la_pebble
+enemy bs_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model bs_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# bs_emitter stands in for la_emitter
+enemy bs_emitter
+  title "Kristallwerfer"
+  title_en "Crystal Thrower"
+  model bs_emitter
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire ring n=6 rot=30 every=5.0 delay=2.5 speed=130 bullet=orb color=#ff60d0
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# bs_flak stands in for la_flak
+enemy bs_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model bs_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff60d0
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# bs_launchpad stands in for la_launchpad
+enemy bs_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model bs_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cr_bows stands in for la_spire
+enemy cr_bows
+  title "Goldbögen"
+  title_en "Golden Bows"
+  model cr_bows
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_thornring stands in for la_relay
+enemy cr_thornring
+  title "Dornenring"
+  title_en "Ring of Thorns"
+  model cr_thornring
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_spinarms stands in for la_shrine
+enemy cr_spinarms
+  title "Drehfeld"
+  title_en "Spinning Array"
+  model cr_spinarms
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_scalehall stands in for la_gate
+enemy cr_scalehall
+  title "Schuppenhalle"
+  title_en "Hall of Scales"
+  model cr_scalehall
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# cr_orbs stands in for la_prism
+enemy cr_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model cr_orbs
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_obelisk stands in for la_column
+enemy cr_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model cr_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_mirrorhub stands in for la_core
+enemy cr_mirrorhub
+  title "Spiegelnabe"
+  title_en "Mirror Hub"
+  model cr_mirrorhub
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# cr_shell stands in for la_mirrors
+enemy cr_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model cr_shell
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_membrane stands in for la_spinarms
+enemy cr_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model cr_membrane
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_lattice_tower stands in for la_orbs
+enemy cr_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model cr_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_radar stands in for la_obelisk
+enemy cr_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model cr_radar
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_antennas stands in for la_lattice_tower
+enemy cr_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model cr_antennas
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_domes3 stands in for la_membrane
+enemy cr_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model cr_domes3
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_uplink stands in for la_domes3
+enemy cr_uplink
+  title "Sendeschüssel"
+  title_en "Uplink Dish"
+  model cr_uplink
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_sails stands in for la_radar
+enemy cr_sails
+  title "Sonnensegel"
+  title_en "Sun Sails"
+  model cr_sails
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_helipad stands in for la_stalks
+enemy cr_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model cr_helipad
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_supply stands in for la_antennas
+enemy cr_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model cr_supply
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_gastanks stands in for la_shell
+enemy cr_gastanks
+  title "Gasballons"
+  title_en "Gas Floats"
+  model cr_gastanks
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# cr_shard stands in for la_shard
+enemy cr_shard
+  title "Gitterdorn"
+  title_en "Lattice Thorn"
+  model cr_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_fuelcells stands in for la_lamp
+enemy cr_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model cr_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_lamp stands in for la_node
+enemy cr_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model cr_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_dish stands in for la_cable
+enemy cr_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model cr_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_pebble stands in for la_fuelcells
+enemy cr_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model cr_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_drone stands in for la_dish
+enemy cr_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model cr_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_panel stands in for la_pebble
+enemy cr_panel
+  title "Solarpaneel"
+  title_en "Solar Panel"
+  model cr_panel
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# cr_emitter stands in for la_emitter
+enemy cr_emitter
+  title "Kristallwerfer"
+  title_en "Crystal Thrower"
+  model cr_emitter
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire ring n=6 rot=30 every=5.0 delay=2.5 speed=130 bullet=orb color=#ff60d0
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cr_flak stands in for la_flak
+enemy cr_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model cr_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff60d0
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# cr_launchpad stands in for la_launchpad
+enemy cr_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model cr_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# my_shelftower stands in for ju_hut
+enemy my_shelftower
+  title "Konsolenturm"
+  title_en "Bracket Tower"
+  model my_shelftower
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_puffring stands in for ju_tower
+enemy my_puffring
+  title "Bovistring"
+  title_en "Puffball Ring"
+  model my_puffring
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_moreltown stands in for ju_green
+enemy my_moreltown
+  title "Morchelstadt"
+  title_en "Morel Town"
+  model my_moreltown
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_house stands in for ju_silo
+enemy my_house
+  title "Huthaus"
+  title_en "Cap House"
+  model my_house
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_stalks stands in for ju_platform
+enemy my_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model my_stalks
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_tendrils stands in for ju_stele
+enemy my_tendrils
+  title "Rankenfeld"
+  title_en "Tendrils"
+  model my_tendrils
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_deadtrunk stands in for ju_lab
+enemy my_deadtrunk
+  title "Hohler Stamm"
+  title_en "Hollow Trunk"
+  model my_deadtrunk
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# my_pustules stands in for ju_pad
+enemy my_pustules
+  title "Pusteln"
+  title_en "Pustules"
+  model my_pustules
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_rootknot stands in for ju_watchtower
+enemy my_rootknot
+  title "Wurzelknoten"
+  title_en "Root Knot"
+  model my_rootknot
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_shell stands in for ju_watertank
+enemy my_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model my_shell
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_membrane stands in for ju_turbine
+enemy my_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model my_membrane
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_greenhouse stands in for ju_greenhouse
+enemy my_greenhouse
+  title "Gewächshausreihe"
+  title_en "Greenhouse Rows"
+  model my_greenhouse
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_watchtower stands in for ju_radar
+enemy my_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model my_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_watertank stands in for ju_helipad
+enemy my_watertank
+  title "Hochbehälter"
+  title_en "Water Tower"
+  model my_watertank
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_stalls stands in for ju_antennas
+enemy my_stalls
+  title "Marktstände"
+  title_en "Market Stalls"
+  model my_stalls
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_domes3 stands in for ju_domes3
+enemy my_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model my_domes3
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_supply stands in for ju_stalls
+enemy my_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model my_supply
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 50
+  radius 24
+  score 70
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=17
+  drop power 0.02 mode=arcade
+  explode small
+
+# my_fungus stands in for ju_crates
+enemy my_fungus
+  title "Pilzgruppe"
+  title_en "Fungus Patch"
+  model my_fungus
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_spore stands in for ju_lamp
+enemy my_spore
+  title "Sporenballen"
+  title_en "Spore Puffs"
+  model my_spore
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_pebble stands in for ju_drums
+enemy my_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model my_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_lamp stands in for ju_rover
+enemy my_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model my_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 20
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_crates stands in for ju_tent
+enemy my_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model my_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_drums stands in for ju_barrier
+enemy my_drums
+  title "Fässer"
+  title_en "Drums"
+  model my_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_barrier stands in for ju_panel
+enemy my_barrier
+  title "Sperrblöcke"
+  title_en "Barrier Blocks"
+  model my_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_shard stands in for ju_drone
+enemy my_shard
+  title "Gitterdorn"
+  title_en "Lattice Thorn"
+  model my_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# my_flak stands in for ju_flak
+enemy my_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model my_flak
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ffb040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# my_rockets stands in for ju_rockets
+enemy my_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model my_rockets
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ffb040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# my_launchpad stands in for ju_launchpad
+enemy my_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model my_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# wv_spinnery stands in for v6_skiff
+enemy wv_spinnery
+  title "Spinnerei"
+  title_en "Spinnery"
+  model wv_spinnery
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_vanes stands in for v6_buoy
+enemy wv_vanes
+  title "Windfahnen"
+  title_en "Vanes"
+  model wv_vanes
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_sails stands in for v6_mast
+enemy wv_sails
+  title "Lichtsegel"
+  title_en "Light Sails"
+  model wv_sails
+  kind ground
+  scenery 1
+  ruin ruin_metal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_weather stands in for v6_aerostat
+enemy wv_weather
+  title "Wetterstation"
+  title_en "Weather Station"
+  model wv_weather
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_greatweb stands in for v6_scoop
+enemy wv_greatweb
+  title "Großes Netz"
+  title_en "Great Web"
+  model wv_greatweb
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_bagfleet stands in for v6_dock
+enemy wv_bagfleet
+  title "Ballonverband"
+  title_en "Bag Fleet"
+  model wv_bagfleet
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_habitat stands in for v6_tanker
+enemy wv_habitat
+  title "Hängehaus"
+  title_en "Hanging House"
+  model wv_habitat
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_turbine stands in for v6_weather
+enemy wv_turbine
+  title "Windrad"
+  title_en "Wind Rotor"
+  model wv_turbine
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_radar stands in for v6_gastanks
+enemy wv_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model wv_radar
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_antennas stands in for v6_turbine
+enemy wv_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model wv_antennas
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_mast stands in for v6_helipad
+enemy wv_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model wv_mast
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_orbs stands in for v6_radar
+enemy wv_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model wv_orbs
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_shuttle stands in for v6_habitat
+enemy wv_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model wv_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_gastanks stands in for v6_trawler
+enemy wv_gastanks
+  title "Traggasbeutel"
+  title_en "Lifting Bags"
+  model wv_gastanks
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_supply stands in for v6_floatcrane
+enemy wv_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model wv_supply
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_helipad stands in for v6_antennas
+enemy wv_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model wv_helipad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# wv_warehouse stands in for v6_shuttle
+enemy wv_warehouse
+  title "Segellager"
+  title_en "Sail Store"
+  model wv_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# wv_drone stands in for v6_boat
+enemy wv_drone
+  title "Geparkte Drohne"
+  title_en "Parked Drone"
+  model wv_drone
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_lamp stands in for v6_float
+enemy wv_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model wv_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_crates stands in for v6_crates
+enemy wv_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model wv_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_fuelcells stands in for v6_drift
+enemy wv_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model wv_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_spore stands in for v6_drone
+enemy wv_spore
+  title "Sporenballen"
+  title_en "Spore Puffs"
+  model wv_spore
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_dish stands in for v6_fuelcells
+enemy wv_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model wv_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_drums stands in for v6_smallbuoy
+enemy wv_drums
+  title "Fässer"
+  title_en "Drums"
+  model wv_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# wv_flak stands in for v6_flak
+enemy wv_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model wv_flak
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#7ab8ff
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# wv_rockets stands in for v6_rockets
+enemy wv_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model wv_rockets
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#7ab8ff
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# wv_launchpad stands in for v6_launchpad
+enemy wv_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model wv_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# ch_mouth stands in for v6_cluster
+enemy ch_mouth
+  title "Singender Mund"
+  title_en "Singing Mouth"
+  model ch_mouth
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_ribhall stands in for v6_pod
+enemy ch_ribhall
+  title "Rippenhalle"
+  title_en "Hall of Ribs"
+  model ch_ribhall
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_echo stands in for v6_anemone
+enemy ch_echo
+  title "Echomuscheln"
+  title_en "Echo Shells"
+  model ch_echo
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_shell stands in for v6_vent
+enemy ch_shell
+  title "Spiralschale"
+  title_en "Spiral Shell"
+  model ch_shell
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_membrane stands in for v6_spire
+enemy ch_membrane
+  title "Membrankuppel"
+  title_en "Membrane Dome"
+  model ch_membrane
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_organ stands in for v6_mound
+enemy ch_organ
+  title "Pfeifenwerk"
+  title_en "Organ"
+  model ch_organ
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# ch_stalks stands in for v6_column
+enemy ch_stalks
+  title "Leuchtstiele"
+  title_en "Glow Stalks"
+  model ch_stalks
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_orbs stands in for vd_shell
+enemy ch_orbs
+  title "Kugelfeld"
+  title_en "Orb Array"
+  model ch_orbs
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_tendrils stands in for vd_stalks
+enemy ch_tendrils
+  title "Rankenfeld"
+  title_en "Tendrils"
+  model ch_tendrils
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_spinarms stands in for vd_rootknot
+enemy ch_spinarms
+  title "Drehfeld"
+  title_en "Spinning Array"
+  model ch_spinarms
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_obelisk stands in for vd_orbs
+enemy ch_obelisk
+  title "Obelisk"
+  title_en "Obelisk"
+  model ch_obelisk
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_rootknot stands in for vd_tendrils
+enemy ch_rootknot
+  title "Wurzelknoten"
+  title_en "Root Knot"
+  model ch_rootknot
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_pustules stands in for vd_pustules
+enemy ch_pustules
+  title "Pusteln"
+  title_en "Pustules"
+  model ch_pustules
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 50
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_mast stands in for vd_membrane
+enemy ch_mast
+  title "Antennenmast"
+  title_en "Antenna Mast"
+  model ch_mast
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_domes3 stands in for vd_spinarms
+enemy ch_domes3
+  title "Lagerkuppeln"
+  title_en "Storage Domes"
+  model ch_domes3
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_gastanks stands in for vd_obelisk
+enemy ch_gastanks
+  title "Gasballons"
+  title_en "Gas Floats"
+  model ch_gastanks
+  kind ground
+  scenery 1
+  ruin ruin_rubble
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# ch_shard stands in for v6_shard
+enemy ch_shard
+  title "Gitterdorn"
+  title_en "Lattice Thorn"
+  model ch_shard
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_spore stands in for v6_eggs
+enemy ch_spore
+  title "Sporenballen"
+  title_en "Spore Puffs"
+  model ch_spore
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_pebble stands in for v6_bulb
+enemy ch_pebble
+  title "Kristallkiesel"
+  title_en "Crystal Pebbles"
+  model ch_pebble
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_fungus stands in for v6_spines
+enemy ch_fungus
+  title "Pilzgruppe"
+  title_en "Fungus Patch"
+  model ch_fungus
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 14
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_lamp stands in for vd_fungus
+enemy ch_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model ch_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_fuelcells stands in for vd_spore
+enemy ch_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model ch_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_dish stands in for vd_pebble
+enemy ch_dish
+  title "Kleine Schüssel"
+  title_en "Small Dish"
+  model ch_dish
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# ch_sporegun stands in for vd_sporegun
+enemy ch_sporegun
+  title "Sporenkanone"
+  title_en "Spore Cannon"
+  model ch_sporegun
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 80
+  radius 22
+  score 140
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=3 spread=18 every=4.6 delay=2.0 speed=160 bullet=orb color=#ffb060
+  drop credits 0.5 value=35
+  drop power 0.05 mode=arcade
+  explode medium
+
+# ch_emitter stands in for vd_emitter
+enemy ch_emitter
+  title "Kristallwerfer"
+  title_en "Crystal Thrower"
+  model ch_emitter
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire ring n=6 rot=30 every=5.0 delay=2.5 speed=130 bullet=orb color=#ffb060
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# ch_hatchery stands in for vd_hatchery
+enemy ch_hatchery
+  title "Brutsack"
+  title_en "Hatchery"
+  model ch_hatchery
+  kind ground
+  scenery 1
+  ruin ruin_crystal
+  hp 100
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium
+
+# pl_sledgetrain stands in for oc_rig
+enemy pl_sledgetrain
+  title "Schlittenzug"
+  title_en "Sledge Train"
+  model pl_sledgetrain
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 140
+  radius 30
+  score 160
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=40
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_radome stands in for oc_buoy
+enemy pl_radome
+  title "Radarkuppel"
+  title_en "Radome"
+  model pl_radome
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 40
+  radius 24
+  score 60
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=15
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_drillrig stands in for oc_barge
+enemy pl_drillrig
+  title "Bohrschlitten"
+  title_en "Drilling Sledge"
+  model pl_drillrig
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_weather stands in for oc_beacon
+enemy pl_weather
+  title "Wetterstation"
+  title_en "Weather Station"
+  model pl_weather
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 80
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=20
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_radar stands in for oc_dock
+enemy pl_radar
+  title "Radarstation"
+  title_en "Radar Station"
+  model pl_radar
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_watchtower stands in for oc_farm
+enemy pl_watchtower
+  title "Wachturm"
+  title_en "Watchtower"
+  model pl_watchtower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_domecamp stands in for oc_tanker
+enemy pl_domecamp
+  title "Kuppellager"
+  title_en "Dome Camp"
+  model pl_domecamp
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 150
+  radius 30
+  score 170
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=42
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_habitat stands in for oc_platform
+enemy pl_habitat
+  title "Kufenhaus"
+  title_en "Cabin on Skis"
+  model pl_habitat
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_warehouse stands in for oc_trawler
+enemy pl_warehouse
+  title "Winterlager"
+  title_en "Winter Store"
+  model pl_warehouse
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 100
+  radius 30
+  score 120
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=30
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_silos3 stands in for oc_floatcrane
+enemy pl_silos3
+  title "Silogruppe"
+  title_en "Silo Row"
+  model pl_silos3
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 120
+  radius 30
+  score 140
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=35
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_turbine stands in for oc_helipad
+enemy pl_turbine
+  title "Windrad"
+  title_en "Wind Rotor"
+  model pl_turbine
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_helipad stands in for oc_radar
+enemy pl_helipad
+  title "Hubschrauberplatz"
+  title_en "Helipad"
+  model pl_helipad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 110
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=27
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_tank stands in for oc_gastanks
+enemy pl_tank
+  title "Treibstofftank"
+  title_en "Fuel Tank"
+  model pl_tank
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 80
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_shuttle stands in for oc_habitat
+enemy pl_shuttle
+  title "Parkende Fähre"
+  title_en "Parked Shuttle"
+  model pl_shuttle
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 30
+  score 130
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=32
+  drop power 0.02 mode=arcade
+  explode medium
+
+# pl_lattice_tower stands in for oc_turbine
+enemy pl_lattice_tower
+  title "Gittermast"
+  title_en "Lattice Mast"
+  model pl_lattice_tower
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 60
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_antennas stands in for oc_weather
+enemy pl_antennas
+  title "Antennenfeld"
+  title_en "Antenna Farm"
+  model pl_antennas
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 90
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=22
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_supply stands in for oc_lattice_tower
+enemy pl_supply
+  title "Vorratskuppel"
+  title_en "Supply Dome"
+  model pl_supply
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 24
+  score 100
+  face fixed
+  life 900
+  scale 1.5
+  drop credits 0.2 value=25
+  drop power 0.02 mode=arcade
+  explode small
+
+# pl_flagline stands in for oc_boat
+enemy pl_flagline
+  title "Fähnchenweg"
+  title_en "Flag Line"
+  model pl_flagline
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_drums stands in for oc_float
+enemy pl_drums
+  title "Fässer"
+  title_en "Drums"
+  model pl_drums
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_crates stands in for oc_crates
+enemy pl_crates
+  title "Frachtkisten"
+  title_en "Cargo Crates"
+  model pl_crates
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_lamp stands in for oc_skiff
+enemy pl_lamp
+  title "Deckleuchte"
+  title_en "Deck Lamp"
+  model pl_lamp
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 18
+  radius 12
+  score 35
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_barrier stands in for oc_smallbuoy
+enemy pl_barrier
+  title "Schneezaun"
+  title_en "Snow Fence"
+  model pl_barrier
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 12
+  radius 12
+  score 25
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_fuelcells stands in for oc_lifeboat
+enemy pl_fuelcells
+  title "Energiezellen"
+  title_en "Power Cells"
+  model pl_fuelcells
+  kind ground
+  scenery 1
+  ruin ruin_scorch
+  hp 16
+  radius 12
+  score 30
+  face fixed
+  life 900
+  scale 1.6
+  drop credits 0.06 value=10
+  explode small
+
+# pl_flak stands in for oc_flak
+enemy pl_flak
+  title "Flakstellung"
+  title_en "Flak Nest"
+  model pl_flak
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 70
+  radius 22
+  score 130
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed every=3.2 delay=1.6 speed=210 bullet=orb color=#ff7040
+  drop credits 0.5 value=32
+  drop power 0.05 mode=arcade
+  explode medium
+
+# pl_rockets stands in for oc_rockets
+enemy pl_rockets
+  title "Raketenstellung"
+  title_en "Rocket Battery"
+  model pl_rockets
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 90
+  radius 22
+  score 150
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire aimed n=2 spread=12 every=4.4 delay=2.4 speed=190 bullet=big color=#ff7040
+  drop credits 0.5 value=37
+  drop power 0.05 mode=arcade
+  explode medium
+
+# pl_launchpad stands in for oc_launchpad
+enemy pl_launchpad
+  title "Startrampe"
+  title_en "Launch Pad"
+  model pl_launchpad
+  kind ground
+  scenery 1
+  ruin ruin_wreck
+  hp 110
+  radius 22
+  score 160
+  face fixed
+  aimhead 1
+  life 900
+  scale 1.5
+  fire spawn every=7 delay=2.5 cap=3 spawn=e1_shard|e2_lancefish|e3_mite|e4_hivemite|e5_shard|e6_splinter
+  drop credits 0.5 value=40
+  drop power 0.05 mode=arcade
+  explode medium

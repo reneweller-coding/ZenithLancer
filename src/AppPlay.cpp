@@ -1,7 +1,7 @@
 /**
  * @file AppPlay.cpp
- * @brief The mission on screen: stepping the World, the HUD beside the field, radio lines, the boss bar, the
- *        warning, the pause, and what follows a mission.
+ * @brief The mission on screen: stepping the World, what of it is drawn when, the calls and warnings it brings, the
+ *        pause, and what follows a mission (the instruments beside the field: AppHud.cpp).
  * @author Rene Weller
  */
 #include "App.h"
@@ -64,9 +64,18 @@ void App::startMission( const std::string &name )
             head.m_score[i] = m_score[i];
         }
     }
+    if ( m_mode == ModeE::EXPEDITION )
+    {
+        // A stretch: the run says the seed, the gear, the refits and the armour left.
+        ReplayHeader h = expeditionHeader( m_expMap, m_exp );
+        h.m_version = head.m_version;
+        h.m_data = head.m_data;
+        h.m_lang = head.m_lang;
+        head = h;
+    }
     m_players = head.m_pilots;
     startWorld( m_world, m_cat, head );
-    if ( !m_school ) m_prof.m_flown.insert( name );
+    if ( !m_school && m_mode != ModeE::EXPEDITION ) m_prof.m_flown.insert( name );
     m_rec.begin( head );
     loadGhost();
     {
@@ -82,6 +91,7 @@ void App::startMission( const std::string &name )
     m_bossHit = false;
     m_view.setTheme( m_cat, m_opt.m_theme.empty() ? lv->m_theme : m_opt.m_theme, lv->m_seed );
     m_view.reset();
+    m_motion.reset();
     m_audio.music( lv->m_music );
     m_acc = 0;
     m_paused = false;
@@ -97,6 +107,32 @@ void App::startMission( const std::string &name )
     go( ScreenE::PLAY );
 }
 
+bool App::endsEpisode() const
+{
+    const LevelDef *lv = m_world.m_level;
+    if ( !lv || lv->m_isSecret ) return false;
+    for ( const std::string &n : lv->m_next )
+        if ( const LevelDef *to = m_cat.level( n ) )
+            if ( to->m_episode == lv->m_episode ) return false;
+    return true;
+}
+
+std::string App::bossMusic( int episode, bool last ) const
+{
+    if ( episode < 1 || episode > 6 ) return "boss";
+    // The campaign's last boss and the epilogue's have pieces of their own.
+    auto it = m_cat.m_episodes.find( episode );
+    if ( last && it != m_cat.m_episodes.end() )
+    {
+        auto next = m_cat.m_episodes.find( episode + 1 );
+        if ( next == m_cat.m_episodes.end() && it->second.m_epilogue ) return "e" + std::to_string( episode ) + "_final";
+        if ( next == m_cat.m_episodes.end() || ( next->second.m_epilogue && !it->second.m_epilogue ) ) return "final";
+    }
+    // The boss at an episode's end has the episode's own piece; those on the way share another.
+    const std::string own = "e" + std::to_string( episode ) + "_boss";
+    return !last && m_audio.has( own + "2" ) ? own + "2" : own;
+}
+
 void App::startBossRush()
 {
     // A mission made of every boss, one after the other, in space.
@@ -104,10 +140,10 @@ void App::startBossRush()
     // The pilot's own guns at full power, with the strongest generator and shield to carry them.
     m_carry[0] = m_cat.m_arcadeShips[(size_t)m_pilot[0]].m_loadout;
     m_carry[0].m_frontLv = 11;
-    if ( m_carry[0].m_rear.empty() ) m_carry[0].m_rear = "tailgun";
+    if ( m_carry[0].m_rear.empty() ) m_carry[0].m_rear = part::BestRear;
     m_carry[0].m_rearLv = 9;
-    if ( m_cat.generator( "singularity" ) ) m_carry[0].m_gen = "singularity";
-    if ( m_cat.shield( "halo_s" ) ) m_carry[0].m_shield = "halo_s";
+    if ( m_cat.generator( part::BestGen ) ) m_carry[0].m_gen = part::BestGen;
+    if ( m_cat.shield( part::BestShield ) ) m_carry[0].m_shield = part::BestShield;
     m_lives[0] = 3;
     m_score[0] = 0;
     // For two: the second pilot's own hull and guns, made the same way.
@@ -115,7 +151,7 @@ void App::startBossRush()
     {
         m_carry[1] = m_cat.m_arcadeShips[(size_t)m_pilot[1]].m_loadout;
         m_carry[1].m_frontLv = 11;
-        if ( m_carry[1].m_rear.empty() ) m_carry[1].m_rear = "tailgun";
+        if ( m_carry[1].m_rear.empty() ) m_carry[1].m_rear = part::BestRear;
         m_carry[1].m_rearLv = 9;
         m_carry[1].m_gen = m_carry[0].m_gen;
         m_carry[1].m_shield = m_carry[0].m_shield;
@@ -148,6 +184,11 @@ void App::endMission( bool won )
     {
         // A practice flight keeps nothing but the log.
         go( won ? ScreenE::RESULTS : ScreenE::FAILED );
+        return;
+    }
+    if ( m_mode == ModeE::EXPEDITION )
+    {
+        endStretch( won );
         return;
     }
     for ( const std::string &c : m_last.m_cubes ) m_prof.m_cubes.insert( c );
@@ -268,8 +309,12 @@ void App::play( float dt )
     }
     if ( !m_paused && !IsWindowFocused() && !m_in.scripted() && m_opt.m_video.empty() && m_outroT < 0 && m_screen == ScreenE::PLAY )
         m_paused = true;
+    // How far the picture moves on: the time the steps and the way to the next one take, so that what the renderer
+    // moves by itself (sparks, smoke, burned places on the ground) keeps the field's pace, slowed or hurried too.
+    float moved = m_paused ? 0.0f : dt;
     if ( !m_paused )
     {
+        const float start = m_acc;
         // The aid "game speed" slows the whole game down.
         m_acc += dt * clampf( m_set.m_speed, 0.5f, 1.0f );
         int steps = 0;
@@ -320,6 +365,7 @@ void App::play( float dt )
                 for ( int i = 0; i < 2; ++i ) in[i] = quantize( in[i] );
                 m_rec.push( in );
             }
+            m_motion.keep( m_world );
             m_world.step( in );
             if ( m_school ) schoolStep( in[0] );
             ghostStep();
@@ -331,7 +377,7 @@ void App::play( float dt )
             {
                 if ( e.m_type == EvE::BOSSSTART )
                 {
-                    if ( !m_replaying ) m_prof.m_bosses.insert( m_level );
+                    if ( !m_replaying && m_mode != ModeE::EXPEDITION ) m_prof.m_bosses.insert( m_level );
                     m_bossHit = false;
                     if ( m_mode == ModeE::CAMPAIGN || m_mode == ModeE::BOSSRUSH )
                     {
@@ -383,8 +429,8 @@ void App::play( float dt )
                     if ( !own )
                     {
                         int ep = m_world.m_level ? m_world.m_level->m_episode : 0;
-                        bool last = m_world.m_level && m_world.m_level->m_next.empty() && m_mode == ModeE::CAMPAIGN;
-                        m_audio.music( ep == 5 && last ? "final" : ep >= 1 && ep <= 6 ? "e" + std::to_string( ep ) + "_boss" : "boss" );
+                        bool last = m_mode == ModeE::CAMPAIGN && endsEpisode();
+                        m_audio.music( bossMusic( ep, last ) );
                     }
                 }
                 // The pad shakes with what the pilot feels: hits, big blasts nearby, a boss going down.
@@ -397,7 +443,16 @@ void App::play( float dt )
                 if ( e.m_type == EvE::PLAYERHIT ) shake( e.m_b > 0.5f ? 0.1f : 0.45f, e.m_b > 0.5f ? 0.35f : 0.7f, 0.14f );
                 else if ( e.m_type == EvE::PLAYERDIE ) shake( 1.0f, 0.8f, 0.6f );
                 else if ( e.m_type == EvE::BOSSDIE ) shake( 0.9f, 0.5f, 0.9f );
-                else if ( e.m_type == EvE::NOVA ) shake( 0.6f, 0.3f, 0.35f );
+                else if ( e.m_type == EvE::NOVA )
+                {
+                    shake( 0.6f, 0.3f, 0.35f );
+                    if ( e.m_name == "secondlife" )
+                    {
+                        m_radio = T( "Das wäre es gewesen. Der Ersatzkern hat gezündet, noch einmal geht das nicht." );
+                        m_radioFrom = "ORRIN";
+                        m_radioT = 0;
+                    }
+                }
                 else if ( e.m_type == EvE::EXPLODE && e.m_a >= 2 ) shake( 0.35f, 0.15f, 0.2f );
                 else if ( e.m_type == EvE::PICKUP && e.m_name == "cube" )
                 {
@@ -422,11 +477,12 @@ void App::play( float dt )
             ++steps;
         }
         if ( steps >= 5 ) m_acc = 0;
+        if ( !m_in.scripted() && !m_replayEnd ) moved = std::max( 0.0f, steps * Dt + m_acc - start );
         noteSeen();
         m_introT += dt;
         m_radioT += dt;
         // A call stays on screen while its voice speaks.
-        if ( m_audio.speaking() && m_radioT > 5.5f ) m_radioT = 5.5f;
+        if ( m_audio.speaking() ) m_radioT = std::min( m_radioT, callTime() - 1.0f );
         // The music follows the field: its quiet layer while little happens, the full piece in a fight.
         {
             int enemies = 0, shots = 0;
@@ -506,8 +562,13 @@ void App::play( float dt )
         m_replaySpeed = m_replaySpeed >= 4 ? 1 : m_replaySpeed * 2;
         m_audio.play( SfxE::MOVE );
     }
-    m_view.update( m_world, m_paused ? 0.0f : dt );
-    m_view.draw( m_world, m_cat );
+    // The screen may show more pictures than the game makes steps: what moves is drawn between the last two steps.
+    // At a replay's end no step follows any more: the picture arrives at the last one.
+    const float  part = m_replayEnd && m_replaying ? 1.0f : m_acc / Dt;
+    const World &shown = m_motion.at( m_world, part );
+    placeGhost( part );
+    m_view.update( shown, moved );
+    m_view.draw( shown, m_cat );
     m_view.present( { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() } );
     if ( m_themeT > 0 )
     {
@@ -517,220 +578,8 @@ void App::play( float dt )
         c.a = (unsigned char)( 255 * clampf( a, 0, 1 ) );
         DrawRectangle( 0, 0, GetScreenWidth(), GetScreenHeight(), c );
     }
-    hud();
+    hud( shown );
     if ( m_paused ) pauseMenu( dt );
-}
-
-void App::hud()
-{
-    float     k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
-    Rectangle f = m_view.fieldRect();
-    float     side = f.x;
-    bool      narrow = side < 200 * k;
-    const LevelDef *lv = m_world.m_level;
-    // The left panel: the gear.
-    auto gear = [&]( const Player &p, Rectangle r, int idx ) {
-        ui::panel( r, 0.55f );
-        float x = r.x + 18 * k, y = r.y + 16 * k, w = r.width - 36 * k;
-        float ps = std::min( 12.0f, ( w / k ) / 11.0f / 1.32f );
-        if ( m_players > 1 ) ui::text( tf( "PILOT %d", idx + 1 ), x, y, 22, idx == 0 ? ui::Accent : ui::Gold ), y += 30 * k;
-        if ( p.m_ship ) ui::text( L( p.m_ship->m_title, p.m_ship->m_titleEn ), x, y, 26, WHITE ), y += 36 * k;
-        if ( p.m_front )
-        {
-            ui::text( "FRONT", x, y, 18, ui::Dim );
-            y += 22 * k;
-            ui::text( L( p.m_front->m_title, p.m_front->m_titleEn ), x, y, 22, ui::Ink );
-            y += 28 * k;
-            ui::pips( x, y, p.m_load.m_frontLv, 11, ps, { 120, 210, 255, 255 } );
-            y += ps * 1.4f * k + 14 * k;
-        }
-        if ( p.m_rear )
-        {
-            ui::text( "HECK", x, y, 18, ui::Dim );
-            y += 22 * k;
-            std::string mode = p.m_rear->m_modes > 1 ? ( p.m_rearMode == 1 ? L( p.m_rear->m_mode1, p.m_rear->m_mode1En )
-                                                                           : L( p.m_rear->m_mode2, p.m_rear->m_mode2En ) )
-                                                     : "";
-            ui::text( L( p.m_rear->m_title, p.m_rear->m_titleEn ) + ( mode.empty() ? "" : "  · " + mode ), x, y, 22, ui::Ink );
-            y += 28 * k;
-            ui::pips( x, y, p.m_load.m_rearLv, 11, ps, { 255, 190, 90, 255 } );
-            y += ps * 1.4f * k + 14 * k;
-        }
-        for ( int s = 0; s < 2; ++s )
-        {
-            const Sidekick &sk = p.m_side[s];
-            if ( !sk.m_def ) continue;
-            ui::text( s == 0 ? "LINKS" : "RECHTS", x, y, 18, ui::Dim );
-            ui::text( L( sk.m_def->m_title, sk.m_def->m_titleEn ), x + 90 * k, y - 2 * k, 20, ui::Ink );
-            y += 26 * k;
-            if ( sk.m_def->m_ammo > 0 ) ui::bar( { x, y, w, 6 * k }, sk.m_ammo / (float)sk.m_def->m_ammo, { 180, 255, 200, 255 } ), y += 14 * k;
-            else if ( sk.m_def->m_charge > 0 ) ui::bar( { x, y, w, 6 * k }, sk.m_charge / sk.m_def->m_charge, { 255, 160, 255, 255 } ), y += 14 * k;
-        }
-        if ( p.m_special )
-        {
-            ui::text( "SPEZIAL", x, y, 18, ui::Dim );
-            ui::text( L( p.m_special->m_title, p.m_special->m_titleEn ), x + 100 * k, y - 2 * k, 20, ui::Ink );
-            y += 26 * k;
-            for ( int c = 0; c < p.m_charges && c < 9; ++c ) DrawCircle( (int)( x + 8 * k + c * 22 * k ), (int)( y + 8 * k ), 7 * k, { 200, 160, 255, 255 } );
-            y += 26 * k;
-        }
-        ui::text( "GENERATOR", x, y, 18, ui::Dim );
-        y += 22 * k;
-        ui::bar( { x, y, w, 12 * k }, p.m_energy / std::max( 1.0f, p.m_energyMax ), { 255, 220, 90, 255 } );
-    };
-    auto status = [&]( const Player &p, Rectangle r, int idx ) {
-        ui::panel( r, 0.55f );
-        float x = r.x + 18 * k, y = r.y + 16 * k, w = r.width - 36 * k;
-        ui::text( "PUNKTE", x, y, 18, ui::Dim );
-        y += 22 * k;
-        ui::text( fmt( p.m_score ), x, y, 34, WHITE );
-        y += 44 * k;
-        // The chain: its multiplier and the time it still waits; the ghost's score at the same moment.
-        const Color pink = { 255, 120, 220, 255 };
-        if ( p.m_chain > 1 )
-        {
-            ui::text( tf( "KETTE %d", p.m_chain ), x, y, 18, pink );
-            ui::text( tf( "x%.2f", chainMult( p.m_chain ) ), x + w, y - 4 * k, 24, pink, ui::AlignE::RIGHT );
-            ui::bar( { x, y + 24 * k, w, 5 * k }, p.m_chainT / m_world.chainTime(), pink );
-        }
-        else
-            ui::text( "KETTE", x, y, 18, ui::Dim );
-        y += 40 * k;
-        if ( idx == 0 && !m_ghost.empty() )
-        {
-            size_t g = std::min( m_ghost.size() - 1, (size_t)( m_ghostStep / 2 ) );
-            ui::text( "GEIST", x, y, 18, { 150, 215, 255, 255 } );
-            ui::text( fmt( m_ghostBase + m_ghost[g].m_score ), x + w, y - 2 * k, 22, { 150, 215, 255, 255 }, ui::AlignE::RIGHT );
-            y += 34 * k;
-        }
-        if ( m_mode == ModeE::CAMPAIGN && !m_practice )
-        {
-            ui::text( "KREDITE", x, y, 18, ui::Dim );
-            y += 22 * k;
-            ui::text( fmt( ( idx == 1 ? m_camp.m_credits2 : m_camp.m_credits ) + p.m_credits ), x, y, 28, ui::Gold );
-            ui::text( "+" + fmt( p.m_credits ), x + w, y + 4 * k, 20, ui::Gold, ui::AlignE::RIGHT );
-            y += 40 * k;
-        }
-        else
-        {
-            ui::text( "LEBEN", x, y, 18, ui::Dim );
-            y += 24 * k;
-            for ( int l = 0; l < p.m_lives + ( p.m_alive ? 1 : 0 ) && l < 9; ++l )
-                DrawTriangle( { x + l * 24 * k + 9 * k, y }, { x + l * 24 * k, y + 18 * k }, { x + l * 24 * k + 18 * k, y + 18 * k }, { 120, 210, 255, 255 } );
-            y += 32 * k;
-        }
-        ui::text( "SCHILD", x, y, 18, ui::Dim );
-        y += 22 * k;
-        ui::bar( { x, y, w, 14 * k }, p.m_shieldDef ? p.m_shield / std::max( 1.0f, p.m_shieldDef->m_max ) : 0.0f, { 90, 170, 255, 255 } );
-        y += 26 * k;
-        ui::text( "PANZERUNG", x, y, 18, ui::Dim );
-        y += 22 * k;
-        float a = p.m_armor / std::max( 1.0f, p.m_armorMax );
-        bool  low = a < 0.3f && std::fmod( m_t, 0.6f ) < 0.3f;
-        ui::bar( { x, y, w, 14 * k }, a, low ? ui::Warn : Color{ 120, 230, 140, 255 } );
-        y += 36 * k;
-    };
-    const Player &p0 = m_world.m_players[0];
-    if ( !narrow )
-    {
-        float pw = std::min( side - 30 * k, 420 * k );
-        gear( p0, { side - pw - 15 * k, H * 0.05f, pw, H * ( m_players > 1 ? 0.44f : 0.56f ) }, 0 );
-        status( p0, { f.x + f.width + 15 * k, H * 0.05f, pw, H * ( m_players > 1 ? 0.36f : 0.42f ) }, 0 );
-        if ( m_players > 1 && m_world.m_players[1].m_active )
-        {
-            gear( m_world.m_players[1], { side - pw - 15 * k, H * 0.52f, pw, H * 0.44f }, 1 );
-            status( m_world.m_players[1], { f.x + f.width + 15 * k, H * 0.45f, pw, H * 0.36f }, 1 );
-        }
-        // The mission's title and how far along it is.
-        if ( lv )
-        {
-            float x = f.x + f.width + 15 * k, y = H * 0.86f;
-            ui::text( L( lv->m_title, lv->m_titleEn ), x + 18 * k, y, 22, ui::Dim );
-            if ( m_survival )
-            {
-                int secs = (int)m_world.m_clock;
-                ui::text( std::to_string( secs / 60 ) + ":" + ( secs % 60 < 10 ? "0" : "" ) + std::to_string( secs % 60 ), x + pw - 18 * k, y,
-                          22, ui::Gold, ui::AlignE::RIGHT );
-            }
-            else
-            {
-                float prog = clampf( m_world.m_time / std::max( 1.0f, lv->m_length ), 0, 1 );
-                ui::bar( { x + 18 * k, y + 32 * k, pw - 36 * k, 6 * k }, prog, { 140, 160, 200, 255 } );
-            }
-            ui::text( L( m_cat.difficulty( m_world.m_diffIndex ).m_title, m_cat.difficulty( m_world.m_diffIndex ).m_titleEn ), x + 18 * k, y + 48 * k, 18, ui::Dim );
-            if ( m_world.m_rules ) ui::text( ruleNames( m_world.m_rules ), x + 18 * k, y + 72 * k, 18, ui::Gold );
-        }
-    }
-    else
-    {
-        // A narrow screen: a thin strip over the field.
-        float y = f.y + 8 * k;
-        float sw = ui::text( fmt( p0.m_score ), f.x + 12 * k, y, 26, WHITE );
-        if ( p0.m_chain > 1 ) ui::text( tf( "x%.2f", chainMult( p0.m_chain ) ), f.x + 24 * k + sw, y + 2 * k, 22, { 255, 120, 220, 255 } );
-        ui::bar( { f.x + f.width - 212 * k, y + 4 * k, 200 * k, 8 * k }, p0.m_shieldDef ? p0.m_shield / std::max( 1.0f, p0.m_shieldDef->m_max ) : 0, { 90, 170, 255, 255 } );
-        ui::bar( { f.x + f.width - 212 * k, y + 16 * k, 200 * k, 8 * k }, p0.m_armor / std::max( 1.0f, p0.m_armorMax ), { 120, 230, 140, 255 } );
-        ui::bar( { f.x + f.width - 212 * k, y + 28 * k, 200 * k, 5 * k }, p0.m_energy / std::max( 1.0f, p0.m_energyMax ), { 255, 220, 90, 255 } );
-    }
-    // The boss bar.
-    int b = m_world.boss();
-    if ( b >= 0 || m_world.m_bossShown > 0.01f )
-    {
-        float bw = f.width * 0.7f, x = f.x + ( f.width - bw ) * 0.5f, y = f.y + ( narrow ? 50 : 18 ) * k;
-        ui::text( L( m_world.m_bossTitle, m_world.m_bossTitleEn ), f.x + f.width * 0.5f, y, 24, { 255, 150, 130, 255 }, ui::AlignE::CENTER );
-        ui::bar( { x, y + 32 * k, bw, 12 * k }, m_world.m_bossShown, { 255, 80, 70, 255 } );
-    }
-    // The warning.
-    if ( m_warnT > 0 )
-    {
-        float a = std::fabs( std::sin( m_warnT * 5.0f ) );
-        float y = f.y + f.height * 0.38f;
-        DrawRectangle( (int)f.x, (int)y, (int)f.width, (int)( 90 * k ), { 120, 0, 0, (unsigned char)( 110 * a ) } );
-        ui::text( "WARNUNG", f.x + f.width * 0.5f, y + 8 * k, 64, { 255, 90, 80, (unsigned char)( 255 * a ) }, ui::AlignE::CENTER );
-    }
-    // The radio.
-    if ( !m_radio.empty() && m_radioT < 6.5f )
-    {
-        float a = std::min( 1.0f, std::min( m_radioT * 4.0f, ( 6.5f - m_radioT ) * 2.0f ) );
-        float bw = f.width - 40 * k, x = f.x + 20 * k, y = f.y + f.height - 150 * k;
-        std::vector<std::string> lines = ui::wrap( m_radio.substr( 0, (size_t)( m_radioT * 70.0f ) ), bw - 40 * k, 24 );
-        if ( lines.size() > 3 ) lines.erase( lines.begin(), lines.end() - 3 );
-        Rectangle r = { x, y, bw, 130 * k };
-        DrawRectangleRec( r, { 4, 10, 20, (unsigned char)( 200 * a ) } );
-        DrawRectangleLinesEx( r, 2 * k, { 90, 200, 255, (unsigned char)( 160 * a ) } );
-        // The caller's face at the left of the box.
-        float tx = x + 20 * k;
-        if ( const Texture2D *pt = portrait( m_radioFrom ) )
-        {
-            float ps = 112 * k;
-            DrawTexturePro( *pt, { 0, 0, (float)pt->width, (float)pt->height }, { x + 9 * k, y + 9 * k, ps, ps }, { 0, 0 }, 0,
-                            { 255, 255, 255, (unsigned char)( 255 * a ) } );
-            tx = x + ps + 24 * k;
-            lines = ui::wrap( m_radio.substr( 0, (size_t)( m_radioT * 70.0f ) ), x + bw - 20 * k - tx, 24 );
-            if ( lines.size() > 3 ) lines.erase( lines.begin(), lines.end() - 3 );
-        }
-        ui::text( m_radioFrom, tx, y + 10 * k, 20, { 255, 205, 100, (unsigned char)( 255 * a ) } );
-        for ( size_t i = 0; i < lines.size(); ++i ) ui::text( lines[i], tx, y + 38 * k + i * 28 * k, 24, { 226, 236, 248, (unsigned char)( 255 * a ) } );
-    }
-    // The mission's title at its start.
-    if ( lv && m_introT < 4.0f && m_screen == ScreenE::PLAY )
-    {
-        float a = std::min( 1.0f, std::min( m_introT * 2.0f, ( 4.0f - m_introT ) * 1.5f ) );
-        float y = f.y + f.height * 0.3f;
-        ui::text( ( m_mode == ModeE::CAMPAIGN || lv->m_episode > 0 ) && !m_survival && !m_school && lv->m_name != "bossrush" ? tf( "Episode %d", lv->m_episode ) : "",
-                  f.x + f.width * 0.5f, y, 26,
-                  { 110, 200, 255, (unsigned char)( 255 * a ) }, ui::AlignE::CENTER );
-        ui::text( L( lv->m_title, lv->m_titleEn ), f.x + f.width * 0.5f, y + 40 * k, 58, { 255, 255, 255, (unsigned char)( 255 * a ) }, ui::AlignE::CENTER );
-    }
-    if ( m_outroT > 0.2f && m_won && !m_replaying )
-        ui::text( m_mode == ModeE::ARCADE ? "ABSCHNITT GESCHAFFT" : "EINSATZ ERFÜLLT", f.x + f.width * 0.5f, f.y + f.height * 0.4f, 52, ui::Good, ui::AlignE::CENTER );
-    drawSchool();
-    if ( m_replaying )
-    {
-        float a = 0.6f + 0.4f * std::sin( m_t * 3.0f );
-        ui::text( tf( "WIEDERHOLUNG  ·  %dx", m_replaySpeed ), f.x + f.width * 0.5f, f.y + f.height - 50 * k, 26,
-                  { 255, 220, 140, (unsigned char)( 255 * a ) }, ui::AlignE::CENTER );
-    }
-    (void)W;
 }
 
 void App::retryBoss()
@@ -739,6 +588,7 @@ void App::retryBoss()
     // World's part is the replay's too).
     if ( !m_replaying ) m_rec.mark( ReplayMarkE::RETRY );
     restoreBoss( m_world, m_bossSave );
+    m_motion.reset();
     ++m_bossTries;
     m_bossHit = false;
     m_view.reset();
@@ -750,8 +600,8 @@ void App::retryBoss()
     m_introT = 10.0f;
     m_outroT = -1;
     int ep = m_world.m_level ? m_world.m_level->m_episode : 0;
-    bool last = m_world.m_level && m_world.m_level->m_next.empty() && m_mode == ModeE::CAMPAIGN;
-    m_audio.music( ep == 5 && last ? "final" : ep >= 1 && ep <= 6 && m_mode == ModeE::CAMPAIGN ? "e" + std::to_string( ep ) + "_boss" : "boss" );
+    bool last = m_mode == ModeE::CAMPAIGN && endsEpisode();
+    m_audio.music( m_mode == ModeE::CAMPAIGN ? bossMusic( ep, last ) : "boss" );
     m_screen = ScreenE::PLAY;
     m_t = 0;
 }
@@ -767,8 +617,9 @@ void App::photoMode( float dt )
     m_photoCenter.x = clampf( m_photoCenter.x + in.m_x * speed, 0.0f, FieldW );
     m_photoCenter.y = clampf( m_photoCenter.y + in.m_y * speed, 0.0f, FieldH );
     m_view.setView( m_photoCenter, m_photoHalfH );
-    m_view.update( m_world, 0.0f );
-    m_view.draw( m_world, m_cat );
+    const World &shown = m_motion.at( m_world, m_acc / Dt );
+    m_view.update( shown, 0.0f );
+    m_view.draw( shown, m_cat );
     m_view.present( { 0, 0, (float)GetScreenWidth(), (float)GetScreenHeight() } );
     bool shot = m_in.other();
     if ( shot )
@@ -803,13 +654,33 @@ void App::pauseMenu( float dt )
     float k = ui::k(), W = (float)GetScreenWidth(), H = (float)GetScreenHeight();
     DrawRectangle( 0, 0, (int)W, (int)H, { 0, 0, 0, 140 } );
     ui::text( "PAUSE", W * 0.5f, H * 0.25f, 72, WHITE, ui::AlignE::CENTER );
-    std::vector<std::string> items = { "Weiter", "Optionen", m_replaying ? "Wiederholung beenden" : m_mode == ModeE::CAMPAIGN ? "Einsatz abbrechen" : "Spiel beenden",
+    std::vector<std::string> items = { "Weiter", "Optionen", m_replaying ? "Wiederholung beenden" : m_mode == ModeE::CAMPAIGN ? "Einsatz abbrechen"
+                                                               : m_mode != ModeE::EXPEDITION ? "Spiel beenden" : m_expGiveUp ? "Wirklich aufgeben?" : "Expedition aufgeben",
                                        "Fotomodus" };
     ui::panel( { W * 0.5f - 320 * k, H * 0.38f - 30 * k, 640 * k, 300 * k } );
     int c = menu( items, W * 0.5f, H * 0.38f, 560 * k, m_pauseSel, 36, nullptr, true );
+    if ( m_mode == ModeE::EXPEDITION )
+    {
+        // What the ship carries by now, below the choices; giving up ends the whole run and is asked twice.
+        float bw = 640 * k, by = H * 0.38f + 286 * k;
+        for ( int i = 0; i < m_players; ++i )
+        {
+            Rectangle r = { m_players > 1 ? W * 0.5f - bw - 8 * k + i * ( bw + 16 * k ) : W * 0.5f - bw * 0.5f, by, bw, 170 * k };
+            ui::panel( r );
+            ui::text( m_players > 1 ? std::string( T( "Umbauten" ) ) + "  ·  " + tf( "Pilot %d", i + 1 ) : std::string( T( "Umbauten" ) ), r.x + 24 * k, r.y + 14 * k, 22, ui::Accent );
+            drawRefits( m_world.m_players[i].m_perks, { r.x + 24 * k, r.y + 48 * k, bw - 48 * k, 112 * k } );
+        }
+        if ( m_pauseSel != 2 ) m_expGiveUp = false;
+        if ( c == 2 && !m_replaying && !m_expGiveUp )
+        {
+            m_expGiveUp = true;
+            return;
+        }
+    }
     if ( c == 0 || m_in.back() )
     {
         m_paused = false;
+        m_expGiveUp = false;
         m_t = 0.0f;
     }
     else if ( c == 1 )
@@ -836,6 +707,14 @@ void App::pauseMenu( float dt )
         m_paused = false;
         logMission( "abort" );
         saveReplay( false );
+        if ( m_mode == ModeE::EXPEDITION )
+        {
+            m_expGiveUp = false;
+            m_prof.m_kills += m_world.m_stats.m_kills;
+            countMission( false );
+            endStretch( false );
+            return;
+        }
         if ( m_school )
         {
             m_school = m_practice = false;

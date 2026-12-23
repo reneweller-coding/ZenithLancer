@@ -4,7 +4,12 @@ level e1_01
   title "Die Nacht von Zenith"
   title_en "The Night of Zenith"
   episode 1
-  theme station
+  theme hangar_docks
+  journey station_spine at=0.36
+  journey dock_ring at=0.74
+  fleet battle 1 fleet swarm
+  landmark lm_drydock
+  mood night
   music e1_a
   scroll 70
   length 156
@@ -15,24 +20,23 @@ level e1_01
 
   at 1   text e1_01_r1
   at 3   wave drone n=5 form=line x=360 spacing=90 path=sine amp=40 freq=0.4 speed=150
-  at 8   wave dart n=5 form=column x=160 gap=0.35 path=swoop side=1 cx=360 cy=320 dur=3.6
-  at 12  wave dart n=5 form=column x=560 gap=0.35 path=swoop side=-1 cx=360 cy=320 dur=3.6
-  at 16  ground turret x=150 path=ground
-  at 16  ground turret x=570 path=ground
-  at 19  wave drone n=6 form=v x=360 spacing=55 path=sine amp=30 freq=0.3 speed=140 drop=credits value=150
+  at 15.2 wave e1_cartloco x=360
   at 24  pickup credits x=200 value=150
   at 26  wave dart n=4 form=line x=360 spacing=110 path=dive turn=90
   at 27  wave drone n=6 form=random range=560 gap=0.5 path=zigzag amp=50 freq=0.6 diff=3
   at 31  text e1_01_r2
   at 33  wave gunship x=240 path=hover stop=170 wait=6
+  at 33.7 wave e1_cartloco x=360 phase=3.14
   at 36  ground tank x=500 path=ground dir=90 speed=30
-  at 40  wave dart n=8 form=sides x=80 gap=0.3 path=arc side=1 turn=80
+  at 41.8 wave e1_sshoal n=14 form=random range=420 gap=0.12
   at 46  pickup cube x=420 item=e1_c01
   at 48  wave drone n=10 form=grid cols=5 x=360 spacing=70 dy=60 path=straight speed=120 drop=shield
+  at 51.1 wave e1_cartloco x=180 amp=130 freq=0.14
   at 55  ground turret x=260 n=3 form=line spacing=100 path=ground
   at 58  wave dart n=6 form=column x=200 gap=0.25 path=dive turn=120 mirror=1
   at 64  wave gunship x=480 path=hover stop=150 wait=7 amp=60
   at 66  wave gunship x=240 path=hover stop=220 wait=6 diff=3
+  at 69.6 wave e1_cartloco x=550 amp=130 freq=0.14 phase=3.14
   at 72  text e1_01_r3
   at 74  wave mine n=6 form=random range=600 gap=0.6 path=drift speed=70
   at 80  wave drone n=8 form=column x=600 gap=0.3 path=orbit cx=360 cy=260 r=140 dur=5 side=1
@@ -43,6 +47,7 @@ level e1_01
   at 101 text e1_01_r6
   at 104 wave gunship x=480 path=hover stop=160 wait=8
   at 105 wave gunship x=240 path=hover stop=200 wait=7 diff=3
+  at 106.3 wave e1_sshoal n=12 form=grid cols=4 x=360 spacing=44 dy=36
   at 112 pickup cube x=180 item=e1_c02
   at 116 scroll 110
   at 117 text e1_01_r4

@@ -1,6 +1,6 @@
 /**
  * @file Files.h
- * @brief The player's files: their folder (%APPDATA%/ZenithLancer on Windows, $XDG_DATA_HOME or ~/.local/share/ZenithLancer
+ * @brief The player's files: their folder (%APPDATA%/<part::Program> on Windows, $XDG_DATA_HOME or ~/.local/share/<part::Program>
  *        elsewhere, so Steam can keep it and a reinstall leaves it alone), and writing a file whole or not at all
  *        (into a .tmp beside it, then over it; the one before kept as .bak).
  * @author Rene Weller
@@ -18,6 +18,14 @@ namespace zenith
  * @return the folder, with a slash at its end
  */
 std::string userDir();
+
+/**
+ * @brief The player's folder of another part of the series, beside this one's (also when a test keeps its folder
+ *        elsewhere). It is not made and may not be there; nobody writes into it.
+ * @param[in] program  the other part's part::Program
+ * @return the folder, with a slash at its end
+ */
+std::string siblingDir( const std::string &program );
 
 /**
  * @brief Begins writing a file safely.

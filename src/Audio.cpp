@@ -485,6 +485,11 @@ void Audio::drop( int i )
     }
 }
 
+bool Audio::has( const std::string &name ) const
+{
+    return std::filesystem::exists( m_assets + "/music/" + name + ".ogg" );
+}
+
 void Audio::music( const std::string &name )
 {
     // The name is kept when silent too: the video and the music room ask for it.

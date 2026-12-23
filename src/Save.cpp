@@ -158,10 +158,15 @@ void Profile::load( const std::string &path )
             for ( const std::string &c : split( v ) ) m_flown.insert( c );
         else if ( k == "bosses" )
             for ( const std::string &c : split( v ) ) m_bosses.insert( c );
-        else if ( k == "daily" || k == "weekly" || k == "challenge" )
+        else if ( k == "parts" )
+        {
+            for ( const std::string &c : split( v ) )
+                if ( int n = atoi( c.c_str() ) ) m_parts.insert( n );
+        }
+        else if ( k == "daily" || k == "weekly" || k == "challenge" || k == "expday" )
         {
             std::vector<std::string> w = split( v );
-            if ( w.size() >= 2 ) ( k == "daily" ? m_daily : k == "weekly" ? m_weekly : m_challenges )[w[0]] = atoll( w[1].c_str() );
+            if ( w.size() >= 2 ) ( k == "daily" ? m_daily : k == "weekly" ? m_weekly : k == "expday" ? m_expDays : m_challenges )[w[0]] = atoll( w[1].c_str() );
         }
         else if ( k == "seen" )
             for ( const std::string &c : split( v ) ) m_seen.insert( c );
@@ -208,6 +213,13 @@ bool Profile::save( const std::string &path ) const
              m_scoring );
     for ( const auto &[day, best] : m_daily ) fprintf( f, "daily %s %lld\n", day.c_str(), best );
     for ( const auto &[week, best] : m_weekly ) fprintf( f, "weekly %s %lld\n", week.c_str(), best );
+    for ( const auto &[day, best] : m_expDays ) fprintf( f, "expday %s %lld\n", day.c_str(), best );
+    if ( !m_parts.empty() )
+    {
+        fprintf( f, "parts" );
+        for ( int n : m_parts ) fprintf( f, " %d", n );
+        fprintf( f, "\n" );
+    }
     for ( const auto &[mission, medal] : m_medals ) fprintf( f, "medal %s %d\n", mission.c_str(), medal );
     for ( const auto &[code, best] : m_challenges ) fprintf( f, "challenge %s %lld\n", code.c_str(), best );
     for ( const auto &[k, list] : m_scores )
@@ -242,6 +254,7 @@ void Profile::add( const std::string &key, const HighScore &h )
 void Campaign::load( const std::string &path )
 {
     *this = Campaign();
+    m_prices = 1;   // a save that does not say
     for ( const auto &[k, v] : pairs( path ) )
     {
         if ( readLoadout( m_load, k, v ) ) continue;
@@ -254,6 +267,7 @@ void Campaign::load( const std::string &path )
         else if ( k == "score2" ) m_score2 = atoll( v.c_str() );
         else if ( k == "plus" ) m_plus = atoi( v.c_str() );
         else if ( k == "intro" ) m_intro = atoi( v.c_str() ) != 0;
+        else if ( k == "prices" ) m_prices = atoi( v.c_str() );
         else if ( k == "episode" ) m_episode = atoi( v.c_str() );
         else if ( k == "choices" ) m_choices = split( v );
         else if ( k == "last" ) m_last = v;
@@ -287,7 +301,7 @@ bool Campaign::save( const std::string &path ) const
     writeLoadout( f, m_load );
     fprintf( f, "done %s\ncubes %s\nplans %s\nkeys %s\nowned %s\n", join( m_done ).c_str(), join( m_cubes ).c_str(),
              join( m_plans ).c_str(), join( m_keys ).c_str(), join( m_owned ).c_str() );
-    fprintf( f, "coop %d\nplus %d\nintro %d\n", m_coop ? 1 : 0, m_plus, m_intro ? 1 : 0 );
+    fprintf( f, "coop %d\nplus %d\nintro %d\nprices %d\n", m_coop ? 1 : 0, m_plus, m_intro ? 1 : 0, m_prices );
     if ( m_has2 )
     {
         fprintf( f, "has2 1\ncredits2 %lld\nscore2 %lld\n", m_credits2, m_score2 );

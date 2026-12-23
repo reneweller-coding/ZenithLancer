@@ -4,9 +4,12 @@ that sends them between the waves. Tyrian topped up its levels with random flier
 comes to 350-450 enemies. They are not in the kill ratio, pay a fifth of their score as credits and shoot rarely.
 
     python tools/gen_fliers.py
+
+The models have been rebuilt by hand since: they are written only with --models (and then the old ones are back).
 """
 import os
 import re
+import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -76,9 +79,10 @@ for ep in range(1, 7):
                     "  path " + path, "  face %s" % ("spin" if k == 1 else "move")] + \
             (["  " + fire % shot] if fire else []) + ["  drop power 0.01 mode=arcade", "  explode small", "  contact 8"]
 
-with open(os.path.join(ROOT, "data", "models", "swarm.txt"), "w", encoding="utf-8", newline="\n") as f:
-    f.write("# The swarm fliers, four kinds for every episode. Written by tools/gen_fliers.py.\n")
-    f.write("\n".join(models) + "\n")
+if "--models" in sys.argv:
+    with open(os.path.join(ROOT, "data", "models", "swarm.txt"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("# The swarm fliers, four kinds for every episode. Written by tools/gen_fliers.py.\n")
+        f.write("\n".join(models) + "\n")
 with open(os.path.join(ROOT, "data", "enemies", "swarm.txt"), "w", encoding="utf-8", newline="\n") as f:
     f.write("# The swarm fliers (swarm 1: not in the kill ratio; worth: the share of the score paid as credits). They come in\n"
             "# squads between the waves, by the episodes' \"swarm\" lines. Written by tools/gen_fliers.py.\n")

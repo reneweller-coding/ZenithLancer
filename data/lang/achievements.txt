@@ -16,7 +16,8 @@
 # bossretries missions nodamage allkills deaths seconds credits spent max_credits max_front cubes plans secrets
 # episode1..episode6 campaign_diff (0 Kadett .. 6 Zenit) campaign_coop coop_missions arcade_runs arcade2_runs
 # arcade_clean bossrush_done bossrush_best survival_seconds survival_daily ngplus practice replays_watched
-# max_chain grazes school weekly seen heard gold challenges structures
+# max_chain grazes school weekly seen heard gold challenges structures expeditions expedition_place expedition_diff
+# expedition_days
 
 # ---------------------------------------------------------------------------------------------------- the fight
 
@@ -451,6 +452,36 @@ achievement challenge_1
   desc_en "Fly a challenge from a code to its end."
   need challenges 1
 
+# ---------------------------------------------------------------------------------------------------- the expedition
+
+achievement expedition_boss
+  title "Unterwegs"
+  title_en "On the Way"
+  desc "Besiege in einer Expedition den ersten Boss. Er stand im Weg, mehr war es nicht."
+  desc_en "Beat the first boss of an expedition. It was in the way, that was all."
+  need expedition_place 5
+
+achievement expedition_done
+  title "Angekommen"
+  title_en "Arrived"
+  desc "Flieg eine Expedition bis ans Ende der Strecke. Vom alten Schiff ist noch der Name übrig."
+  desc_en "Fly an expedition to the end of the line. The name is what's left of the old ship."
+  need expeditions 1
+
+achievement expedition_hard
+  title "Der lange Weg"
+  title_en "The Long Way Round"
+  desc "Flieg eine Expedition auf Schwer oder schwerer bis ans Ende. ORRIN hatte einen kürzeren Weg vorgeschlagen."
+  desc_en "Fly an expedition on Hard or above to its end. ORRIN had suggested a shorter way."
+  need expedition_diff 3
+
+achievement expedition_days
+  title "Jeden Tag ein Stück"
+  title_en "A Little Every Day"
+  desc "Flieg sieben Expeditionen des Tages. Ankommen ist schön, aber nicht nötig."
+  desc_en "Fly seven expeditions of the day. Arriving is nice, but not required."
+  need expedition_days 7
+
 # ---------------------------------------------------------------------------------------------------- statistics
 
 stat seconds
@@ -532,6 +563,16 @@ stat survival_seconds
   title "Längstes Überleben"
   title_en "Longest survival"
   show clock
+
+stat expeditions
+  title "Expeditionen beendet"
+  title_en "Expeditions completed"
+  show count
+
+stat expedition_place
+  title "Weiteste Station einer Expedition"
+  title_en "Furthest station of an expedition"
+  show count
 
 stat max_chain
   title "Längste Kette"
